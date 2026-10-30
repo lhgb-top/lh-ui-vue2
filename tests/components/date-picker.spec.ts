@@ -446,7 +446,11 @@ describe('LhDatePicker', () => {
     }
     expect(panel().querySelector('.lh-date-picker-panel__title-text')!.textContent).not.toBe(before)
     wrapper.destroy()
-  })
+    // 本用例的左溢出循环上限 42 次 × 150ms flush ≈ 6.3s，超出默认 5s：
+    // 翻月后焦点交接（nextTick + focus）在慢环境（jsdom + Node 24、低内存机器）下
+    // 可能未在一个 flush 内完成，循环会多走数轮。断言本身已验证功能正常，
+    // 单独放宽到 15s 避免按机器速度随机超时
+  }, 15000)
 
   it('PageUp / PageDown 翻月', async () => {
     const wrapper = mount(LhDatePicker, { attachToDocument: true })
