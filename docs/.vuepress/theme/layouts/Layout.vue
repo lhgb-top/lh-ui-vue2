@@ -16,16 +16,47 @@ import Vue from 'vue'
  */
 import ParentLayout from '@parent-theme/layouts/Layout.vue'
 import DarkToggle from '../components/DarkToggle.vue'
+import { beianCopyright } from '../beian'
 
 export default Vue.extend({
   name: 'LhLayout',
   components: { ParentLayout, DarkToggle },
+  // VuePress 1 无原生 locale.dir：按当前页面语言（$lang 由 ClientComputedMixin
+  // 提供，值取自 config.locales 的 lang 键）注入 <html lang> / dir，ar 走 RTL。
+  // 仅在客户端执行——SSR HTML 不含 dir，首屏会有极短 LTR 闪烁，代价小于改写 v1 的
+  // html 模板；watch 让语言切换时同步刷新方向。
+  computed: {
+    // 备案/版权行：语言取当前页 $lang，图标路径拼站点 base（v-html 渲染）
+    beianHtml(): string {
+      return beianCopyright(this.$lang, (this.$site as unknown as { base?: string }).base || '/')
+    },
+  },
+  mounted() {
+    this.applyLangDir()
+  },
+  watch: {
+    $lang() {
+      this.applyLangDir()
+    },
+  },
+  methods: {
+    applyLangDir() {
+      if (typeof document === 'undefined') return
+      const el = document.documentElement
+      el.lang = this.$lang
+      el.dir = this.$lang === 'ar' ? 'rtl' : 'ltr'
+    },
+  },
 })
 </script>
 
 <template>
   <ParentLayout>
     <template #page-bottom>
+      <p
+        class="lh-beian"
+        v-html="beianHtml"
+      />
       <DarkToggle />
     </template>
   </ParentLayout>

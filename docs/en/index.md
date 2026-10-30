@@ -20,7 +20,7 @@ hero:
       link: /en/components/button
     - theme: alt
       text: Vue3 Version
-      link: https://lh-ui-plus.lhgb.top/
+      link: https://www.lhgb.top/lhui/vue3/
 
 features:
   - icon: 🖌️
@@ -51,10 +51,9 @@ features:
   - icon: 🧭
     title: One core, many UI layers
     details: The lh-ui family shares one core and one style source across Vue2 / Vue3 / React, so cross-framework migration costs nearly nothing.
-    link: https://lh-ui-plus.lhgb.top/
+    link: https://www.lhgb.top/lhui/vue3/
     linkText: Visit the Vue3 version
 
 footer:
   message: lh-ui family · one core (@lh-ui/share), each framework is just a UI layer
-  copyright: Copyright © 2026 lh-ui
 ---

@@ -25,7 +25,40 @@
 module.exports = {
   extend: '@vuepress/theme-default',
   plugins: [
-    ['container', { type: 'tip', defaultTitle: { '/': '提示', '/en/': 'TIP' } }],
-    ['container', { type: 'warning', defaultTitle: { '/': '警告', '/en/': 'WARNING' } }],
+    // 九语言容器标题：键为 locale 路径前缀（容器插件按页面 relativePath 前缀匹配）
+    [
+      'container',
+      {
+        type: 'tip',
+        defaultTitle: {
+          '/': '提示',
+          '/en/': 'TIP',
+          '/zh-TW/': '提示',
+          '/ja/': 'ヒント',
+          '/ko/': '팁',
+          '/es/': 'Consejo',
+          '/ar/': 'تلميح',
+          '/fr/': 'Astuce',
+          '/ru/': 'Совет',
+        },
+      },
+    ],
+    [
+      'container',
+      {
+        type: 'warning',
+        defaultTitle: {
+          '/': '警告',
+          '/en/': 'WARNING',
+          '/zh-TW/': '警告',
+          '/ja/': '警告',
+          '/ko/': '경고',
+          '/es/': 'Advertencia',
+          '/ar/': 'تحذير',
+          '/fr/': 'Avertissement',
+          '/ru/': 'Предупреждение',
+        },
+      },
+    ],
   ],
 }

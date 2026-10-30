@@ -65,151 +65,251 @@ const DARK_FOUC_SCRIPT = `
 // 侧边栏数据：中英双语标签同源维护（原 vitepress 配置逐段平移）。
 // VuePress 1.x 的侧边栏条目为纯路径字符串，条目文案取自各页面 h1 标题。
 // ------------------------------------------------------------------------------
+/** 九语言键（与各站文档语言一致；vue2 站中文在根，其余在 /<locale>/ 前缀下） */
+type Lang = 'zh-CN' | 'en-US' | 'zh-TW' | 'ja-JP' | 'ko-KR' | 'es' | 'ar' | 'fr-FR' | 'ru'
+
 interface SidebarEntry {
-  zh: string
-  en: string
+  /** 九语言展示名（侧边栏标题；中文是本仓组件页 H1 的真源） */
+  labels: Record<Lang, string>
   slug: string
 }
 
 interface SidebarGroup {
-  zh: string
-  en: string
+  labels: Record<Lang, string>
   items: SidebarEntry[]
 }
 
 const componentGroups: SidebarGroup[] = [
   {
-    zh: '基础',
-    en: 'Basics',
+    labels: { 'zh-CN': '基础', 'en-US': 'Basics', 'zh-TW': '基礎', 'ja-JP': '基本', 'ko-KR': '기본', es: 'Conceptos básicos', ar: 'الأساسيات', 'fr-FR': 'Bases', ru: 'Основы' },
     items: [
-      { zh: 'ConfigProvider 全局配置', en: 'ConfigProvider', slug: 'config-provider' },
-      { zh: 'Button 按钮', en: 'Button', slug: 'button' },
-      { zh: 'Icon 图标', en: 'Icon', slug: 'icon' },
-      { zh: 'Tag 标签', en: 'Tag', slug: 'tag' },
-      { zh: 'Divider 分割线', en: 'Divider', slug: 'divider' },
-      { zh: 'Space 间距', en: 'Space', slug: 'space' },
-      { zh: 'Card 卡片', en: 'Card', slug: 'card' },
+      { slug: 'config-provider', labels: { 'zh-CN': 'ConfigProvider 全局配置', 'en-US': 'ConfigProvider', 'zh-TW': 'ConfigProvider 設定', 'ja-JP': 'ConfigProvider 設定', 'ko-KR': 'ConfigProvider 설정', es: 'ConfigProvider (configuración)', ar: 'ConfigProvider (إعداد)', 'fr-FR': 'ConfigProvider (configuration)', ru: 'ConfigProvider (настройка)' } },
+      { slug: 'button', labels: { 'zh-CN': 'Button 按钮', 'en-US': 'Button', 'zh-TW': 'Button 按鈕', 'ja-JP': 'Button ボタン', 'ko-KR': 'Button 버튼', es: 'Botón', ar: 'زر Button', 'fr-FR': 'Bouton', ru: 'Кнопка' } },
+      { slug: 'icon', labels: { 'zh-CN': 'Icon 图标', 'en-US': 'Icon', 'zh-TW': 'Icon 圖示', 'ja-JP': 'Icon アイコン', 'ko-KR': 'Icon 아이콘', es: 'Icono', ar: 'أيقونة Icon', 'fr-FR': 'Icône', ru: 'Значок' } },
+      { slug: 'tag', labels: { 'zh-CN': 'Tag 标签', 'en-US': 'Tag', 'zh-TW': 'Tag 標籤', 'ja-JP': 'Tag タグ', 'ko-KR': 'Tag 태그', es: 'Etiqueta', ar: 'وسم Tag', 'fr-FR': 'Étiquette', ru: 'Тег' } },
+      { slug: 'divider', labels: { 'zh-CN': 'Divider 分割线', 'en-US': 'Divider', 'zh-TW': 'Divider 分隔線', 'ja-JP': 'Divider 区切り線', 'ko-KR': 'Divider 구분선', es: 'Divisor', ar: 'فاصل Divider', 'fr-FR': 'Séparateur', ru: 'Разделитель' } },
+      { slug: 'space', labels: { 'zh-CN': 'Space 间距', 'en-US': 'Space', 'zh-TW': 'Space 間距', 'ja-JP': 'Space 間隔', 'ko-KR': 'Space 간격', es: 'Espaciado', ar: 'تباعد Space', 'fr-FR': 'Espacement', ru: 'Интервал' } },
+      { slug: 'card', labels: { 'zh-CN': 'Card 卡片', 'en-US': 'Card', 'zh-TW': 'Card 卡片', 'ja-JP': 'Card カード', 'ko-KR': 'Card 카드', es: 'Tarjeta', ar: 'بطاقة Card', 'fr-FR': 'Carte', ru: 'Карточка' } },
     ],
   },
   {
-    zh: '布局',
-    en: 'Layout',
+    labels: { 'zh-CN': '布局', 'en-US': 'Layout', 'zh-TW': '版面配置', 'ja-JP': 'レイアウト', 'ko-KR': '레이아웃', es: 'Diseño', ar: 'التخطيط', 'fr-FR': 'Mise en page', ru: 'Макет' },
     items: [
-      { zh: 'Row / Col 栅格', en: 'Row / Col', slug: 'grid' },
-      { zh: 'Layout 布局容器', en: 'Layout', slug: 'layout' },
-      { zh: 'Collapse 折叠面板', en: 'Collapse', slug: 'collapse' },
-      { zh: 'Descriptions 描述列表', en: 'Descriptions', slug: 'descriptions' },
+      { slug: 'grid', labels: { 'zh-CN': 'Row / Col 栅格', 'en-US': 'Grid', 'zh-TW': 'Grid 欄格', 'ja-JP': 'Grid グリッド', 'ko-KR': 'Grid 그리드', es: 'Rejilla', ar: 'شبكة Grid', 'fr-FR': 'Grille', ru: 'Сетка' } },
+      { slug: 'layout', labels: { 'zh-CN': 'Layout 布局容器', 'en-US': 'Layout', 'zh-TW': 'Layout 版面容器', 'ja-JP': 'Layout レイアウトコンテナ', 'ko-KR': 'Layout 레이아웃 컨테이너', es: 'Contenedor de diseño', ar: 'حاوي التخطيط Layout', 'fr-FR': 'Conteneur de mise en page', ru: 'Контейнер макета' } },
+      { slug: 'collapse', labels: { 'zh-CN': 'Collapse 折叠面板', 'en-US': 'Collapse', 'zh-TW': 'Collapse 折疊面板', 'ja-JP': 'Collapse 折りたたみパネル', 'ko-KR': 'Collapse 접기 패널', es: 'Panel plegable', ar: 'لوحة قابلة للطي Collapse', 'fr-FR': 'Panneau repliable', ru: 'Сворачиваемая панель' } },
+      { slug: 'descriptions', labels: { 'zh-CN': 'Descriptions 描述列表', 'en-US': 'Descriptions', 'zh-TW': 'Descriptions 描述列表', 'ja-JP': 'Descriptions 記述リスト', 'ko-KR': 'Descriptions 설명 목록', es: 'Descripciones', ar: 'قائمة الوصف Descriptions', 'fr-FR': 'Descriptions', ru: 'Описания' } },
     ],
   },
   {
-    zh: '数据录入',
-    en: 'Data Entry',
+    labels: { 'zh-CN': '数据录入', 'en-US': 'Data Entry', 'zh-TW': '資料錄入', 'ja-JP': 'データ入力', 'ko-KR': '데이터 입력', es: 'Entrada de datos', ar: 'إدخال البيانات', 'fr-FR': 'Saisie de données', ru: 'Ввод данных' },
     items: [
-      { zh: 'Input 输入框', en: 'Input', slug: 'input' },
-      { zh: 'Select 选择器', en: 'Select', slug: 'select' },
-      { zh: 'Checkbox 多选框', en: 'Checkbox', slug: 'checkbox' },
-      { zh: 'Radio 单选框', en: 'Radio', slug: 'radio' },
-      { zh: 'Switch 开关', en: 'Switch', slug: 'switch' },
-      { zh: 'InputNumber 计数器', en: 'InputNumber', slug: 'input-number' },
-      { zh: 'Rate 评分', en: 'Rate', slug: 'rate' },
-      { zh: 'Slider 滑块', en: 'Slider', slug: 'slider' },
-      { zh: 'Segmented 分段选择', en: 'Segmented', slug: 'segmented' },
-      { zh: 'Cascader 级联选择', en: 'Cascader', slug: 'cascader' },
-      { zh: 'DatePicker 日期选择', en: 'DatePicker', slug: 'date-picker' },
-      { zh: 'TimePicker 时间选择', en: 'TimePicker', slug: 'time-picker' },
-      { zh: 'TreeSelect 树选择器', en: 'TreeSelect', slug: 'tree-select' },
-      { zh: 'Upload 上传', en: 'Upload', slug: 'upload' },
-      { zh: 'Form 表单', en: 'Form', slug: 'form' },
+      { slug: 'input', labels: { 'zh-CN': 'Input 输入框', 'en-US': 'Input', 'zh-TW': 'Input 輸入框', 'ja-JP': 'Input 入力フィールド', 'ko-KR': 'Input 입력 상자', es: 'Campo de entrada', ar: 'حقل إدخال Input', 'fr-FR': 'Champ de saisie', ru: 'Поле ввода' } },
+      { slug: 'select', labels: { 'zh-CN': 'Select 选择器', 'en-US': 'Select', 'zh-TW': 'Select 選擇器', 'ja-JP': 'Select セレクト', 'ko-KR': 'Select 셀렉트', es: 'Selector', ar: 'منتقي Select', 'fr-FR': 'Sélecteur', ru: 'Выпадающий список' } },
+      { slug: 'checkbox', labels: { 'zh-CN': 'Checkbox 多选框', 'en-US': 'Checkbox', 'zh-TW': 'Checkbox 核取方塊', 'ja-JP': 'Checkbox チェックボックス', 'ko-KR': 'Checkbox 체크박스', es: 'Casilla de verificación', ar: 'مربع اختيار Checkbox', 'fr-FR': 'Case à cocher', ru: 'Флажок' } },
+      { slug: 'radio', labels: { 'zh-CN': 'Radio 单选框', 'en-US': 'Radio', 'zh-TW': 'Radio 單選鈕', 'ja-JP': 'Radio ラジオボタン', 'ko-KR': 'Radio 라디오 버튼', es: 'Botón de radio', ar: 'زر اختيار Radio', 'fr-FR': 'Bouton radio', ru: 'Радиокнопка' } },
+      { slug: 'switch', labels: { 'zh-CN': 'Switch 开关', 'en-US': 'Switch', 'zh-TW': 'Switch 開關', 'ja-JP': 'Switch スイッチ', 'ko-KR': 'Switch 스위치', es: 'Interruptor', ar: 'مفتاح Switch', 'fr-FR': 'Interrupteur', ru: 'Переключатель' } },
+      { slug: 'input-number', labels: { 'zh-CN': 'InputNumber 计数器', 'en-US': 'InputNumber', 'zh-TW': 'InputNumber 計數器', 'ja-JP': 'InputNumber 数値入力', 'ko-KR': 'InputNumber 숫자 입력', es: 'InputNumber (contador)', ar: 'InputNumber (عدّاد)', 'fr-FR': 'InputNumber (compteur)', ru: 'InputNumber (счётчик)' } },
+      { slug: 'rate', labels: { 'zh-CN': 'Rate 评分', 'en-US': 'Rate', 'zh-TW': 'Rate 評分', 'ja-JP': 'Rate 評価', 'ko-KR': 'Rate 평점', es: 'Valoración', ar: 'تقييم Rate', 'fr-FR': 'Évaluation', ru: 'Оценка' } },
+      { slug: 'slider', labels: { 'zh-CN': 'Slider 滑块', 'en-US': 'Slider', 'zh-TW': 'Slider 滑桿', 'ja-JP': 'Slider スライダー', 'ko-KR': 'Slider 슬라이더', es: 'Deslizador', ar: 'شريط تمرير Slider', 'fr-FR': 'Curseur', ru: 'Ползунок' } },
+      { slug: 'segmented', labels: { 'zh-CN': 'Segmented 分段选择', 'en-US': 'Segmented', 'zh-TW': 'Segmented 分段選擇器', 'ja-JP': 'Segmented セグメント選択', 'ko-KR': 'Segmented 세그먼트 선택기', es: 'Selector segmentado', ar: 'مفتاح مقسم Segmented', 'fr-FR': 'Sélecteur segmenté', ru: 'Сегментированный переключатель' } },
+      { slug: 'cascader', labels: { 'zh-CN': 'Cascader 级联选择', 'en-US': 'Cascader', 'zh-TW': 'Cascader 級聯選擇器', 'ja-JP': 'Cascader カスケードセレクト', 'ko-KR': 'Cascader 계단식 선택기', es: 'Selector en cascada', ar: 'اختيار متسلسل Cascader', 'fr-FR': 'Sélecteur en cascade', ru: 'Каскадный выбор' } },
+      { slug: 'date-picker', labels: { 'zh-CN': 'DatePicker 日期选择', 'en-US': 'DatePicker', 'zh-TW': 'DatePicker 日期選擇器', 'ja-JP': 'DatePicker 日付ピッカー', 'ko-KR': 'DatePicker 날짜 선택기', es: 'Selector de fecha', ar: 'منتقي التاريخ DatePicker', 'fr-FR': 'Sélecteur de date', ru: 'Выбор даты' } },
+      { slug: 'time-picker', labels: { 'zh-CN': 'TimePicker 时间选择', 'en-US': 'TimePicker', 'zh-TW': 'TimePicker 時間選擇器', 'ja-JP': 'TimePicker 時刻ピッカー', 'ko-KR': 'TimePicker 시간 선택기', es: 'Selector de hora', ar: 'منتقي الوقت TimePicker', "fr-FR": "Sélecteur d'heure", ru: 'Выбор времени' } },
+      { slug: 'tree-select', labels: { 'zh-CN': 'TreeSelect 树选择器', 'en-US': 'TreeSelect', 'zh-TW': 'TreeSelect 樹選擇', 'ja-JP': 'TreeSelect ツリーセレクト', 'ko-KR': 'TreeSelect 트리 선택기', es: 'Selector en árbol', ar: 'اختيار شجري TreeSelect', 'fr-FR': 'Sélecteur arborescent', ru: 'Дерево-выбор' } },
+      { slug: 'upload', labels: { 'zh-CN': 'Upload 上传', 'en-US': 'Upload', 'zh-TW': 'Upload 上傳', 'ja-JP': 'Upload アップロード', 'ko-KR': 'Upload 업로드', es: 'Carga de archivos', ar: 'رفع الملفات Upload', 'fr-FR': 'Téléversement', ru: 'Загрузка файлов' } },
+      { slug: 'form', labels: { 'zh-CN': 'Form 表单', 'en-US': 'Form', 'zh-TW': 'Form 表單', 'ja-JP': 'Form フォーム', 'ko-KR': 'Form 폼', es: 'Formulario', ar: 'نموذج Form', 'fr-FR': 'Formulaire', ru: 'Форма' } },
     ],
   },
   {
-    zh: '数据展示',
-    en: 'Data Display',
+    labels: { 'zh-CN': '数据展示', 'en-US': 'Data Display', 'zh-TW': '資料展示', 'ja-JP': 'データ表示', 'ko-KR': '데이터 표시', es: 'Visualización de datos', ar: 'عرض البيانات', 'fr-FR': 'Affichage des données', ru: 'Отображение данных' },
     items: [
-      { zh: 'Badge 徽标', en: 'Badge', slug: 'badge' },
-      { zh: 'Avatar 头像', en: 'Avatar', slug: 'avatar' },
-      { zh: 'Statistic 统计数值', en: 'Statistic', slug: 'statistic' },
-      { zh: 'Progress 进度条', en: 'Progress', slug: 'progress' },
-      { zh: 'Timeline 时间线', en: 'Timeline', slug: 'timeline' },
-      { zh: 'Empty 空状态', en: 'Empty', slug: 'empty' },
-      { zh: 'Skeleton 骨架屏', en: 'Skeleton', slug: 'skeleton' },
-      { zh: 'Spinner 加载指示器', en: 'Spinner', slug: 'spinner' },
-      { zh: 'Image 图片', en: 'Image', slug: 'image' },
-      { zh: 'VirtualList 虚拟列表', en: 'VirtualList', slug: 'virtual-list' },
-      { zh: 'Calendar 日历', en: 'Calendar', slug: 'calendar' },
-      { zh: 'Table 表格', en: 'Table', slug: 'table' },
-      { zh: 'Tree 树形控件', en: 'Tree', slug: 'tree' },
-      { zh: 'Transfer 穿梭框', en: 'Transfer', slug: 'transfer' },
+      { slug: 'badge', labels: { 'zh-CN': 'Badge 徽标', 'en-US': 'Badge', 'zh-TW': 'Badge 徽標', 'ja-JP': 'Badge バッジ', 'ko-KR': 'Badge 배지', es: 'Insignia', ar: 'شارة Badge', 'fr-FR': 'Badge', ru: 'Бейдж' } },
+      { slug: 'avatar', labels: { 'zh-CN': 'Avatar 头像', 'en-US': 'Avatar', 'zh-TW': 'Avatar 頭像', 'ja-JP': 'Avatar アバター', 'ko-KR': 'Avatar 아바타', es: 'Avatar', ar: 'Avatar (صورة رمزية)', 'fr-FR': 'Avatar', ru: 'Аватар' } },
+      { slug: 'statistic', labels: { 'zh-CN': 'Statistic 统计数值', 'en-US': 'Statistic', 'zh-TW': 'Statistic 統計數值', 'ja-JP': 'Statistic 統計数値', 'ko-KR': 'Statistic 통계 수치', es: 'Estadística', ar: 'إحصائية Statistic', 'fr-FR': 'Statistique', ru: 'Статистика' } },
+      { slug: 'progress', labels: { 'zh-CN': 'Progress 进度条', 'en-US': 'Progress', 'zh-TW': 'Progress 進度條', 'ja-JP': 'Progress プログレスバー', 'ko-KR': 'Progress 진행률 표시줄', es: 'Barra de progreso', ar: 'شريط التقدم Progress', 'fr-FR': 'Barre de progression', ru: 'Индикатор выполнения' } },
+      { slug: 'timeline', labels: { 'zh-CN': 'Timeline 时间线', 'en-US': 'Timeline', 'zh-TW': 'Timeline 時間軸', 'ja-JP': 'Timeline タイムライン', 'ko-KR': 'Timeline 타임라인', es: 'Línea de tiempo', ar: 'الخط الزمني Timeline', 'fr-FR': 'Chronologie', ru: 'Лента времени' } },
+      { slug: 'empty', labels: { 'zh-CN': 'Empty 空状态', 'en-US': 'Empty', 'zh-TW': 'Empty 空狀態', 'ja-JP': 'Empty 空の状態', 'ko-KR': 'Empty 빈 상태', es: 'Vacío', ar: 'فارغ Empty', 'fr-FR': 'Vide', ru: 'Пусто' } },
+      { slug: 'skeleton', labels: { 'zh-CN': 'Skeleton 骨架屏', 'en-US': 'Skeleton', 'zh-TW': 'Skeleton 骨架屏', 'ja-JP': 'Skeleton スケルトン', 'ko-KR': 'Skeleton 스켈레톤', es: 'Esqueleto', ar: 'هيكل Skeleton', 'fr-FR': 'Squelette', ru: 'Скелетон' } },
+      { slug: 'spinner', labels: { 'zh-CN': 'Spinner 加载指示器', 'en-US': 'Spinner', 'zh-TW': 'Spinner 旋轉圖形', 'ja-JP': 'Spinner スピナー', 'ko-KR': 'Spinner 회전 그래픽', es: 'Spinner (indicador giratorio)', ar: 'Spinner (مؤشر دوّار)', 'fr-FR': 'Spinner (indicateur de chargement)', ru: 'Spinner (вращающийся индикатор)' } },
+      { slug: 'image', labels: { 'zh-CN': 'Image 图片', 'en-US': 'Image', 'zh-TW': 'Image 圖片', 'ja-JP': 'Image 画像', 'ko-KR': 'Image 이미지', es: 'Imagen', ar: 'صورة Image', 'fr-FR': 'Image', ru: 'Изображение' } },
+      { slug: 'virtual-list', labels: { 'zh-CN': 'VirtualList 虚拟列表', 'en-US': 'VirtualList', 'zh-TW': 'VirtualList 虛擬列表', 'ja-JP': 'VirtualList 仮想リスト', 'ko-KR': 'VirtualList 가상 목록', es: 'Lista virtual', ar: 'قائمة افتراضية VirtualList', 'fr-FR': 'Liste virtuelle', ru: 'Виртуальный список' } },
+      { slug: 'calendar', labels: { 'zh-CN': 'Calendar 日历', 'en-US': 'Calendar', 'zh-TW': 'Calendar 日曆面板', 'ja-JP': 'Calendar カレンダー', 'ko-KR': 'Calendar 캘린더', es: 'Calendario', ar: 'تقويم Calendar', 'fr-FR': 'Calendrier', ru: 'Календарь' } },
+      { slug: 'table', labels: { 'zh-CN': 'Table 表格', 'en-US': 'Table', 'zh-TW': 'Table 表格', 'ja-JP': 'Table テーブル', 'ko-KR': 'Table 테이블', es: 'Tabla', ar: 'جدول Table', 'fr-FR': 'Tableau', ru: 'Таблица' } },
+      { slug: 'tree', labels: { 'zh-CN': 'Tree 树形控件', 'en-US': 'Tree', 'zh-TW': 'Tree 樹狀元件', 'ja-JP': 'Tree ツリー', 'ko-KR': 'Tree 트리', es: 'Árbol', ar: 'شجرة Tree', 'fr-FR': 'Arborescence', ru: 'Дерево' } },
+      { slug: 'transfer', labels: { 'zh-CN': 'Transfer 穿梭框', 'en-US': 'Transfer', 'zh-TW': 'Transfer 穿梭框', 'ja-JP': 'Transfer トランスファー', 'ko-KR': 'Transfer 트랜스퍼', es: 'Transferencia', ar: 'نقل Transfer', 'fr-FR': 'Transfert', ru: 'Перенос' } },
     ],
   },
   {
-    zh: '反馈',
-    en: 'Feedback',
+    labels: { 'zh-CN': '反馈', 'en-US': 'Feedback', 'zh-TW': '回饋', 'ja-JP': 'フィードバック', 'ko-KR': '피드백', es: 'Retroalimentación', ar: 'التغذية الراجعة', "fr-FR": "Retour d'information", ru: 'Обратная связь' },
     items: [
-      { zh: 'Alert 警告提示', en: 'Alert', slug: 'alert' },
-      { zh: 'Message 全局提示', en: 'Message', slug: 'message' },
-      { zh: 'Notification 通知提醒', en: 'Notification', slug: 'notification' },
-      { zh: 'Loading 加载', en: 'Loading', slug: 'loading' },
-      { zh: 'Dialog 对话框', en: 'Dialog', slug: 'dialog' },
-      { zh: 'Drawer 抽屉', en: 'Drawer', slug: 'drawer' },
-      { zh: 'Tooltip 文字提示', en: 'Tooltip', slug: 'tooltip' },
-      { zh: 'Popover 气泡卡片', en: 'Popover', slug: 'popover' },
-      { zh: 'Popconfirm 气泡确认框', en: 'Popconfirm', slug: 'popconfirm' },
-      { zh: 'Dropdown 下拉菜单', en: 'Dropdown', slug: 'dropdown' },
+      { slug: 'alert', labels: { 'zh-CN': 'Alert 警告提示', 'en-US': 'Alert', 'zh-TW': 'Alert 警告提示', 'ja-JP': 'Alert アラート', 'ko-KR': 'Alert 경고', es: 'Alerta', ar: 'تنبيه Alert', 'fr-FR': 'Alerte', ru: 'Предупреждение' } },
+      { slug: 'message', labels: { 'zh-CN': 'Message 全局提示', 'en-US': 'Message', 'zh-TW': 'Message 全域輕提示', 'ja-JP': 'Message グローバルメッセージ', 'ko-KR': 'Message 전역 메시지', es: 'Message (notificación breve)', ar: 'Message (رسالة عامة)', 'fr-FR': 'Message (notification globale)', ru: 'Message (глобальное сообщение)' } },
+      { slug: 'notification', labels: { 'zh-CN': 'Notification 通知提醒', 'en-US': 'Notification', 'zh-TW': 'Notification 通知', 'ja-JP': 'Notification 通知', 'ko-KR': 'Notification 알림', es: 'Notificación', ar: 'إشعار Notification', 'fr-FR': 'Notification', ru: 'Уведомление' } },
+      { slug: 'loading', labels: { 'zh-CN': 'Loading 加载', 'en-US': 'Loading', 'zh-TW': 'Loading 載入', 'ja-JP': 'Loading ローディング', 'ko-KR': 'Loading 로딩', es: 'Cargando', ar: 'تحميل Loading', 'fr-FR': 'Chargement', ru: 'Загрузка' } },
+      { slug: 'dialog', labels: { 'zh-CN': 'Dialog 对话框', 'en-US': 'Dialog', 'zh-TW': 'Dialog 對話框', 'ja-JP': 'Dialog ダイアログ', 'ko-KR': 'Dialog 대화상자', es: 'Diálogo', ar: 'مربع حوار Dialog', 'fr-FR': 'Boîte de dialogue', ru: 'Диалог' } },
+      { slug: 'drawer', labels: { 'zh-CN': 'Drawer 抽屉', 'en-US': 'Drawer', 'zh-TW': 'Drawer 抽屜', 'ja-JP': 'Drawer ドロワー', 'ko-KR': 'Drawer 서랍', es: 'Cajón', ar: 'درج Drawer', 'fr-FR': 'Tiroir', ru: 'Выдвижная панель' } },
+      { slug: 'tooltip', labels: { 'zh-CN': 'Tooltip 文字提示', 'en-US': 'Tooltip', 'zh-TW': 'Tooltip 提示', 'ja-JP': 'Tooltip ツールチップ', 'ko-KR': 'Tooltip 툴팁', es: 'Tooltip (información sobre herramientas)', ar: 'Tooltip (تلميح)', 'fr-FR': 'Tooltip (infobulle)', ru: 'Tooltip (подсказка)' } },
+      { slug: 'popover', labels: { 'zh-CN': 'Popover 气泡卡片', 'en-US': 'Popover', 'zh-TW': 'Popover 彈出框', 'ja-JP': 'Popover ポップオーバー', 'ko-KR': 'Popover 팝오버', es: 'Popover (cuadro emergente)', ar: 'Popover (مربع منبثق)', 'fr-FR': 'Popover (fenêtre contextuelle)', ru: 'Popover (всплывающее окно)' } },
+      { slug: 'popconfirm', labels: { 'zh-CN': 'Popconfirm 气泡确认框', 'en-US': 'Popconfirm', 'zh-TW': 'Popconfirm 氣泡確認', 'ja-JP': 'Popconfirm 確認バルーン', 'ko-KR': 'Popconfirm 확인 풍선', es: 'Popconfirm (confirmación emergente)', ar: 'Popconfirm (تأكيد منبثق)', 'fr-FR': 'Popconfirm (confirmation contextuelle)', ru: 'Popconfirm (всплывающее подтверждение)' } },
+      { slug: 'dropdown', labels: { 'zh-CN': 'Dropdown 下拉菜单', 'en-US': 'Dropdown', 'zh-TW': 'Dropdown 下拉選單', 'ja-JP': 'Dropdown ドロップダウン', 'ko-KR': 'Dropdown 드롭다운', es: 'Menú desplegable', ar: 'قائمة منسدلة Dropdown', 'fr-FR': 'Menu déroulant', ru: 'Выпадающее меню' } },
     ],
   },
   {
-    zh: '导航',
-    en: 'Navigation',
+    labels: { 'zh-CN': '导航', 'en-US': 'Navigation', 'zh-TW': '導航', 'ja-JP': 'ナビゲーション', 'ko-KR': '내비게이션', es: 'Navegación', ar: 'التنقل', 'fr-FR': 'Navigation', ru: 'Навигация' },
     items: [
-      { zh: 'Breadcrumb 面包屑', en: 'Breadcrumb', slug: 'breadcrumb' },
-      { zh: 'Pagination 分页', en: 'Pagination', slug: 'pagination' },
-      { zh: 'Tabs 页签', en: 'Tabs', slug: 'tabs' },
-      { zh: 'Steps 步骤条', en: 'Steps', slug: 'steps' },
-      { zh: 'Menu 导航菜单', en: 'Menu', slug: 'menu' },
-      { zh: 'Anchor 锚点', en: 'Anchor', slug: 'anchor' },
-      { zh: 'Affix 固钉', en: 'Affix', slug: 'affix' },
-      { zh: 'BackTop 回到顶部', en: 'BackTop', slug: 'backtop' },
+      { slug: 'breadcrumb', labels: { 'zh-CN': 'Breadcrumb 面包屑', 'en-US': 'Breadcrumb', 'zh-TW': 'Breadcrumb 麵包屑', 'ja-JP': 'Breadcrumb パンくずリスト', 'ko-KR': 'Breadcrumb 빵조각 내비게이션', es: 'Ruta de navegación (breadcrumb)', ar: 'مسار التنقل Breadcrumb', "fr-FR": "Fil d'Ariane", ru: 'Хлебные крошки' } },
+      { slug: 'pagination', labels: { 'zh-CN': 'Pagination 分页', 'en-US': 'Pagination', 'zh-TW': 'Pagination 分頁', 'ja-JP': 'Pagination ページネーション', 'ko-KR': 'Pagination 페이지 매김', es: 'Paginación', ar: 'ترقيم الصفحات Pagination', 'fr-FR': 'Pagination', ru: 'Постраничная навигация' } },
+      { slug: 'tabs', labels: { 'zh-CN': 'Tabs 页签', 'en-US': 'Tabs', 'zh-TW': 'Tabs 分頁', 'ja-JP': 'Tabs タブ', 'ko-KR': 'Tabs 탭', es: 'Pestañas', ar: 'علامات التبويب Tabs', 'fr-FR': 'Onglets', ru: 'Вкладки' } },
+      { slug: 'steps', labels: { 'zh-CN': 'Steps 步骤条', 'en-US': 'Steps', 'zh-TW': 'Steps 步驟條', 'ja-JP': 'Steps ステップ', 'ko-KR': 'Steps 단계 표시', es: 'Pasos', ar: 'خطوات Steps', 'fr-FR': 'Étapes', ru: 'Шаги' } },
+      { slug: 'menu', labels: { 'zh-CN': 'Menu 导航菜单', 'en-US': 'Menu', 'zh-TW': 'Menu 導覽選單', 'ja-JP': 'Menu ナビゲーションメニュー', 'ko-KR': 'Menu 내비게이션 메뉴', es: 'Menú de navegación', ar: 'قائمة التنقل Menu', 'fr-FR': 'Menu de navigation', ru: 'Меню навигации' } },
+      { slug: 'anchor', labels: { 'zh-CN': 'Anchor 锚点', 'en-US': 'Anchor', 'zh-TW': 'Anchor 錨點', 'ja-JP': 'Anchor アンカー', 'ko-KR': 'Anchor 앵커', es: 'Ancla', ar: 'مرساة Anchor', 'fr-FR': 'Ancre', ru: 'Якорь' } },
+      { slug: 'affix', labels: { 'zh-CN': 'Affix 固钉', 'en-US': 'Affix', 'zh-TW': 'Affix 固釘', 'ja-JP': 'Affix 固定', 'ko-KR': 'Affix 고정', es: 'Anclaje', ar: 'تثبيت Affix', 'fr-FR': 'Ancrage', ru: 'Закрепление' } },
+      { slug: 'backtop', labels: { 'zh-CN': 'BackTop 回到顶部', 'en-US': 'BackTop', 'zh-TW': 'BackTop 返回頂部', 'ja-JP': 'BackTop 上に戻る', 'ko-KR': 'BackTop 맨 위로', es: 'Volver arriba', ar: 'العودة للأعلى BackTop', 'fr-FR': 'Retour en haut', ru: 'Наверх BackTop' } },
     ],
   },
 ]
 
 const guideGroups: SidebarGroup[] = [
   {
-    zh: '指南',
-    en: 'Guide',
+    labels: { 'zh-CN': '指南', 'en-US': 'Guide', 'zh-TW': '指南', 'ja-JP': 'ガイド', 'ko-KR': '가이드', es: 'Guía', ar: 'دليل', 'fr-FR': 'Guide', ru: 'Руководство' },
     items: [
-      { zh: '安装', en: 'Installation', slug: 'install' },
-      { zh: '快速上手', en: 'Quick Start', slug: 'quickstart' },
-      { zh: '主题', en: 'Theming', slug: 'theme' },
-      { zh: '主题定制台', en: 'Theme Studio', slug: 'theme-studio' },
+      { slug: 'install', labels: { 'zh-CN': '安装', 'en-US': 'Installation', 'zh-TW': '安裝', 'ja-JP': 'インストール', 'ko-KR': '설치', es: 'Instalación', ar: 'التثبيت', 'fr-FR': 'Installation', ru: 'Установка' } },
+      { slug: 'quickstart', labels: { 'zh-CN': '快速上手', 'en-US': 'Quick Start', 'zh-TW': '快速上手', 'ja-JP': 'クイックスタート', 'ko-KR': '빠른 시작', es: 'Inicio rápido', ar: 'البدء السريع', 'fr-FR': 'Démarrage rapide', ru: 'Быстрый старт' } },
+      { slug: 'theme', labels: { 'zh-CN': '主题', 'en-US': 'Theming', 'zh-TW': '主題', 'ja-JP': 'テーマ', 'ko-KR': '테마', es: 'Temas', ar: 'السمات', 'fr-FR': 'Thèmes', ru: 'Темы' } },
+      { slug: 'theme-studio', labels: { 'zh-CN': '主题定制台', 'en-US': 'Theme Studio', 'zh-TW': '主題定制台', 'ja-JP': 'テーマスタジオ', 'ko-KR': '테마 스튜디오', es: 'Estudio de temas', ar: 'استوديو السمات', 'fr-FR': 'Studio de thèmes', ru: 'Студия тем' } },
     ],
   },
 ]
 
 /** 按 locale 生成侧边栏（prefix 为 '/guide' 或 '/en/guide'，与文件目录结构一致） */
-function buildSidebar(prefix: string, groups: SidebarGroup[], isEn: boolean) {
+function buildSidebar(prefix: string, groups: SidebarGroup[], lang: Lang) {
   return groups.map((group) => ({
-    title: isEn ? group.en : group.zh,
+    title: group.labels[lang],
     collapsable: false,
     children: group.items.map((item) => `${prefix}/${item.slug}`),
   }))
 }
 
+// 九语言 site locales：key 为 URL 前缀（'/' 为中文真源，内容在 docs/ 根，其余在 docs/<key>/）。
+// 内容门禁：目标语言内容目录尚不存在时跳过（切换器不展示该语言），目录出现后自动失效（2026-10-15）
+const SITE_LOCALES = {
+  '/': {
+    label: '简体中文',
+    lang: 'zh-CN',
+    title: 'lh-ui-vue2 · 企业级 Vue 2.7 国风组件库',
+    description: '企业级 Vue 2.7 国风组件库',
+  },
+  '/en/': {
+    label: 'English',
+    lang: 'en-US',
+    title: 'lh-ui-vue2 · Enterprise Vue 2.7 Chinese-style UI Library',
+    description: 'Enterprise-grade Vue 2.7 ink-style component library',
+  },
+  '/zh-TW/': {
+    label: '繁體中文',
+    lang: 'zh-TW',
+    title: 'lh-ui-vue2 · 企業級 Vue 2.7 國風元件庫',
+    description: '企業級 Vue 2.7 國風元件庫',
+  },
+  '/ja/': {
+    label: '日本語',
+    lang: 'ja-JP',
+    title: 'lh-ui-vue2 · Vue 2.7 向け中国風 UI ライブラリ',
+    description: 'エンタープライズ向け Vue 2.7 中華風コンポーネントライブラリ',
+  },
+  '/ko/': {
+    label: '한국어',
+    lang: 'ko-KR',
+    title: 'lh-ui-vue2 · Vue 2.7 용 중국풍 UI 라이브러리',
+    description: '엔터프라이즈급 Vue 2.7 중국풍 컴포넌트 라이브러리',
+  },
+  '/es/': {
+    label: 'Español',
+    lang: 'es',
+    title: 'lh-ui-vue2 · Biblioteca de UI de estilo chino para Vue 2.7',
+    description: 'Biblioteca de componentes de estilo chino para Vue 2.7 de nivel empresarial',
+  },
+  '/ar/': {
+    label: 'العربية',
+    lang: 'ar',
+    title: 'lh-ui-vue2 · مكتبة واجهة صينية الطراز لـ Vue 2.7',
+    description: 'مكتبة مكوّنات احترافية لـ Vue 2.7 بأسلوب صيني',
+  },
+  '/fr/': {
+    label: 'Français',
+    lang: 'fr-FR',
+    title: 'lh-ui-vue2 · Bibliothèque d\'UI au style chinois pour Vue 2.7',
+    description: 'Bibliothèque de composants Vue 2.7 de style chinois pour les entreprises',
+  },
+  '/ru/': {
+    label: 'Русский',
+    lang: 'ru',
+    title: 'lh-ui-vue2 · Библиотека UI в китайском стиле для Vue 2.7',
+    description: 'Корпоративная библиотека компонентов Vue 2.7 в китайском стиле',
+  },
+}
+
+function buildSiteLocales() {
+  return Object.fromEntries(
+    Object.entries(SITE_LOCALES).filter(([prefix]) => {
+      if (prefix === '/') return true
+      const dir = prefix.replace(/^\/+|\/+$/g, '')
+      // __dirname 是 docs/.vuepress，locale 内容目录在 docs/<locale>，要上一层；
+      // 原实现漏了 '..'，永远解析到 docs/.vuepress/<locale>（不存在），
+      // 导致除 '/' 外全部 locale 被「门控」误过滤，siteData.locales 只剩根 locale
+      return existsSync(resolve(__dirname, '..', dir))
+    })
+  )
+}
+
 export default {
   // 部署到子路径（如 /lhui/vue2/）时通过 docs/.env.production 的 DOCS_BASE 配置
   base,
-  title: 'lh-ui-vue2',
+  // SEO <title> 用描述性文案（导航栏品牌标同时显示 title；vue2 站无 siteTitle 短名机制，
+  // 保持与家族其他站一致的描述性标题）。文案与 docs/部署/seo-meta.json 同源
+  title: 'lh-ui-vue2 · 企业级 Vue 2.7 国风组件库',
   description: '企业级 Vue 2.7 国风组件库',
   head: [
     // 静态资源放 .vuepress/public（v1 约定；VitePress 的 docs/public 已迁移），
     // href 写根绝对路径即可——非根 base 下 App.normalizeHeadTagUrls 会自动补前缀
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+    ['link', { rel: 'icon', sizes: '32x32', href: '/favicon.ico' }],
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
+    ['meta', { property: 'og:image', content: siteUrl + 'og.png' }],
     ['meta', { name: 'description', content: '企业级 Vue 2.7 国风组件库，基于 @lh-ui/share 共享层的 UI 层实现。' }],
     ['meta', { name: 'keywords', content: 'Vue2,Vue 2.7,Component,UI,lh-ui,国风,组件库,水墨' }],
-    ['meta', { property: 'og:title', content: 'lh-ui-vue2 - 企业级 Vue 2.7 国风组件库' }],
+    ['meta', { property: 'og:title', content: 'lh-ui-vue2 · 企业级 Vue 2.7 国风组件库' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:url', content: siteUrl }],
+    ['meta', { property: 'og:description', content: '企业级 Vue 2.7 国风组件库，基于 @lh-ui/share 共享层的 UI 层实现。' }],
+    // Twitter Card
+    ['meta', { name: 'twitter:card', content: 'summary' }],
+    ['meta', { name: 'twitter:title', content: 'lh-ui-vue2 · Enterprise Vue 2 Chinese-style UI Library' }],
+    [
+      'meta',
+      {
+        name: 'twitter:description',
+        content: 'Enterprise-grade Vue 2.7 UI component library with Chinese traditional aesthetics.',
+      },
+    ],
+    // JSON-LD structured data
+    [
+      'script',
+      { type: 'application/ld+json' },
+      JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'lh-ui-vue2',
+        description: '企业级 Vue 2.7 国风组件库',
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Web',
+        programmingLanguage: 'TypeScript',
+        url: siteUrl,
+        author: { '@type': 'Organization', name: 'lhgb.top' },
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
+      }),
+    ],
     ['script', {}, DARK_FOUC_SCRIPT],
   ],
   plugins: [
@@ -217,20 +317,7 @@ export default {
     // exclude：404 路由不该被收录；changefreq：组件库文档更新频率远低于 daily
     ['sitemap', { hostname: siteUrl, exclude: ['/404.html'], changefreq: 'weekly' }],
   ],
-  locales: {
-    '/': {
-      label: '简体中文',
-      lang: 'zh-CN',
-      title: 'lh-ui-vue2',
-      description: '企业级 Vue 2.7 国风组件库',
-    },
-    '/en/': {
-      label: 'English',
-      lang: 'en-US',
-      title: 'lh-ui-vue2',
-      description: 'Enterprise-grade Vue 2.7 ink-style component library',
-    },
-  },
+  locales: buildSiteLocales(),
   themeConfig: {
     // GitHub 徽标链接（v1 默认主题原生渲染 repo 图标）
     repo: 'lh-ui/lh-ui-vue2',
@@ -239,7 +326,8 @@ export default {
     logo: '/logo.svg',
     lastUpdated: true,
     smoothScroll: true,
-    // v1 内置搜索的 placeholder 只支持全局单值（不按 locale 取），用双语折中
+    // v1 内置搜索的 placeholder 只支持全局单值（不按 locale 取），九语言无法逐一切换，
+    // 用中英双语折中（其余语言用户看到同一提示词，搜索本身按当前页面内容匹配）
     searchPlaceholder: '搜索 / Search',
     searchMaxSuggestions: 10,
     locales: {
@@ -248,11 +336,11 @@ export default {
           { text: '指南', link: '/guide/install' },
           { text: '组件', link: '/components/button' },
           // 站点互链：各组件库文档统一部署在 www.lhgb.top/lhui/{库名}/
-          { text: 'Vue3 版', link: 'https://www.lhgb.top/lhui/plus/' },
+          { text: 'Vue3 版', link: 'https://www.lhgb.top/lhui/vue3/' },
         ],
         sidebar: {
-          '/guide/': buildSidebar('/guide', guideGroups, false),
-          '/components/': buildSidebar('/components', componentGroups, false),
+          '/guide/': buildSidebar('/guide', guideGroups, 'zh-CN' as Lang),
+          '/components/': buildSidebar('/components', componentGroups, 'zh-CN' as Lang),
         },
         lastUpdated: '最后更新',
       },
@@ -260,13 +348,105 @@ export default {
         nav: [
           { text: 'Guide', link: '/en/guide/install' },
           { text: 'Components', link: '/en/components/button' },
-          { text: 'Vue3 Version', link: 'https://www.lhgb.top/lhui/plus/' },
+          // 站点互链：各组件库文档统一部署在 www.lhgb.top/lhui/{库名}/
+          { text: 'Vue3 Version', link: 'https://www.lhgb.top/lhui/vue3/' },
         ],
         sidebar: {
-          '/en/guide/': buildSidebar('/en/guide', guideGroups, true),
-          '/en/components/': buildSidebar('/en/components', componentGroups, true),
+          '/en/guide/': buildSidebar('/en/guide', guideGroups, 'en-US' as Lang),
+          '/en/components/': buildSidebar('/en/components', componentGroups, 'en-US' as Lang),
         },
         lastUpdated: 'Last Updated',
+      },
+      '/zh-TW/': {
+        nav: [
+          { text: '指南', link: '/zh-TW/guide/install' },
+          { text: '元件', link: '/zh-TW/components/button' },
+          // 站点互链：各组件库文档统一部署在 www.lhgb.top/lhui/{库名}/
+          { text: 'Vue3 版', link: 'https://www.lhgb.top/lhui/vue3/' },
+        ],
+        sidebar: {
+          '/zh-TW/guide/': buildSidebar('/zh-TW/guide', guideGroups, 'zh-TW' as Lang),
+          '/zh-TW/components/': buildSidebar('/zh-TW/components', componentGroups, 'zh-TW' as Lang),
+        },
+        lastUpdated: '最後更新',
+      },
+      '/ja/': {
+        nav: [
+          { text: 'ガイド', link: '/ja/guide/install' },
+          { text: 'コンポーネント', link: '/ja/components/button' },
+          // 站点互链：各组件库文档统一部署在 www.lhgb.top/lhui/{库名}/
+          { text: 'Vue3 版', link: 'https://www.lhgb.top/lhui/vue3/' },
+        ],
+        sidebar: {
+          '/ja/guide/': buildSidebar('/ja/guide', guideGroups, 'ja-JP' as Lang),
+          '/ja/components/': buildSidebar('/ja/components', componentGroups, 'ja-JP' as Lang),
+        },
+        lastUpdated: '最終更新',
+      },
+      '/ko/': {
+        nav: [
+          { text: '가이드', link: '/ko/guide/install' },
+          { text: '컴포넌트', link: '/ko/components/button' },
+          // 站点互链：各组件库文档统一部署在 www.lhgb.top/lhui/{库名}/
+          { text: 'Vue3 버전', link: 'https://www.lhgb.top/lhui/vue3/' },
+        ],
+        sidebar: {
+          '/ko/guide/': buildSidebar('/ko/guide', guideGroups, 'ko-KR' as Lang),
+          '/ko/components/': buildSidebar('/ko/components', componentGroups, 'ko-KR' as Lang),
+        },
+        lastUpdated: '최근 업데이트',
+      },
+      '/es/': {
+        nav: [
+          { text: 'Guía', link: '/es/guide/install' },
+          { text: 'Componentes', link: '/es/components/button' },
+          // 站点互链：各组件库文档统一部署在 www.lhgb.top/lhui/{库名}/
+          { text: 'Versión Vue3', link: 'https://www.lhgb.top/lhui/vue3/' },
+        ],
+        sidebar: {
+          '/es/guide/': buildSidebar('/es/guide', guideGroups, 'es' as Lang),
+          '/es/components/': buildSidebar('/es/components', componentGroups, 'es' as Lang),
+        },
+        lastUpdated: 'Última actualización',
+      },
+      '/ar/': {
+        nav: [
+          { text: 'دليل', link: '/ar/guide/install' },
+          { text: 'المكوّنات', link: '/ar/components/button' },
+          // 站点互链：各组件库文档统一部署在 www.lhgb.top/lhui/{库名}/
+          { text: 'إصدار Vue3', link: 'https://www.lhgb.top/lhui/vue3/' },
+        ],
+        sidebar: {
+          '/ar/guide/': buildSidebar('/ar/guide', guideGroups, 'ar' as Lang),
+          '/ar/components/': buildSidebar('/ar/components', componentGroups, 'ar' as Lang),
+        },
+        lastUpdated: 'آخر تحديث',
+      },
+      '/fr/': {
+        nav: [
+          { text: 'Guide', link: '/fr/guide/install' },
+          { text: 'Composants', link: '/fr/components/button' },
+          // 站点互链：各组件库文档统一部署在 www.lhgb.top/lhui/{库名}/
+          { text: 'Version Vue3', link: 'https://www.lhgb.top/lhui/vue3/' },
+        ],
+        sidebar: {
+          '/fr/guide/': buildSidebar('/fr/guide', guideGroups, 'fr-FR' as Lang),
+          '/fr/components/': buildSidebar('/fr/components', componentGroups, 'fr-FR' as Lang),
+        },
+        lastUpdated: 'Dernière mise à jour',
+      },
+      '/ru/': {
+        nav: [
+          { text: 'Руководство', link: '/ru/guide/install' },
+          { text: 'Компоненты', link: '/ru/components/button' },
+          // 站点互链：各组件库文档统一部署在 www.lhgb.top/lhui/{库名}/
+          { text: 'Версия Vue3', link: 'https://www.lhgb.top/lhui/vue3/' },
+        ],
+        sidebar: {
+          '/ru/guide/': buildSidebar('/ru/guide', guideGroups, 'ru' as Lang),
+          '/ru/components/': buildSidebar('/ru/components', componentGroups, 'ru' as Lang),
+        },
+        lastUpdated: 'Последнее обновление',
       },
     },
   },

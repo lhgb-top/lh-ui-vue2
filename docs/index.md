@@ -20,7 +20,7 @@ hero:
       link: /components/button
     - theme: alt
       text: Vue3 版
-      link: https://lh-ui-plus.lhgb.top/
+      link: https://www.lhgb.top/lhui/vue3/
 
 features:
   - icon: 🖌️
@@ -51,10 +51,9 @@ features:
   - icon: 🧭
     title: 一个 core，多端 UI 层
     details: lh-ui 家族共享同一套 core 纯函数与样式源，Vue2 / Vue3 / React 各端表现一致，迁移成本趋近于零。
-    link: https://lh-ui-plus.lhgb.top/
+    link: https://www.lhgb.top/lhui/vue3/
     linkText: 访问 Vue3 版
 
 footer:
   message: lh-ui 家族 · 一个 core（@lh-ui/share），各框架只是 UI 层
-  copyright: Copyright © 2026 lh-ui
 ---

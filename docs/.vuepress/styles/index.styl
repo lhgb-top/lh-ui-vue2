@@ -301,6 +301,21 @@
   margin: 0;
 }
 
+/* 全站备案/版权行（#page-bottom 插槽，数据见 theme/beian.js） */
+.lh-beian {
+  text-align: center;
+  color: var(--docs-text-3);
+  font-size: 0.85rem;
+  margin: 0;
+  padding: 0 1.5rem 1.5rem;
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
 /* ------------------------------------------------------------------------------
    5. v-reveal 滚动渐入系统（指令在 theme/index.ts 注册）
       用法：<div v-reveal> 或 <div v-reveal="120">（delay 毫秒）
@@ -676,5 +691,71 @@
 
   .demo-block:hover {
     border-color: color-mix(in srgb, var(--lh-primary-color) 35%, var(--docs-divider));
+  }
+}
+
+/* 多屏文档阅读：长表格与代码在内容区内滚动，不撑开整页。 */
+.theme-default-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.theme-default-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.theme-default-content div[class*='language-'] {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.theme-default-content img,
+.theme-default-content video,
+.theme-default-content iframe {
+  max-width: 100%;
+}
+
+.demo-block__demo {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.demo-block__demo .anchor-scroller {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .lh-home__hero {
+    padding: 3.5rem 1rem 2rem;
+  }
+
+  .lh-home__features {
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+    padding: 1rem;
+  }
+
+  .theme-default-content {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .demo-block__header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .lh-home__action {
+    min-height: 44px;
+    padding-inline: 1.15rem;
+  }
+
+  .demo-block__demo {
+    padding: 12px;
   }
 }

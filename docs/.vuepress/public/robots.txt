@@ -1,3 +1,4 @@
+# lh-ui 家族文档站统一 robots（与 scripts/build-docs-all.mjs 生成内容保持一致，请勿手改）
 User-agent: *
 Allow: /
 

@@ -13,6 +13,7 @@ import Vue from 'vue'
  */
 import Navbar from '@theme/components/Navbar.vue'
 import DarkToggle from './components/DarkToggle.vue'
+import { beianCopyright } from './beian'
 
 interface HeroAction {
   theme?: string
@@ -56,6 +57,10 @@ export default Vue.extend({
         }
       ).frontmatter
       return fm?.footer ?? {}
+    },
+    // 备案/版权行（同步产物驱动，见 theme/beian.js）：v-html 渲染，结束年份取当前年
+    beianHtml(): string {
+      return beianCopyright(this.$lang, (this.$site as { base?: string }).base || '/')
     },
     isExternal(): (link?: string) => boolean {
       return (link?: string): boolean => !!link && /^https?:\/\//.test(link)
@@ -203,11 +208,9 @@ export default Vue.extend({
           {{ footer.message }}
         </p>
         <p
-          v-if="footer.copyright"
           class="lh-home__footer-copyright"
-        >
-          {{ footer.copyright }}
-        </p>
+          v-html="beianHtml"
+        />
       </footer>
     </main>
     <DarkToggle />

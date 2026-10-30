@@ -28,15 +28,14 @@ import type { LhThemePresetName } from '@lh-ui/share/theme'
 
 interface TokenField {
   key: string
-  label: string
-  labelEn: string
+  /** 九语言展示名（与 docs 站语言键一致） */
+  labels: Record<string, string>
   /** 空值表示跟随默认链路（如 selected-color → primary-color-active） */
   optional?: boolean
 }
 
 interface TokenGroup {
-  title: string
-  titleEn: string
+  labels: Record<string, string>
   tokens: TokenField[]
 }
 
@@ -64,62 +63,166 @@ const DEFAULTS: Record<string, string> = {
 
 const GROUPS: TokenGroup[] = [
   {
-    title: '主色',
-    titleEn: 'Primary',
+    labels: {
+      'zh-CN': '主色',
+      'en-US': 'Primary',
+      'zh-TW': '主色',
+      'ja-JP': 'メインカラー',
+      'ko-KR': '주색',
+      es: 'Color principal',
+      ar: 'اللون الأساسي',
+      'fr-FR': 'Couleur principale',
+      ru: 'Основной цвет',
+    },
     tokens: [
-      { key: '--lh-primary-color', label: '主色', labelEn: 'Primary' },
-      { key: '--lh-primary-color-hover', label: '悬停', labelEn: 'Hover' },
-      { key: '--lh-primary-color-active', label: '按压', labelEn: 'Active' },
-      { key: '--lh-primary-color-bg', label: '主色底', labelEn: 'Primary bg' },
-      { key: '--lh-primary-color-border', label: '主色边框', labelEn: 'Primary border' },
+      {
+        key: '--lh-primary-color',
+        labels: { 'zh-CN': '主色', 'en-US': 'Primary', 'zh-TW': '主色', 'ja-JP': 'メインカラー', 'ko-KR': '주색', es: 'Color principal', ar: 'اللون الأساسي', 'fr-FR': 'Couleur principale', ru: 'Основной цвет' },
+      },
+      {
+        key: '--lh-primary-color-hover',
+        labels: { 'zh-CN': '悬停', 'en-US': 'Hover', 'zh-TW': '懸停', 'ja-JP': 'ホバー', 'ko-KR': '마우스오버', es: 'Hover', ar: 'تمرير', 'fr-FR': 'Survol', ru: 'При наведении' },
+      },
+      {
+        key: '--lh-primary-color-active',
+        labels: { 'zh-CN': '按压', 'en-US': 'Active', 'zh-TW': '按壓', 'ja-JP': '押下時', 'ko-KR': '누름', es: 'Activo', ar: 'الضغط', 'fr-FR': 'Activé', ru: 'При нажатии' },
+      },
+      {
+        key: '--lh-primary-color-bg',
+        labels: { 'zh-CN': '主色底', 'en-US': 'Primary bg', 'zh-TW': '主色底', 'ja-JP': 'メインカラー背景', 'ko-KR': '주색 배경', es: 'Fondo principal', ar: 'خلفية اللون الأساسي', 'fr-FR': 'Fond principal', ru: 'Фон основного' },
+      },
+      {
+        key: '--lh-primary-color-border',
+        labels: { 'zh-CN': '主色边框', 'en-US': 'Primary border', 'zh-TW': '主色邊框', 'ja-JP': 'メインカラー境界', 'ko-KR': '주색 테두리', es: 'Borde principal', ar: 'حدود اللون الأساسي', 'fr-FR': 'Bordure principale', ru: 'Граница основного' },
+      },
     ],
   },
   {
-    title: '主色衍生',
-    titleEn: 'Primary-derived',
+    labels: {
+      'zh-CN': '主色衍生',
+      'en-US': 'Primary-derived',
+      'zh-TW': '主色衍生',
+      'ja-JP': 'メインカラー派生',
+      'ko-KR': '주색 파생',
+      es: 'Derivados del principal',
+      ar: 'مشتقات اللون الأساسي',
+      'fr-FR': 'Dérivés du principal',
+      ru: 'Производные основного',
+    },
     tokens: [
-      { key: '--lh-color-on-primary', label: '主色底文字', labelEn: 'Text on primary' },
+      {
+        key: '--lh-color-on-primary',
+        labels: { 'zh-CN': '主色底文字', 'en-US': 'Text on primary', 'zh-TW': '主色底文字', 'ja-JP': 'メインカラー上の文字', 'ko-KR': '주색 위 글자', es: 'Texto sobre principal', ar: 'النص على اللون الأساسي', 'fr-FR': 'Texte sur principal', ru: 'Текст на основном' },
+      },
       {
         key: '--lh-selected-color',
-        label: '选中态文字',
-        labelEn: 'Selected text',
+        labels: { 'zh-CN': '选中态文字', 'en-US': 'Selected text', 'zh-TW': '選中態文字', 'ja-JP': '選択状態の文字', 'ko-KR': '선택된 글자', es: 'Texto seleccionado', ar: 'النص المحدد', 'fr-FR': 'Texte sélectionné', ru: 'Выделенный текст' },
         optional: true,
       },
     ],
   },
   {
-    title: '功能色',
-    titleEn: 'Functional',
+    labels: {
+      'zh-CN': '功能色',
+      'en-US': 'Functional',
+      'zh-TW': '功能色',
+      'ja-JP': '機能色',
+      'ko-KR': '기능색',
+      es: 'Colores funcionales',
+      ar: 'ألوان وظيفية',
+      'fr-FR': 'Couleurs fonctionnelles',
+      ru: 'Функциональные цвета',
+    },
     tokens: [
-      { key: '--lh-success-color', label: '成功', labelEn: 'Success' },
-      { key: '--lh-warning-color', label: '警告', labelEn: 'Warning' },
-      { key: '--lh-danger-color', label: '危险', labelEn: 'Danger' },
-      { key: '--lh-info-color', label: '信息', labelEn: 'Info' },
+      {
+        key: '--lh-success-color',
+        labels: { 'zh-CN': '成功', 'en-US': 'Success', 'zh-TW': '成功', 'ja-JP': '成功', 'ko-KR': '성공', es: 'Éxito', ar: 'نجاح', 'fr-FR': 'Succès', ru: 'Успех' },
+      },
+      {
+        key: '--lh-warning-color',
+        labels: { 'zh-CN': '警告', 'en-US': 'Warning', 'zh-TW': '警告', 'ja-JP': '警告', 'ko-KR': '경고', es: 'Advertencia', ar: 'تحذير', 'fr-FR': 'Avertissement', ru: 'Предупреждение' },
+      },
+      {
+        key: '--lh-danger-color',
+        labels: { 'zh-CN': '危险', 'en-US': 'Danger', 'zh-TW': '危險', 'ja-JP': '危険', 'ko-KR': '위험', es: 'Peligro', ar: 'خطر', 'fr-FR': 'Danger', ru: 'Опасность' },
+      },
+      {
+        key: '--lh-info-color',
+        labels: { 'zh-CN': '信息', 'en-US': 'Info', 'zh-TW': '資訊', 'ja-JP': '情報', 'ko-KR': '정보', es: 'Información', ar: 'معلومات', 'fr-FR': 'Info', ru: 'Информация' },
+      },
     ],
   },
   {
-    title: '文本',
-    titleEn: 'Text',
+    labels: {
+      'zh-CN': '文本',
+      'en-US': 'Text',
+      'zh-TW': '文字',
+      'ja-JP': 'テキスト',
+      'ko-KR': '텍스트',
+      es: 'Texto',
+      ar: 'النص',
+      'fr-FR': 'Texte',
+      ru: 'Текст',
+    },
     tokens: [
-      { key: '--lh-text-primary', label: '主要文字', labelEn: 'Primary text' },
-      { key: '--lh-text-regular', label: '常规文字', labelEn: 'Regular text' },
-      { key: '--lh-text-secondary', label: '次要文字', labelEn: 'Secondary text' },
+      {
+        key: '--lh-text-primary',
+        labels: { 'zh-CN': '主要文字', 'en-US': 'Primary text', 'zh-TW': '主要文字', 'ja-JP': '主要テキスト', 'ko-KR': '주요 글자', es: 'Texto principal', ar: 'النص الرئيسي', 'fr-FR': 'Texte principal', ru: 'Основной текст' },
+      },
+      {
+        key: '--lh-text-regular',
+        labels: { 'zh-CN': '常规文字', 'en-US': 'Regular text', 'zh-TW': '常規文字', 'ja-JP': '通常テキスト', 'ko-KR': '일반 글자', es: 'Texto regular', ar: 'النص العادي', 'fr-FR': 'Texte normal', ru: 'Обычный текст' },
+      },
+      {
+        key: '--lh-text-secondary',
+        labels: { 'zh-CN': '次要文字', 'en-US': 'Secondary text', 'zh-TW': '次要文字', 'ja-JP': '補助テキスト', 'ko-KR': '보조 글자', es: 'Texto secundario', ar: 'النص الثانوي', 'fr-FR': 'Texte secondaire', ru: 'Вторичный текст' },
+      },
     ],
   },
   {
-    title: '背景',
-    titleEn: 'Background',
+    labels: {
+      'zh-CN': '背景',
+      'en-US': 'Background',
+      'zh-TW': '背景',
+      'ja-JP': '背景',
+      'ko-KR': '배경',
+      es: 'Fondo',
+      ar: 'الخلفية',
+      'fr-FR': 'Fond',
+      ru: 'Фон',
+    },
     tokens: [
-      { key: '--lh-bg-color', label: '容器背景', labelEn: 'Container bg' },
-      { key: '--lh-bg-color-page', label: '页面背景', labelEn: 'Page bg' },
+      {
+        key: '--lh-bg-color',
+        labels: { 'zh-CN': '容器背景', 'en-US': 'Container bg', 'zh-TW': '容器背景', 'ja-JP': 'コンテナ背景', 'ko-KR': '컨테이너 배경', es: 'Fondo del contenedor', ar: 'خلفية الحاوية', 'fr-FR': 'Fond du conteneur', ru: 'Фон контейнера' },
+      },
+      {
+        key: '--lh-bg-color-page',
+        labels: { 'zh-CN': '页面背景', 'en-US': 'Page bg', 'zh-TW': '頁面背景', 'ja-JP': 'ページ背景', 'ko-KR': '페이지 배경', es: 'Fondo de página', ar: 'خلفية الصفحة', 'fr-FR': 'Fond de page', ru: 'Фон страницы' },
+      },
     ],
   },
   {
-    title: '边框',
-    titleEn: 'Border',
+    labels: {
+      'zh-CN': '边框',
+      'en-US': 'Border',
+      'zh-TW': '邊框',
+      'ja-JP': '境界線',
+      'ko-KR': '테두리',
+      es: 'Borde',
+      ar: 'الحدود',
+      'fr-FR': 'Bordure',
+      ru: 'Граница',
+    },
     tokens: [
-      { key: '--lh-border-color-base', label: '基础边框', labelEn: 'Base border' },
-      { key: '--lh-border-color-light', label: '浅边框', labelEn: 'Light border' },
+      {
+        key: '--lh-border-color-base',
+        labels: { 'zh-CN': '基础边框', 'en-US': 'Base border', 'zh-TW': '基礎邊框', 'ja-JP': '基本境界', 'ko-KR': '기본 테두리', es: 'Borde base', ar: 'الحدود الأساسية', 'fr-FR': 'Bordure de base', ru: 'Базовая граница' },
+      },
+      {
+        key: '--lh-border-color-light',
+        labels: { 'zh-CN': '浅边框', 'en-US': 'Light border', 'zh-TW': '淺邊框', 'ja-JP': '明るい境界', 'ko-KR': '밝은 테두리', es: 'Borde claro', ar: 'الحدود الفاتحة', 'fr-FR': 'Bordure claire', ru: 'Светлая граница' },
+      },
     ],
   },
 ]
@@ -138,11 +241,30 @@ export default defineComponent({
     }
   },
   computed: {
-    isEn(): boolean {
-      // VuePress 1.x 原生 $lang（SSR 正确）；VitePress 无 $lang，退回 pathname 前缀
+    /**
+     * 当前页面语言键（docs 站九语言统一）。
+     * VuePress 1.x 有原生 $lang（SSR 正确）；VitePress 无 $lang，退回 pathname 前缀。
+     * 中文真源在根路径，其余语言在 /<locale-key>/ 前缀下。
+     */
+    lang(): string {
       const lang = (this as unknown as { $lang?: string }).$lang
-      if (lang) return lang === 'en-US'
-      return typeof location !== 'undefined' && location.pathname.includes('/en/')
+      if (lang) return lang
+      if (typeof location === 'undefined') return 'zh-CN'
+      const path = location.pathname
+      const PREFIX_TO_LANG: Record<string, string> = {
+        '/en/': 'en-US',
+        '/zh-TW/': 'zh-TW',
+        '/ja/': 'ja-JP',
+        '/ko/': 'ko-KR',
+        '/es/': 'es',
+        '/ar/': 'ar',
+        '/fr/': 'fr-FR',
+        '/ru/': 'ru',
+      }
+      for (const [prefix, key] of Object.entries(PREFIX_TO_LANG)) {
+        if (path.includes(prefix)) return key
+      }
+      return 'zh-CN'
     },
     /** Options API 下模板只能访问实例成员，模块常量须经 computed 暴露 */
     presets() {
@@ -176,36 +298,149 @@ export default defineComponent({
 ${buildPresetStyleText(this.exportVars)}
 `
     },
+    /** 界面文案九语言字典；未知语言回退中文 */
     t(): Record<string, string> {
-      return this.isEn
-        ? {
-            preset: 'Preset',
-            custom: 'Custom',
-            preview: 'Live preview',
-            light: 'Light',
-            dark: 'Dark',
-            export: 'Export SCSS',
-            copy: 'Copy',
-            copied: 'Copied',
-            download: 'Download .scss',
-            reset: 'Reset',
-            hint: 'Tokens you edit apply to the preview area only (same mechanism as ConfigProvider). The exported file also works in dark mode.',
-            followDefault: 'follows default chain',
-          }
-        : {
-            preset: '预设',
-            custom: '自定义',
-            preview: '实时预览',
-            light: '明色',
-            dark: '暗色',
-            export: '导出 SCSS',
-            copy: '复制',
-            copied: '已复制',
-            download: '下载 .scss',
-            reset: '重置',
-            hint: '编辑的令牌只作用于预览区（与 ConfigProvider 同机制）；导出的文件已包含暗色适配。',
-            followDefault: '跟随默认链路',
-          }
+      const T: Record<string, Record<string, string>> = {
+        preset: {
+          'zh-CN': '预设',
+          'en-US': 'Preset',
+          'zh-TW': '預設',
+          'ja-JP': 'プリセット',
+          'ko-KR': '사전 설정',
+          es: 'Predefinido',
+          ar: 'مسبق الإعداد',
+          'fr-FR': 'Préréglage',
+          ru: 'Пресет',
+        },
+        custom: {
+          'zh-CN': '自定义',
+          'en-US': 'Custom',
+          'zh-TW': '自訂',
+          'ja-JP': 'カスタム',
+          'ko-KR': '사용자 정의',
+          es: 'Personalizado',
+          ar: 'مخصص',
+          'fr-FR': 'Personnalisé',
+          ru: 'Пользовательский',
+        },
+        preview: {
+          'zh-CN': '实时预览',
+          'en-US': 'Live preview',
+          'zh-TW': '即時預覽',
+          'ja-JP': 'ライブプレビュー',
+          'ko-KR': '실시간 미리보기',
+          es: 'Vista previa en vivo',
+          ar: 'معاينة مباشرة',
+          'fr-FR': 'Aperçu en direct',
+          ru: 'Живой предпросмотр',
+        },
+        light: {
+          'zh-CN': '明色',
+          'en-US': 'Light',
+          'zh-TW': '明色',
+          'ja-JP': 'ライト',
+          'ko-KR': '라이트',
+          es: 'Claro',
+          ar: 'فاتح',
+          'fr-FR': 'Clair',
+          ru: 'Светлая',
+        },
+        dark: {
+          'zh-CN': '暗色',
+          'en-US': 'Dark',
+          'zh-TW': '暗色',
+          'ja-JP': 'ダーク',
+          'ko-KR': '다크',
+          es: 'Oscuro',
+          ar: 'داكن',
+          'fr-FR': 'Sombre',
+          ru: 'Тёмная',
+        },
+        export: {
+          'zh-CN': '导出 SCSS',
+          'en-US': 'Export SCSS',
+          'zh-TW': '匯出 SCSS',
+          'ja-JP': 'SCSS をエクスポート',
+          'ko-KR': 'SCSS 내보내기',
+          es: 'Exportar SCSS',
+          ar: 'تصدير SCSS',
+          'fr-FR': 'Exporter SCSS',
+          ru: 'Экспорт SCSS',
+        },
+        copy: {
+          'zh-CN': '复制',
+          'en-US': 'Copy',
+          'zh-TW': '複製',
+          'ja-JP': 'コピー',
+          'ko-KR': '복사',
+          es: 'Copiar',
+          ar: 'نسخ',
+          'fr-FR': 'Copier',
+          ru: 'Копировать',
+        },
+        copied: {
+          'zh-CN': '已复制',
+          'en-US': 'Copied',
+          'zh-TW': '已複製',
+          'ja-JP': 'コピーしました',
+          'ko-KR': '복사됨',
+          es: 'Copiado',
+          ar: 'تم النسخ',
+          'fr-FR': 'Copié',
+          ru: 'Скопировано',
+        },
+        download: {
+          'zh-CN': '下载 .scss',
+          'en-US': 'Download .scss',
+          'zh-TW': '下載 .scss',
+          'ja-JP': '.scss をダウンロード',
+          'ko-KR': '.scss 다운로드',
+          es: 'Descargar .scss',
+          ar: 'تنزيل .scss',
+          'fr-FR': 'Télécharger .scss',
+          ru: 'Скачать .scss',
+        },
+        reset: {
+          'zh-CN': '重置',
+          'en-US': 'Reset',
+          'zh-TW': '重設',
+          'ja-JP': 'リセット',
+          'ko-KR': '재설정',
+          es: 'Restablecer',
+          ar: 'إعادة تعيين',
+          'fr-FR': 'Réinitialiser',
+          ru: 'Сбросить',
+        },
+        hint: {
+          'zh-CN': '编辑的令牌只作用于预览区（与 ConfigProvider 同机制）；导出的文件已包含暗色适配。',
+          'en-US':
+            'Tokens you edit apply to the preview area only (same mechanism as ConfigProvider). The exported file also works in dark mode.',
+          'zh-TW': '編輯的令牌只作用於預覽區（與 ConfigProvider 同機制）；匯出的檔案已包含暗色適配。',
+          'ja-JP':
+            '編集したトークンはプレビューエリアにのみ適用されます（ConfigProvider と同じ仕組み）。エクスポートしたファイルにもダークモード適応が含まれます。',
+          'ko-KR':
+            '편집한 토큰은 미리보기 영역에만 적용됩니다(ConfigProvider 와 동일한 방식). 내보낸 파일에도 다크 모드 적응이 포함되어 있습니다.',
+          es: 'Los tokens que editas solo se aplican al área de vista previa (mismo mecanismo que ConfigProvider). El archivo exportado también funciona en modo oscuro.',
+          ar: 'الرموز التي تعدّلها تنطبق فقط على منطقة المعاينة (نفس آلية ConfigProvider). الملف المُصدَّر يدعم أيضاً الوضع الداكن.',
+          'fr-FR': "Les jetons que vous modifiez ne s'appliquent qu'à la zone d'aperçu (même mécanisme que ConfigProvider). Le fichier exporté fonctionne aussi en mode sombre.",
+          ru: 'Токены, которые вы редактируете, применяются только к области предпросмотра (тот же механизм, что у ConfigProvider). Экспортированный файл также поддерживает тёмную тему.',
+        },
+        followDefault: {
+          'zh-CN': '跟随默认链路',
+          'en-US': 'follows default chain',
+          'zh-TW': '跟隨預設鏈路',
+          'ja-JP': 'デフォルトチェーンに従う',
+          'ko-KR': '기본 체인 따르기',
+          es: 'sigue la cadena predeterminada',
+          ar: 'يتبع السلسلة الافتراضية',
+          'fr-FR': 'suit la chaîne par défaut',
+          ru: 'следует цепочке по умолчанию',
+        },
+      }
+      const lang = this.lang
+      const out: Record<string, string> = {}
+      for (const key in T) out[key] = T[key][lang] ?? T[key]['zh-CN']
+      return out
     },
   },
   /** 挂载时用站点当前生效值初始化（站点可能已切到别的预设） */
@@ -271,10 +506,14 @@ ${buildPresetStyleText(this.exportVars)}
       this.selectedPreset = 'cerblue'
     },
     tField(t: TokenField) {
-      return this.isEn ? t.labelEn : t.label
+      return t.labels[this.lang] ?? t.labels['zh-CN']
     },
     tGroup(g: TokenGroup) {
-      return this.isEn ? g.titleEn : g.title
+      return g.labels[this.lang] ?? g.labels['zh-CN']
+    },
+    /** 预设名是意境词品牌名：中文站显中文，其余语言显英文对照名 */
+    presetLabel(p: { label: string; labelEn: string }) {
+      return this.lang === 'zh-CN' ? p.label : p.labelEn
     },
     async copyExport() {
       try {
@@ -316,7 +555,7 @@ ${buildPresetStyleText(this.exportVars)}
             :key="p.name"
             :value="p.name"
           >
-            {{ isEn ? p.labelEn : p.label }}（{{ p.name }}）
+            {{ presetLabel(p) }}（{{ p.name }}）
           </option>
           <option value="custom">{{ t.custom }}</option>
         </select>
@@ -332,7 +571,7 @@ ${buildPresetStyleText(this.exportVars)}
     <div class="theme-studio__panel">
       <div
         v-for="g in groups"
-        :key="g.title"
+        :key="g.labels['zh-CN']"
         class="theme-studio__group"
       >
         <div class="theme-studio__group-title">{{ tGroup(g) }}</div>

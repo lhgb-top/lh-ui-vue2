@@ -49,9 +49,55 @@ const revealObserver = {
   },
 }
 
-export default ({ Vue }) => {
+// 语言切换不入历史栈（2026-10-15）：默认主题语言下拉是 RouterLink → router.push，
+// 每切一种语言 push 一条历史，同一页面试 N 种语言就要 back N 次。
+// 这里在全局守卫里识别「locale 前缀跨段」的跳转（如 `/guide/x` ↔ `/ko/guide/x`），
+// 改走 router.replace：保持 SPA 无刷新，且不留历史条目，back 直达切换前的页面。
+// replacing 标志防 replace 自身重入守卫。
+//
+// 首屏导航必须放行（2026-10-16 修正）：SSR 构建 / 浏览器首次进入时 from 是
+// vue-router 的 START 路由（path '/'、matched 为空）。原实现只按 from.path 取段
+// 得到 ''，与任何目标 locale 段（'en'、'ko'…）都不相等，误判为「跨段」，
+// 于是 next(false) + router.replace 的重入 dance 在 SSR 下把导航卡死——
+// 路由停在空状态，GlobalLayout 不渲染，updateMeta 根 mixin 不执行，
+// SSR 模板求值缺 pageMeta 直接抛 ReferenceError，非默认 locale 页面全部渲染失败。
+// START 路由本身没有历史条目可保，push 与 replace 无差别，直接放行即可。
+const VUEPRESS_LOCALE_PREFIXES = ['', 'en', 'zh-TW', 'ja', 'ko', 'es', 'ar', 'fr', 'ru']
+
+function localeSegmentOf(path) {
+  const first = path.replace(/^\/+/, '').split('/')[0]
+  return VUEPRESS_LOCALE_PREFIXES.includes(first) ? first : ''
+}
+
+function setupLocaleReplaceNavigation(router) {
+  let replacing = null
+  router.beforeEach((to, from, next) => {
+    if (replacing !== null && to.path === replacing) {
+      replacing = null
+      next()
+      return
+    }
+    // 首屏（START，matched 为空）直接放行，不做 push→replace 改写
+    if (!from.matched.length) {
+      next()
+      return
+    }
+    if (localeSegmentOf(to.path) !== localeSegmentOf(from.path)) {
+      replacing = to.path
+      next(false)
+      router.replace(to.fullPath)
+      return
+    }
+    next()
+  })
+}
+
+export default ({ Vue, router }) => {
   // 库全量注册：demo 模板字符串直接使用全局 Lh* 组件
   Vue.use(LhUIVue2)
+
+  // 语言切换：push → replace（见 setupLocaleReplaceNavigation 注释）
+  setupLocaleReplaceNavigation(router)
 
   // 命令式服务挂全局：demo 的 methods 直接裸写 LhMessage.success(...)（浏览器全局解析）。
   // 与 dev/demo-main.ts 相同接线，此处是 docs 活渲染的专有配置，不进文档代码块；仅客户端
