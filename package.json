@@ -18,16 +18,17 @@
   "homepage": "https://www.lhgb.top/lhui/vue2/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lh-ui/lh-ui-vue2.git"
+    "url": "git+https://github.com/lhgb-top/lh-ui-vue2.git"
   },
   "bugs": {
-    "url": "https://github.com/lh-ui/lh-ui-vue2/issues"
+    "url": "https://github.com/lhgb-top/lh-ui-vue2/issues"
   },
   "engines": {
     "node": ">=20"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "main": "lib/index.js",
   "module": "es/index.js",

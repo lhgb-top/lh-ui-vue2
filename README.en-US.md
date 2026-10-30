@@ -3,6 +3,8 @@
 **The Vue 2.7 UI layer of the lh-ui family — an enterprise-grade component library with a Chinese
 "国风 / 水墨" visual language. One framework-agnostic core, one UI layer per framework.**
 
+📖 **Docs**: <https://www.lhgb.top/lhui/vue2/>
+
 [简体中文](./README.md) | English
 
 ---

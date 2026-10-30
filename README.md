@@ -2,6 +2,8 @@
 
 **lh-ui 家族的 Vue 2.7 UI 层 —— 企业级国风水墨组件库。一个框架无关的 core，每个框架一个 UI 层。**
 
+📖 **文档站**：<https://www.lhgb.top/lhui/vue2/>
+
 简体中文 | [English](./README.en-US.md)
 
 ---
