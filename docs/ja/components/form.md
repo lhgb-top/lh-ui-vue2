@@ -76,7 +76,7 @@ export default {
 | --- | --- | --- | --- |
 | model | データモデル（必須） | `Record<string, unknown>` | — |
 | rules | バリデーションルール（キーは prop のパス） | `Record<string, LhFormRule[]>` | — |
-| labelPosition | ラベルの位置 | `'left' \| 'right' \| 'top'` | `'right'` |
+| labelPosition | ラベルの位置（left / right は Element Plus の口径に従いコントロール左側ラベルの文字揃え方向であり位置ではない；top / bottom はコントロールの上 / 下） | `'left' \| 'right' \| 'top' \| 'bottom'` | `'right'` |
 | labelWidth | ラベルの幅 | `string \| number` | — |
 | inline | インラインレイアウト | `boolean` | `false` |
 

@@ -76,7 +76,7 @@ export default {
 | --- | --- | --- | --- |
 | model | 資料模型（必傳） | `Record<string, unknown>` | — |
 | rules | 校驗規則（鍵為 prop 路徑） | `Record<string, LhFormRule[]>` | — |
-| labelPosition | 標籤位置 | `'left' \| 'right' \| 'top'` | `'right'` |
+| labelPosition | 標籤位置（left / right 沿 Element Plus 口徑為控制項左側標籤的文字對齊方向而非位置；top / bottom 為控制項上方 / 下方） | `'left' \| 'right' \| 'top' \| 'bottom'` | `'right'` |
 | labelWidth | 標籤寬度 | `string \| number` | — |
 | inline | 行內佈局 | `boolean` | `false` |
 

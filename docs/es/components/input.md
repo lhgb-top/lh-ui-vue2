@@ -43,6 +43,27 @@ export default {
 <!-- gen-demo-code:end -->
 </DemoBlock>
 
+## Etiqueta y etiqueta flotante
+
+Usa `label` para asignar una etiqueta al control y `labelPosition` para ubicarla; hay cinco opciones (por defecto `float`):
+
+- `float` (por defecto): etiqueta flotante. La etiqueta se muestra dentro del campo como placeholder (excluye a `placeholder`); al enfocar o cuando hay un valor flota hacia la muesca superior izquierda del campo y se reduce. Con valor no vuelve a su lugar al perder el foco; solo regresa cuando el valor está vacío
+- `top` / `bottom`: la etiqueta se coloca de forma estática encima / debajo del control (sin flotar ni reducirse)
+- `left` / `right`: la etiqueta va en la misma línea que el control, a su izquierda / derecha. `labelWidth` fija el ancho de la etiqueta (solo surte efecto en estas dos posiciones; los números se interpretan en px y las cadenas se usan tal cual)
+
+```vue
+<template>
+  <!-- 浮动标签（默认 float）：聚焦或有值时浮到左上缺口 -->
+  <LhInput v-model="value" label="姓名" />
+  <!-- 标签在上方 / 下方 -->
+  <LhInput v-model="value" label="姓名" label-position="top" />
+  <LhInput v-model="value" label="姓名" label-position="bottom" />
+  <!-- 标签在控件左 / 右侧；label-width 定宽，仅 left / right 生效 -->
+  <LhInput v-model="value" label="姓名" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="姓名" label-position="right" />
+</template>
+```
+
 ## Props
 
 | Propiedad | Descripción | Tipo | Predeterminado |
@@ -65,6 +86,8 @@ export default {
 | tabindex | Atributo tabindex nativo | `number \| string` | — |
 | inputStyle | Estilo en línea del elemento de entrada | `Record<string, string>` | — |
 | label | Etiqueta flotante (excluye a placeholder) | `string` | — |
+| labelPosition | Posición de la etiqueta: `float` (por defecto, etiqueta flotante——al enfocar o con valor flota a la muesca superior izquierda y se reduce; con valor no vuelve al perder el foco) / `top` / `bottom` (estática arriba / abajo) / `left` / `right` (en línea en la misma fila) | `'float' \| 'top' \| 'left' \| 'right' \| 'bottom'` | `'float'` |
+| labelWidth | Ancho fijo de la etiqueta, solo efectivo en left / right (los números se interpretan en px, las cadenas se usan tal cual) | `string \| number` | — |
 | themeVars / bgPattern / sx | Sobrescritura del tema | — | — |
 
 ## Eventos

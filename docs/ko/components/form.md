@@ -76,7 +76,7 @@ export default {
 | --- | --- | --- | --- |
 | model | 데이터 모델 (필수) | `Record<string, unknown>` | — |
 | rules | 유효성 검사 규칙 (키는 prop 경로) | `Record<string, LhFormRule[]>` | — |
-| labelPosition | 라벨 위치 | `'left' \| 'right' \| 'top'` | `'right'` |
+| labelPosition | 라벨 위치 (left / right는 Element Plus 관례에 따라 컨트롤 왼쪽 라벨의 텍스트 정렬 방향이며 위치가 아님; top / bottom은 컨트롤 위 / 아래) | `'left' \| 'right' \| 'top' \| 'bottom'` | `'right'` |
 | labelWidth | 라벨 너비 | `string \| number` | — |
 | inline | 인라인 레이아웃 | `boolean` | `false` |
 

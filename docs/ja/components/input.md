@@ -43,6 +43,27 @@ export default {
 <!-- gen-demo-code:end -->
 </DemoBlock>
 
+## ラベルとフローティングラベル
+
+`label` でコントロールのラベルを指定し、`labelPosition` でラベルの位置を制御します。5 種類あります（デフォルトは `float`）：
+
+- `float`（デフォルト）：フローティングラベル。ラベルは枠内にプレースホルダーとして表示され（placeholder と排他）、フォーカス時または値があるときに左上の切欠きへ浮動して縮小します。値がある状態でフォーカスを外しても元に戻らず、空のときだけ戻ります
+- `top` / `bottom`：ラベルをコントロールの上 / 下に静的に配置します（浮動も縮小もしません）
+- `left` / `right`：ラベルをコントロールと同じ行にインライン配置し、コントロールの左 / 右に置きます。`labelWidth` でラベル幅を固定できます（この 2 つの位置でのみ有効、数値は px、文字列はそのまま）
+
+```vue
+<template>
+  <!-- 浮动标签（默认 float）：聚焦或有值时浮到左上缺口 -->
+  <LhInput v-model="value" label="姓名" />
+  <!-- 标签在上方 / 下方 -->
+  <LhInput v-model="value" label="姓名" label-position="top" />
+  <LhInput v-model="value" label="姓名" label-position="bottom" />
+  <!-- 标签在控件左 / 右侧；label-width 定宽，仅 left / right 生效 -->
+  <LhInput v-model="value" label="姓名" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="姓名" label-position="right" />
+</template>
+```
+
 ## Props
 
 | プロパティ | 説明 | 型 | デフォルト値 |
@@ -65,6 +86,8 @@ export default {
 | tabindex | ネイティブ tabindex | `number \| string` | — |
 | inputStyle | 入力要素のインラインスタイル | `Record<string, string>` | — |
 | label | 浮動ラベル（placeholder と排他） | `string` | — |
+| labelPosition | ラベルの位置：`float`（デフォルト、フローティングラベル——フォーカス時/入力済み時に左上の切欠きへ浮動して縮小、値ありのままフォーカスを外しても戻らない）/ `top` / `bottom`（静的に上/下）/ `left` / `right`（同一行にインライン） | `'float' \| 'top' \| 'left' \| 'right' \| 'bottom'` | `'float'` |
+| labelWidth | ラベルの固定幅。left / right でのみ有効（数値は px、文字列はそのまま） | `string \| number` | — |
 | themeVars / bgPattern / sx | テーマの上書き | — | — |
 
 ## Events

@@ -76,7 +76,7 @@ export default {
 | --- | --- | --- | --- |
 | model | Modèle de données (obligatoire) | `Record<string, unknown>` | — |
 | rules | Règles de validation (clés = chemins des props) | `Record<string, LhFormRule[]>` | — |
-| labelPosition | Position de l'étiquette | `'left' \| 'right' \| 'top'` | `'right'` |
+| labelPosition | Position de l'étiquette (left / right suivent la convention d'Element Plus : alignement du texte de l'étiquette à gauche du contrôle, pas sa position ; top / bottom la placent au-dessus / en dessous du contrôle) | `'left' \| 'right' \| 'top' \| 'bottom'` | `'right'` |
 | labelWidth | Largeur de l'étiquette | `string \| number` | — |
 | inline | Mise en page en ligne | `boolean` | `false` |
 

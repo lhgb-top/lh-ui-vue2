@@ -76,7 +76,7 @@ export default {
 | --- | --- | --- | --- |
 | model | 数据模型（必传） | `Record<string, unknown>` | — |
 | rules | 校验规则（键为 prop 路径） | `Record<string, LhFormRule[]>` | — |
-| labelPosition | 标签位置 | `'left' \| 'right' \| 'top'` | `'right'` |
+| labelPosition | 标签位置（left / right 沿 Element Plus 口径为控件左侧标签的文字对齐方向而非位置；top / bottom 为控件上方 / 下方） | `'left' \| 'right' \| 'top' \| 'bottom'` | `'right'` |
 | labelWidth | 标签宽度 | `string \| number` | — |
 | inline | 行内布局 | `boolean` | `false` |
 

@@ -43,6 +43,27 @@ export default {
 <!-- gen-demo-code:end -->
 </DemoBlock>
 
+## Étiquette et étiquette flottante
+
+`label` fournit l'étiquette du contrôle et `labelPosition` définit sa position, avec cinq options (`float` par défaut) :
+
+- `float` (défaut) : étiquette flottante. L'étiquette sert de placeholder dans le champ (exclusive avec `placeholder`) ; au focus ou dès qu'une valeur est présente, elle flotte vers l'encoche en haut à gauche du champ et se réduit. Avec une valeur, elle ne redescend pas à la perte du focus ; elle ne redescend que si la valeur est vide
+- `top` / `bottom` : l'étiquette est placée statiquement au-dessus / en dessous du contrôle (sans flotter ni se réduire)
+- `left` / `right` : l'étiquette est sur la même ligne que le contrôle, à sa gauche / droite. `labelWidth` fixe la largeur de l'étiquette (effet uniquement pour ces deux positions ; les nombres sont interprétés en px, les chaînes utilisées telles quelles)
+
+```vue
+<template>
+  <!-- 浮动标签（默认 float）：聚焦或有值时浮到左上缺口 -->
+  <LhInput v-model="value" label="姓名" />
+  <!-- 标签在上方 / 下方 -->
+  <LhInput v-model="value" label="姓名" label-position="top" />
+  <LhInput v-model="value" label="姓名" label-position="bottom" />
+  <!-- 标签在控件左 / 右侧；label-width 定宽，仅 left / right 生效 -->
+  <LhInput v-model="value" label="姓名" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="姓名" label-position="right" />
+</template>
+```
+
 ## Props
 
 | Propriété | Description | Type | Valeur par défaut |
@@ -65,6 +86,8 @@ export default {
 | tabindex | Attribut tabindex natif | `number \| string` | — |
 | inputStyle | Style en ligne de l'élément de saisie | `Record<string, string>` | — |
 | label | Étiquette flottante (exclusive avec placeholder) | `string` | — |
+| labelPosition | Position de l'étiquette : `float` (défaut, étiquette flottante——au focus ou avec une valeur, flotte vers l'encoche en haut à gauche et se réduit ; avec une valeur, ne redescend pas à la perte du focus) / `top` / `bottom` (statique au-dessus / en dessous) / `left` / `right` (en ligne sur la même rangée) | `'float' \| 'top' \| 'left' \| 'right' \| 'bottom'` | `'float'` |
+| labelWidth | Largeur fixe de l'étiquette, effective uniquement pour left / right (les nombres sont interprétés en px, les chaînes utilisées telles quelles) | `string \| number` | — |
 | themeVars / bgPattern / sx | Surcharge du thème | — | — |
 
 ## Events

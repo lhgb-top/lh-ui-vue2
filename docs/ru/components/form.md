@@ -76,7 +76,7 @@ export default {
 | --- | --- | --- | --- |
 | model | Модель данных (обязательный) | `Record<string, unknown>` | — |
 | rules | Правила валидации (ключи — пути пропов) | `Record<string, LhFormRule[]>` | — |
-| labelPosition | Положение метки | `'left' \| 'right' \| 'top'` | `'right'` |
+| labelPosition | Положение метки (left / right следуют соглашению Element Plus: выравнивание текста метки слева от элемента управления, а не её положение; top / bottom размещают её над / под элементом) | `'left' \| 'right' \| 'top' \| 'bottom'` | `'right'` |
 | labelWidth | Ширина метки | `string \| number` | — |
 | inline | Строчная (inline) разметка | `boolean` | `false` |
 

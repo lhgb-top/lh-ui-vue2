@@ -7,10 +7,10 @@ hero:
   text: مكتبة مكوّنات بنمط صيني مبنية على Vue 2.7 للمؤسسات
   tagline: بجمال النمط الصيني، نُأسِّس بنية الكود — قلب واحد (core، @lh-ui/share)، وكل إطار عمل ليس سوى طبقة واجهة
   image:
-    src: /logo.svg
-    alt: شعار lh-ui-vue2
-    width: 120
-    height: 120
+    src: /logo-banner.png
+    alt: lh-ui-vue2 品牌横幅
+    width: 640
+    height: 213
   actions:
     - theme: brand
       text: البدء السريع

@@ -7,10 +7,10 @@ hero:
   text: Bibliothèque de composants Vue 2.7 de style chinois pour les entreprises
   tagline: Avec la beauté du style chinois, bâtir les fondations du code —— un seul core (@lh-ui/share), chaque framework n'est qu'une couche UI
   image:
-    src: /logo.svg
-    alt: Logo lh-ui-vue2
-    width: 120
-    height: 120
+    src: /logo-banner.png
+    alt: lh-ui-vue2 品牌横幅
+    width: 640
+    height: 213
   actions:
     - theme: brand
       text: Démarrage rapide

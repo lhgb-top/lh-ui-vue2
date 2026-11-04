@@ -7,10 +7,10 @@ hero:
   text: 엔터프라이즈급 Vue 2.7 중국풍 컴포넌트 라이브러리
   tagline: 중국풍의 아름다움으로 코드의 기반을 세웁니다 —— 하나의 core(@lh-ui/share), 각 프레임워크는 UI 층일 뿐
   image:
-    src: /logo.svg
-    alt: lh-ui-vue2 로고
-    width: 120
-    height: 120
+    src: /logo-banner.png
+    alt: lh-ui-vue2 品牌横幅
+    width: 640
+    height: 213
   actions:
     - theme: brand
       text: 빠른 시작

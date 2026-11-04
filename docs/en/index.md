@@ -7,10 +7,10 @@ hero:
   text: Enterprise-grade Vue 2.7 component library with an ink-painting aesthetic
   tagline: One core (@lh-ui/share) — each framework is just a UI layer
   image:
-    src: /logo.svg
-    alt: lh-ui-vue2 logo
-    width: 120
-    height: 120
+    src: /logo-banner.png
+    alt: lh-ui-vue2 品牌横幅
+    width: 640
+    height: 213
   actions:
     - theme: brand
       text: Quick Start

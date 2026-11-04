@@ -60,6 +60,7 @@ LhMessage.closeAll()                     // 关闭全部
 | content | 提示内容 | `string` | — |
 | type | 类型 | `'info' \| 'success' \| 'warning' \| 'danger' \| 'loading'` | `'info'` |
 | showClose | 是否显示关闭按钮 | `boolean` | `false` |
+| offset | 距视口顶部偏移 px（单条 margin-top 生效） | `number` | — |
 | closeLabel | 关闭按钮的无障碍名称（未传时取语言包 message.close） | `string` | — |
 | sx | sx 快速布局属性 | — | — |
 

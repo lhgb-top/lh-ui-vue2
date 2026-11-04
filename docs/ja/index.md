@@ -7,10 +7,10 @@ hero:
   text: エンタープライズ向け Vue 2.7 中華風コンポーネントライブラリ
   tagline: 中華風の美しさで、コードの基盤を築く —— 一つの core（@lh-ui/share）があり、各フレームワークは UI 層に過ぎない
   image:
-    src: /logo.svg
-    alt: lh-ui-vue2 ロゴ
-    width: 120
-    height: 120
+    src: /logo-banner.png
+    alt: lh-ui-vue2 品牌横幅
+    width: 640
+    height: 213
   actions:
     - theme: brand
       text: クイックスタート

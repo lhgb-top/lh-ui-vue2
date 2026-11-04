@@ -43,6 +43,27 @@ export default {
 <!-- gen-demo-code:end -->
 </DemoBlock>
 
+## 标签与浮动标签
+
+通过 `label` 提供控件标签，`labelPosition` 控制标签位置，共五档（默认 `float`）：
+
+- `float`（默认）：浮动标签。label 在框内作占位（与 placeholder 互斥），聚焦或有值时浮到控件左上缺口并缩小；有值失焦后不回落，空值失焦才回落
+- `top` / `bottom`：标签静态摆在控件上方 / 下方（不浮动、不缩放）
+- `left` / `right`：标签与控件同行内联，位于控件左 / 右侧；`labelWidth` 可为标签定宽（仅这两档生效，数字按 px、字符串原样）
+
+```vue
+<template>
+  <!-- 浮动标签（默认 float）：聚焦或有值时浮到左上缺口 -->
+  <LhInput v-model="value" label="姓名" />
+  <!-- 标签在上方 / 下方 -->
+  <LhInput v-model="value" label="姓名" label-position="top" />
+  <LhInput v-model="value" label="姓名" label-position="bottom" />
+  <!-- 标签在控件左 / 右侧；label-width 定宽，仅 left / right 生效 -->
+  <LhInput v-model="value" label="姓名" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="姓名" label-position="right" />
+</template>
+```
+
 ## Props
 
 | 属性 | 说明 | 类型 | 默认值 |
@@ -65,6 +86,8 @@ export default {
 | tabindex | 原生 tabindex | `number \| string` | — |
 | inputStyle | 输入元素内联样式 | `Record<string, string>` | — |
 | label | 浮动标签（与 placeholder 互斥） | `string` | — |
+| labelPosition | 标签位置：`float`（默认，浮动标签——聚焦/有值浮到左上缺口缩小，有值失焦不回落）/ `top` / `bottom`（静态上下）/ `left` / `right`（同行内联） | `'float' \| 'top' \| 'left' \| 'right' \| 'bottom'` | `'float'` |
+| labelWidth | 标签定宽，仅 left / right 生效（数字按 px，字符串原样） | `string \| number` | — |
 | themeVars / bgPattern / sx | 主题覆盖 | — | — |
 
 ## Events

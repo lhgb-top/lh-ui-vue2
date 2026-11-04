@@ -7,10 +7,10 @@ hero:
   text: 企業級 Vue 2.7 國風元件庫
   tagline: 以國風之美，築程式碼之基 —— 一個 core（@lh-ui/share），各框架只是 UI 層
   image:
-    src: /logo.svg
-    alt: lh-ui-vue2 標識
-    width: 120
-    height: 120
+    src: /logo-banner.png
+    alt: lh-ui-vue2 品牌横幅
+    width: 640
+    height: 213
   actions:
     - theme: brand
       text: 快速上手

@@ -273,7 +273,7 @@ export default {
   head: [
     // 静态资源放 .vuepress/public（v1 约定；VitePress 的 docs/public 已迁移），
     // href 写根绝对路径即可——非根 base 下 App.normalizeHeadTagUrls 会自动补前缀
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '512x512', href: '/logo.png' }],
     ['link', { rel: 'icon', sizes: '32x32', href: '/favicon.ico' }],
     ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
     ['meta', { property: 'og:image', content: siteUrl + 'og.png' }],
@@ -315,7 +315,22 @@ export default {
   plugins: [
     // 站点地图对齐 vitepress 时代的 sitemap.hostname 配置
     // exclude：404 路由不该被收录；changefreq：组件库文档更新频率远低于 daily
-    ['sitemap', { hostname: siteUrl, exclude: ['/404.html'], changefreq: 'weekly' }],
+    // dateFormatter 兜底：last-updated 插件把 lastUpdated 转成 toLocaleString 字符串，
+    // 其中 zh-TW / ko / ar 的本地化格式（如「上午10:40:00」「2‏/2‏/2026」）回传 new Date()
+    // 会得到 Invalid Date，默认实现 toISOString() 直接抛 RangeError；解析失败时返回
+    // undefined，该 URL 仅省略 lastmod（站点地图其余字段不受影响）
+    [
+      'sitemap',
+      {
+        hostname: siteUrl,
+        exclude: ['/404.html'],
+        changefreq: 'weekly',
+        dateFormatter: (lastUpdated: unknown) => {
+          const d = new Date(lastUpdated as string | number | Date)
+          return Number.isNaN(d.getTime()) ? undefined : d.toISOString()
+        },
+      },
+    ],
   ],
   locales: buildSiteLocales(),
   themeConfig: {
@@ -323,7 +338,7 @@ export default {
     repo: 'lh-ui/lh-ui-vue2',
     repoLabel: 'GitHub',
     // navbar 左侧品牌标（默认主题走 $withBase，自动补 base）
-    logo: '/logo.svg',
+    logo: '/logo.png',
     lastUpdated: true,
     smoothScroll: true,
     // v1 内置搜索的 placeholder 只支持全局单值（不按 locale 取），九语言无法逐一切换，

@@ -43,6 +43,27 @@ export default {
 <!-- gen-demo-code:end -->
 </DemoBlock>
 
+## 라벨과 플로팅 라벨
+
+`label`로 컨트롤 라벨을 제공하고, `labelPosition`으로 라벨 위치를 지정합니다. 다섯 가지 위치가 있습니다(기본값 `float`):
+
+- `float`(기본값): 플로팅 라벨. 라벨은 필드 안에 placeholder처럼 표시되며(placeholder와 상호 배타적), 포커스되거나 값이 있으면 좌상단 홈으로 떠오르며 작아집니다. 값이 있는 상태로 포커스가 빠져나가도 내려오지 않고, 값이 비어 있을 때만 내려옵니다
+- `top` / `bottom`: 라벨을 컨트롤 위 / 아래에 정적으로 배치합니다 (떠오르거나 축소되지 않음)
+- `left` / `right`: 라벨을 컨트롤과 같은 행에 인라인으로 배치하여 컨트롤 왼쪽 / 오른쪽에 놓습니다. `labelWidth`로 라벨 폭을 고정할 수 있습니다 (이 두 위치에서만 유효, 숫자는 px, 문자열은 그대로 사용)
+
+```vue
+<template>
+  <!-- 浮动标签（默认 float）：聚焦或有值时浮到左上缺口 -->
+  <LhInput v-model="value" label="姓名" />
+  <!-- 标签在上方 / 下方 -->
+  <LhInput v-model="value" label="姓名" label-position="top" />
+  <LhInput v-model="value" label="姓名" label-position="bottom" />
+  <!-- 标签在控件左 / 右侧；label-width 定宽，仅 left / right 生效 -->
+  <LhInput v-model="value" label="姓名" label-position="left" label-width="64px" />
+  <LhInput v-model="value" label="姓名" label-position="right" />
+</template>
+```
+
 ## Props
 
 | 프로퍼티 | 설명 | 타입 | 기본값 |
@@ -65,6 +86,8 @@ export default {
 | tabindex | 네이티브 tabindex | `number \| string` | — |
 | inputStyle | 입력 요소 인라인 스타일 | `Record<string, string>` | — |
 | label | 플로팅 라벨 (placeholder와 상호 배타적) | `string` | — |
+| labelPosition | 라벨 위치: `float` (기본값, 플로팅 라벨——포커스/값 입력 시 좌상단 홈으로 떠오르며 축소, 값이 있는 상태로 포커스가 빠져도 내려오지 않음) / `top` / `bottom` (정적으로 위/아래) / `left` / `right` (같은 행에 인라인) | `'float' \| 'top' \| 'left' \| 'right' \| 'bottom'` | `'float'` |
+| labelWidth | 라벨 고정 폭, left / right에서만 유효 (숫자는 px, 문자열은 그대로 사용) | `string \| number` | — |
 | themeVars / bgPattern / sx | 테마 덮어쓰기 | — | — |
 
 ## 이벤트

@@ -7,10 +7,10 @@ hero:
   text: Корпоративная библиотека компонентов Vue 2.7 в китайском стиле
   tagline: Красота китайского стиля как фундамент кода —— одно core (@lh-ui/share), а каждый фреймворк — лишь UI-слой
   image:
-    src: /logo.svg
-    alt: Логотип lh-ui-vue2
-    width: 120
-    height: 120
+    src: /logo-banner.png
+    alt: lh-ui-vue2 品牌横幅
+    width: 640
+    height: 213
   actions:
     - theme: brand
       text: Быстрый старт

@@ -76,7 +76,7 @@ export default {
 | --- | --- | --- | --- |
 | model | نموذج البيانات (مطلوب) | `Record<string, unknown>` | — |
 | rules | قواعد التحقق (المفاتيح هي مسارات prop) | `Record<string, LhFormRule[]>` | — |
-| labelPosition | موضع التسمية | `'left' \| 'right' \| 'top'` | `'right'` |
+| labelPosition | موضع التسمية (left / right يتبعان اصطلاح Element Plus: محاذاة نص التسمية على يسار الحقل لا موضعها؛ top / bottom تضعها أعلى / أسفل الحقل) | `'left' \| 'right' \| 'top' \| 'bottom'` | `'right'` |
 | labelWidth | عرض التسمية | `string \| number` | — |
 | inline | تخطيط سطري | `boolean` | `false` |
 

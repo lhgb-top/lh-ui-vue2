@@ -94,8 +94,9 @@
 }
 
 .lh-home__logo {
-  width: 120px;
-  height: 120px;
+  /* 家族统一横幅（logo-banner.png，3:1 宽幅）：宽度自适应、高度按比例 */
+  width: min(720px, 92vw);
+  height: auto;
   margin-bottom: 1.5rem;
 }
 
@@ -560,6 +561,12 @@
 [data-theme='dark'] .navbar .site-name,
 [data-theme='dark'] .navbar .nav-link {
   color: var(--docs-text-1);
+}
+
+/* 暗色 navbar logo：logo.png 是深色字标透明版，直接 invert + 色相回正，
+   近似浅色字标版（logo-dark.png）的观感；v1 主题无 dark logo 配置项，用 CSS 兜底 */
+[data-theme='dark'] .navbar .logo {
+  filter: invert(1) hue-rotate(180deg);
 }
 
 [data-theme='dark'] .navbar .nav-link:hover,

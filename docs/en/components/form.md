@@ -76,7 +76,7 @@ export default {
 | --- | --- | --- | --- |
 | model | The data model (required) | `Record<string, unknown>` | — |
 | rules | Validation rules, keyed by prop path | `Record<string, LhFormRule[]>` | — |
-| labelPosition | Label position | `'left' \| 'right' \| 'top'` | `'right'` |
+| labelPosition | Label position (left / right follow the Element Plus convention: text alignment of the label on the left of the control, not its position; top / bottom place it above / below the control) | `'left' \| 'right' \| 'top' \| 'bottom'` | `'right'` |
 | labelWidth | Label width | `string \| number` | — |
 | inline | Inline layout | `boolean` | `false` |
 
