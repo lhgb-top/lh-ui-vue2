@@ -12,6 +12,7 @@ import {
   getDrawerPanelStyle,
 } from '@lh-ui/share/core/drawer'
 import { sxToStyle } from '@lh-ui/share/core/shared/sx'
+import { lockScrollTarget, unlockScrollTarget } from '@lh-ui/share/core/shared/scroll-lock'
 import { isEscapeKey } from '@lh-ui/share/core/shared/keyboard'
 
 export interface LhDrawerEmits {
@@ -40,24 +41,17 @@ export function useLhDrawer(props: LhDrawerProps, emit: LhDrawerEmits) {
   // 弹层打开顺序栈：多弹层叠加时 Esc 只关栈顶（与 Dialog 共用同一套栈）
   const overlay = useLhOverlayStack()
 
-  let bodyOverflow = ''
-  // 滚动锁状态跟踪：未锁过不得解锁，否则会把其他弹层的滚动锁一并解掉
-  let scrollLocked = false
-
+  // 滚动锁走 share 引用计数（与 Dialog / loading 共享同一 body 锁）
   function lockScroll() {
     if (props.lockScroll === false) return
     if (typeof document === 'undefined') return
-    bodyOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    scrollLocked = true
+    lockScrollTarget(document.body)
   }
 
   function unlockScroll() {
     if (props.lockScroll === false) return
-    if (!scrollLocked) return
-    scrollLocked = false
     if (typeof document === 'undefined') return
-    document.body.style.overflow = bodyOverflow || ''
+    unlockScrollTarget(document.body)
   }
 
   /**

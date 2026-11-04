@@ -1,10 +1,14 @@
 <template>
   <div
     class="lh-form-item"
-    :class="{
-      'lh-form-item--error': errorMessage,
-      'lh-form-item--top': form?.labelPosition === 'top',
-    }"
+    :class="[
+      {
+        'lh-form-item--error': errorMessage,
+      },
+      // 四档 label 位置类（样式源 styles/form：--top 上下块布局、--right/--bottom
+      // 用 order 调位、--left 显式化默认视觉）
+      `lh-form-item--${form?.labelPosition ?? 'left'}`,
+    ]"
     @focusout="handleFocusout"
   >
     <label
@@ -65,7 +69,14 @@ const rules = computed(() => {
 })
 
 const labelStyle = computed(() => {
-  if (!form?.labelWidth || form.labelPosition === 'top') return undefined
+  // 上下布局的 label 占整行，定宽无意义；仅行内位置（left/right）生效
+  if (
+    !form?.labelWidth ||
+    form.labelPosition === 'top' ||
+    form.labelPosition === 'bottom'
+  ) {
+    return undefined
+  }
   const width = typeof form.labelWidth === 'number' ? `${form.labelWidth}px` : form.labelWidth
   return { width }
 })

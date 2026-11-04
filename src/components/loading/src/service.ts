@@ -5,6 +5,7 @@ import {
 } from '@lh-ui/share/core/loading'
 import type { LhLoadingOptions } from '@lh-ui/share/core/loading'
 import { supportsInert } from '@lh-ui/share/core/shared/focus-trap'
+import { lockScrollTarget, unlockScrollTarget } from '@lh-ui/share/core/shared/scroll-lock'
 import { useLhZIndex } from '../../../composables'
 import { mountToContainer } from '../../../imperative'
 import LhLoadingMask from './index.vue'
@@ -20,7 +21,6 @@ interface LhActiveLoading {
   el: HTMLElement
   target: HTMLElement
   lock: boolean
-  previousOverflow: string
   restorePosition: () => void
   inertApplied: boolean
 }
@@ -51,9 +51,10 @@ export function showLoading(options: LhLoadingOptions = {}): LhLoadingHandle {
     target,
   )
 
-  const previousOverflow = target.style.overflow
+  // 滚动锁走 share 引用计数：全屏遮罩的 target 是 body，与Dialog 等共享同一把锁，
+  // 多弹层叠加时互不覆盖（此前各自快照 overflow 会互相破坏）
   const lock = !!options.lock
-  if (lock) target.style.overflow = 'hidden'
+  if (lock) lockScrollTarget(target)
 
   let inertApplied = false
   if (!fullscreen && supportsInert()) {
@@ -66,7 +67,6 @@ export function showLoading(options: LhLoadingOptions = {}): LhLoadingHandle {
     el: instance.el,
     target,
     lock,
-    previousOverflow,
     restorePosition,
     inertApplied,
   })
@@ -83,13 +83,18 @@ export function closeLoading(id: number): void {
   const instance = activeInstances.get(id)
   if (!instance) return
   activeInstances.delete(id)
-  // 先播退场动画再卸载（reduced-motion 下动画被禁用，延后卸载不产生视觉差异）
+
+  // 锁同步还原（引用计数 unlock）：退场动画只作用于遮罩元素本身，提前 200ms
+  // 还原滚动无视觉影响；若等动画结束才还原，「close → 200ms 内再 show」的
+  // 新实例会把仍残留的 'hidden' 当作原始值快照，二次 close 后 body 永久锁死
+  if (instance.lock) unlockScrollTarget(instance.target)
+  instance.restorePosition()
+  if (instance.inertApplied) instance.target.removeAttribute('inert')
+
+  // 先挂退场类再延后销毁遮罩（reduced-motion 下动画被禁用，延后卸载无视觉差异）
   instance.el.classList.add('lh-loading--leaving')
   window.setTimeout(() => {
     instance.destroy()
-    if (instance.lock) instance.target.style.overflow = instance.previousOverflow
-    instance.restorePosition()
-    if (instance.inertApplied) instance.target.removeAttribute('inert')
   }, LH_LEAVE_DURATION)
 }
 

@@ -2,20 +2,16 @@
   <div
     :class="[
       'lh-input__wrapper',
+      ...wrapperModifiers,
       {
         'lh-input__wrapper--disabled': props.disabled,
         'lh-input__wrapper--focused': isFocused,
-        'lh-input__wrapper--has-label': props.label,
-        'lh-input__wrapper--has-value': inputValue,
       },
     ]"
     :style="componentStyle"
   >
-    <!-- Label -->
-    <label
-      v-if="props.label"
-      :class="['lh-input__label', { 'lh-input__label--float': isFocused || inputValue }]"
-    >
+    <!-- Label（类名与浮动判定由 core 纯函数产出：float 聚焦/有值浮起，静态位置不浮） -->
+    <label v-if="props.label" :class="labelClasses" :style="labelStyle">
       {{ props.label }}
     </label>
 
@@ -121,6 +117,7 @@ export default { name: 'LhInput', model: { prop: 'modelValue', event: 'input' } 
 <script lang="ts" setup>
 import { computed, watch } from 'vue'
 import type { PropType } from 'vue'
+import { getInputLabelClassNames, getInputWrapperModifiers } from '@lh-ui/share/core/input'
 import { useLhInput } from './index'
 import type { LhInputProps, LhInputSize, LhInputType } from './types'
 import LhIcon from '../../icon'
@@ -156,6 +153,11 @@ const props = defineProps({
   form: { type: String, default: undefined },
   inputStyle: { type: Object as PropType<Record<string, string>>, default: undefined },
   label: { type: String, default: undefined },
+  labelPosition: {
+    type: String as PropType<LhInputProps['labelPosition']>,
+    default: 'float',
+  },
+  labelWidth: { type: [String, Number] as PropType<string | number>, default: undefined },
   themeVars: { type: Object as PropType<Record<string, string>>, default: undefined },
   bgPattern: { type: String, default: undefined },
   sx: { type: [Object, Array, String] as PropType<LhInputProps['sx']>, default: undefined },
@@ -179,6 +181,34 @@ const {
 const placeholderText = computed(() =>
   props.label ? '' : props.placeholder || t('input.placeholder', '请输入'),
 )
+
+// label 类名与 wrapper 修饰类：core 纯函数产出（浮动判定 / 静态位置布局类）
+const labelClasses = computed(() =>
+  getInputLabelClassNames({
+    value: inputValue.value,
+    isFocused: isFocused.value,
+    labelPosition: props.labelPosition ?? 'float',
+  }),
+)
+
+const wrapperModifiers = computed(() =>
+  getInputWrapperModifiers({
+    value: inputValue.value,
+    label: props.label ?? '',
+    labelPosition: props.labelPosition ?? 'float',
+  }),
+)
+
+// labelWidth 仅行内位置（left/right）生效：数字按 px，字符串原样
+const labelStyle = computed(() => {
+  if (!props.labelWidth || (props.labelPosition !== 'left' && props.labelPosition !== 'right')) {
+    return undefined
+  }
+  return {
+    width: typeof props.labelWidth === 'number' ? `${props.labelWidth}px` : props.labelWidth,
+    maxWidth: 'none',
+  }
+})
 
 // 同步外部 modelValue 变化
 watch(

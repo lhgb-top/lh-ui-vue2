@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { mountComp as mount } from '../helpers'
 import LhCalendar from '../../src/components/calendar'
 
-const TODAY = new Date(2026, 9, 3)
+// 运行当月 3 号：受控 value 需与面板初始月（真实今天所在月）同月，
+// 写死绝对日期（如 2026-10-03）会在跨月首日自动失效（面板不含该日）
+const NOW = new Date()
+const TODAY = new Date(NOW.getFullYear(), NOW.getMonth(), 3)
 
 describe('LhCalendar', () => {
   it('渲染常驻面板与星期表头', () => {

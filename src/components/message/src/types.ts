@@ -29,6 +29,12 @@ export interface LhMessageProps {
   content: string
   type?: LhMessageType
   showClose?: boolean
+  /**
+   * 距视口顶部偏移 px：作为单条 margin-top 生效（对齐 react / uniapp 与
+   * share 样式的「每条 offset 交给单条 margin-top」契约——此前 host 容器
+   * 只用全局 config.offset 做 paddingTop，单条 offset 静默无效）
+   */
+  offset?: number
   /** 关闭按钮的无障碍名称（未传时取语言包 message.close） */
   closeLabel?: string
   sx?: LhSxProps

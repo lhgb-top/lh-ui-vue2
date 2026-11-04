@@ -5,7 +5,7 @@ import { useLhConfigContext } from '../../config-provider/src'
 import { LH_FORM_ITEM_CONTEXT_KEY } from '../../form/src/types'
 import { useLhComponentTheme } from '../../../composables'
 import { sxToStyle } from '@lh-ui/share/core/shared/sx'
-import { getInputStyle, shouldShowWordLimit, getWordCount, clampString } from '@lh-ui/share/core/input'
+import { shouldShowWordLimit, getWordCount, clampString } from '@lh-ui/share/core/input'
 
 export const useLhInput = (props: LhInputProps) => {
   const configContext = useLhConfigContext()
@@ -14,7 +14,8 @@ export const useLhInput = (props: LhInputProps) => {
   const ariaInvalid = computed(() => !!formItem?.errorMessage || undefined)
   const inputValue: Ref<string> = ref(props.modelValue ?? '')
 
-  const inputStyle = computed(() => getInputStyle(props.size || 'medium'))
+  // 注：尺寸不由 core getInputStyle 内联输出——`.lh-input--<size>` 类已带
+  // `--lh-control-height-*` / `--lh-font-size-*` 令牌（share styles），内联字面量会覆盖 CSS 类、令主题覆盖失效
   const { componentStyle: _componentStyle } = useLhComponentTheme('input', props, configContext)
   const componentStyle = computed(() => ({
     ..._componentStyle.value,
@@ -47,7 +48,6 @@ export const useLhInput = (props: LhInputProps) => {
 
   return {
     inputValue,
-    inputStyle,
     componentStyle,
     isDisabled,
     isTextarea,

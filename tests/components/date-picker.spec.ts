@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { mountComp as mount } from '../helpers'
 import LhDatePicker from '../../src/components/date-picker'
 
-const FIXED = new Date(2026, 9, 15)
+// 运行当月 15 号：受控 value 需与面板初始月（真实今天所在月）同月，
+// 写死绝对日期会在跨月首日自动失效（selected / today 格子不在同一面板）
+const NOW = new Date()
+const FIXED = new Date(NOW.getFullYear(), NOW.getMonth(), 15)
 
 /** 红线 #10：jsdom 里 Transition 的进入/离开靠 rAF/定时器推进，nextTick 等不到 */
 const flush = () => new Promise((r) => setTimeout(r, 150))
@@ -25,7 +28,11 @@ describe('LhDatePicker', () => {
 
   it('受控 value 回显格式化文本', () => {
     const wrapper = mount(LhDatePicker, { propsData: { value: FIXED } })
-    expect(wrapper.find('.lh-date-picker__value').text()).toBe('2026-10-15')
+    // 回显文本与 FIXED 同步（相对当月 fixture，格式 YYYY-MM-DD）
+    const y = FIXED.getFullYear()
+    const m = String(FIXED.getMonth() + 1).padStart(2, '0')
+    const d = String(FIXED.getDate()).padStart(2, '0')
+    expect(wrapper.find('.lh-date-picker__value').text()).toBe(`${y}-${m}-${d}`)
     wrapper.destroy()
   })
 
@@ -266,8 +273,8 @@ describe('LhDatePicker', () => {
     await wrapper.find('.lh-date-picker__input').trigger('click')
     await flush()
     const sundays = panel().querySelectorAll('.is-sunday')
-    // 2026-10 的面板含上下月填充日：9/27、10/4、10/11、10/18、10/25 共 5 个周日
-    expect(sundays.length).toBe(5)
+    // 面板含上下月填充日（42 格跨三月）：周日数因月而异（5 或 6），断言下限即可
+    expect(sundays.length).toBeGreaterThanOrEqual(5)
     // 自定义类名与内置类名共存
     expect(sundays[0].classList.contains('lh-date-picker-panel__day')).toBe(true)
     wrapper.destroy()

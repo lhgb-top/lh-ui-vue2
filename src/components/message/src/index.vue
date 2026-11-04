@@ -60,6 +60,7 @@ const props = defineProps({
   content: { type: String, required: true },
   type: { type: String as PropType<'info' | 'success' | 'warning' | 'danger' | 'loading'>, default: 'info' },
   showClose: { type: Boolean, default: false },
+  offset: { type: Number, default: undefined },
   closeLabel: { type: String, default: undefined },
   sx: { type: [Object, Array, String] as PropType<LhSxProps>, default: undefined },
 })
@@ -70,7 +71,10 @@ const messageClasses = computed(() =>
   getMessageClassNames({ type: props.type, showClose: !!props.showClose }),
 )
 
-const messageStyle = computed(() => sxToStyle(props.sx ?? {}))
+const messageStyle = computed(() => ({
+  ...(props.offset !== undefined ? { marginTop: `${props.offset}px` } : {}),
+  ...sxToStyle(props.sx ?? {}),
+}))
 
 const role = computed(() => getMessageRole(props.type))
 

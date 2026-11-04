@@ -129,7 +129,10 @@ export function useLhTimePicker(props: LhTimePickerProps, emit: LhTimePickerEmit
 
   const formatDisplay = computed(() => {
     if (!props.value) return ''
-    return formatTime(hour.value, minute.value, second.value, props.format ?? 'HH:mm:ss')
+    // 触发器回显只看绑定值：面板内未确认的改动（点列改动 → 点外部/Esc 关闭）不计入，
+    // 否则触发器会显示一个从未提交的时间、与 v-model 矛盾
+    const time = extractTime(props.value)
+    return formatTime(time.hours, time.minutes, time.seconds, props.format ?? 'HH:mm:ss')
   })
 
   const hoursOption = computed(() =>
@@ -160,8 +163,19 @@ export function useLhTimePicker(props: LhTimePickerProps, emit: LhTimePickerEmit
   const confirmLabel = computed(() => t('timepicker.confirm', '确定'))
   const cancelLabel = computed(() => t('timepicker.cancel', '取消'))
 
+  /** 把面板内部列同步回当前绑定值，避免上一轮未确认关闭后的残留态被新开的面板看到 */
+  function syncColumnsFromModel(): void {
+    if (props.value instanceof Date && !isNaN(props.value.getTime())) {
+      const time = extractTime(props.value)
+      hour.value = time.hours
+      minute.value = time.minutes
+      second.value = time.seconds
+    }
+  }
+
   function open() {
     if (props.disabled || internalVisible.value) return
+    syncColumnsFromModel()
     internalVisible.value = true
     panelZIndex.value = nextZIndex()
     nextTick(() => updatePanelPosition())
