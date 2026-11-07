@@ -105,6 +105,7 @@ const componentGroups: SidebarGroup[] = [
     labels: { 'zh-CN': '数据录入', 'en-US': 'Data Entry', 'zh-TW': '資料錄入', 'ja-JP': 'データ入力', 'ko-KR': '데이터 입력', es: 'Entrada de datos', ar: 'إدخال البيانات', 'fr-FR': 'Saisie de données', ru: 'Ввод данных' },
     items: [
       { slug: 'input', labels: { 'zh-CN': 'Input 输入框', 'en-US': 'Input', 'zh-TW': 'Input 輸入框', 'ja-JP': 'Input 入力フィールド', 'ko-KR': 'Input 입력 상자', es: 'Campo de entrada', ar: 'حقل إدخال Input', 'fr-FR': 'Champ de saisie', ru: 'Поле ввода' } },
+      { slug: 'input-tag', labels: { 'zh-CN': 'InputTag 标签输入', 'en-US': 'InputTag', 'zh-TW': 'InputTag 標籤輸入', 'ja-JP': 'InputTag タグ入力', 'ko-KR': 'InputTag 태그 입력', es: 'InputTag (entrada de etiquetas)', ar: 'إدخال الوسوم InputTag', 'fr-FR': 'Saisie d’étiquettes', ru: 'Ввод тегов' } },
       { slug: 'select', labels: { 'zh-CN': 'Select 选择器', 'en-US': 'Select', 'zh-TW': 'Select 選擇器', 'ja-JP': 'Select セレクト', 'ko-KR': 'Select 셀렉트', es: 'Selector', ar: 'منتقي Select', 'fr-FR': 'Sélecteur', ru: 'Выпадающий список' } },
       { slug: 'checkbox', labels: { 'zh-CN': 'Checkbox 多选框', 'en-US': 'Checkbox', 'zh-TW': 'Checkbox 核取方塊', 'ja-JP': 'Checkbox チェックボックス', 'ko-KR': 'Checkbox 체크박스', es: 'Casilla de verificación', ar: 'مربع اختيار Checkbox', 'fr-FR': 'Case à cocher', ru: 'Флажок' } },
       { slug: 'radio', labels: { 'zh-CN': 'Radio 单选框', 'en-US': 'Radio', 'zh-TW': 'Radio 單選鈕', 'ja-JP': 'Radio ラジオボタン', 'ko-KR': 'Radio 라디오 버튼', es: 'Botón de radio', ar: 'زر اختيار Radio', 'fr-FR': 'Bouton radio', ru: 'Радиокнопка' } },
@@ -114,6 +115,7 @@ const componentGroups: SidebarGroup[] = [
       { slug: 'slider', labels: { 'zh-CN': 'Slider 滑块', 'en-US': 'Slider', 'zh-TW': 'Slider 滑桿', 'ja-JP': 'Slider スライダー', 'ko-KR': 'Slider 슬라이더', es: 'Deslizador', ar: 'شريط تمرير Slider', 'fr-FR': 'Curseur', ru: 'Ползунок' } },
       { slug: 'segmented', labels: { 'zh-CN': 'Segmented 分段选择', 'en-US': 'Segmented', 'zh-TW': 'Segmented 分段選擇器', 'ja-JP': 'Segmented セグメント選択', 'ko-KR': 'Segmented 세그먼트 선택기', es: 'Selector segmentado', ar: 'مفتاح مقسم Segmented', 'fr-FR': 'Sélecteur segmenté', ru: 'Сегментированный переключатель' } },
       { slug: 'cascader', labels: { 'zh-CN': 'Cascader 级联选择', 'en-US': 'Cascader', 'zh-TW': 'Cascader 級聯選擇器', 'ja-JP': 'Cascader カスケードセレクト', 'ko-KR': 'Cascader 계단식 선택기', es: 'Selector en cascada', ar: 'اختيار متسلسل Cascader', 'fr-FR': 'Sélecteur en cascade', ru: 'Каскадный выбор' } },
+      { slug: 'color-picker', labels: { 'zh-CN': 'ColorPicker 颜色选择', 'en-US': 'ColorPicker', 'zh-TW': 'ColorPicker 顏色選擇', 'ja-JP': 'ColorPicker カラーピッカー', 'ko-KR': 'ColorPicker 색상 선택', es: 'Selector de color', ar: 'منتقي الألوان ColorPicker', 'fr-FR': 'Sélecteur de couleur', ru: 'Выбор цвета' } },
       { slug: 'date-picker', labels: { 'zh-CN': 'DatePicker 日期选择', 'en-US': 'DatePicker', 'zh-TW': 'DatePicker 日期選擇器', 'ja-JP': 'DatePicker 日付ピッカー', 'ko-KR': 'DatePicker 날짜 선택기', es: 'Selector de fecha', ar: 'منتقي التاريخ DatePicker', 'fr-FR': 'Sélecteur de date', ru: 'Выбор даты' } },
       { slug: 'time-picker', labels: { 'zh-CN': 'TimePicker 时间选择', 'en-US': 'TimePicker', 'zh-TW': 'TimePicker 時間選擇器', 'ja-JP': 'TimePicker 時刻ピッカー', 'ko-KR': 'TimePicker 시간 선택기', es: 'Selector de hora', ar: 'منتقي الوقت TimePicker', "fr-FR": "Sélecteur d'heure", ru: 'Выбор времени' } },
       { slug: 'tree-select', labels: { 'zh-CN': 'TreeSelect 树选择器', 'en-US': 'TreeSelect', 'zh-TW': 'TreeSelect 樹選擇', 'ja-JP': 'TreeSelect ツリーセレクト', 'ko-KR': 'TreeSelect 트리 선택기', es: 'Selector en árbol', ar: 'اختيار شجري TreeSelect', 'fr-FR': 'Sélecteur arborescent', ru: 'Дерево-выбор' } },
@@ -153,10 +155,11 @@ const componentGroups: SidebarGroup[] = [
       { slug: 'popover', labels: { 'zh-CN': 'Popover 气泡卡片', 'en-US': 'Popover', 'zh-TW': 'Popover 彈出框', 'ja-JP': 'Popover ポップオーバー', 'ko-KR': 'Popover 팝오버', es: 'Popover (cuadro emergente)', ar: 'Popover (مربع منبثق)', 'fr-FR': 'Popover (fenêtre contextuelle)', ru: 'Popover (всплывающее окно)' } },
       { slug: 'popconfirm', labels: { 'zh-CN': 'Popconfirm 气泡确认框', 'en-US': 'Popconfirm', 'zh-TW': 'Popconfirm 氣泡確認', 'ja-JP': 'Popconfirm 確認バルーン', 'ko-KR': 'Popconfirm 확인 풍선', es: 'Popconfirm (confirmación emergente)', ar: 'Popconfirm (تأكيد منبثق)', 'fr-FR': 'Popconfirm (confirmation contextuelle)', ru: 'Popconfirm (всплывающее подтверждение)' } },
       { slug: 'dropdown', labels: { 'zh-CN': 'Dropdown 下拉菜单', 'en-US': 'Dropdown', 'zh-TW': 'Dropdown 下拉選單', 'ja-JP': 'Dropdown ドロップダウン', 'ko-KR': 'Dropdown 드롭다운', es: 'Menú desplegable', ar: 'قائمة منسدلة Dropdown', 'fr-FR': 'Menu déroulant', ru: 'Выпадающее меню' } },
+      { slug: 'result', labels: { 'zh-CN': 'Result 结果页', 'en-US': 'Result', 'zh-TW': 'Result 結果頁', 'ja-JP': 'Result 結果', 'ko-KR': 'Result 결과', es: 'Resultado', ar: 'نتيجة Result', 'fr-FR': 'Résultat', ru: 'Результат' } },
     ],
   },
   {
-    labels: { 'zh-CN': '导航', 'en-US': 'Navigation', 'zh-TW': '導航', 'ja-JP': 'ナビゲーション', 'ko-KR': '내비게이션', es: 'Navegación', ar: 'التنقل', 'fr-FR': 'Navigation', ru: 'Навигация' },
+    labels: { 'zh-CN': '导航', 'en-US': 'Navigation', 'zh-TW': '導航', 'ja-JP': 'ナビゲーション', 'ko-KR': '內비게이션', es: 'Navegación', ar: 'التنقل', 'fr-FR': 'Navigation', ru: 'Навигация' },
     items: [
       { slug: 'breadcrumb', labels: { 'zh-CN': 'Breadcrumb 面包屑', 'en-US': 'Breadcrumb', 'zh-TW': 'Breadcrumb 麵包屑', 'ja-JP': 'Breadcrumb パンくずリスト', 'ko-KR': 'Breadcrumb 빵조각 내비게이션', es: 'Ruta de navegación (breadcrumb)', ar: 'مسار التنقل Breadcrumb', "fr-FR": "Fil d'Ariane", ru: 'Хлебные крошки' } },
       { slug: 'pagination', labels: { 'zh-CN': 'Pagination 分页', 'en-US': 'Pagination', 'zh-TW': 'Pagination 分頁', 'ja-JP': 'Pagination ページネーション', 'ko-KR': 'Pagination 페이지 매김', es: 'Paginación', ar: 'ترقيم الصفحات Pagination', 'fr-FR': 'Pagination', ru: 'Постраничная навигация' } },

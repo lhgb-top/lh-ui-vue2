@@ -59,6 +59,7 @@ export default {
 | placeholder | 占位文本 | `string` | 语言包 |
 | format | 展示格式（`HH:mm:ss`、`HH:mm`）；不含 `ss` 时隐藏秒列 | `string` | `'HH:mm:ss'` |
 | arrowControl | 箭头控制（列头上下按钮） | `boolean` | `false` |
+| start / end | 可选小时范围（含端点；默认 `0` / `24` 为全量程，范围外选中值与「此刻」收敛回区间） | `number` | `0` / `24` |
 | stepHour / stepMinute / stepSecond | 时 / 分 / 秒步进 | `number` | `1` |
 | teleportTarget | 弹出层挂载目标 | `string \| HTMLElement` | `'body'` |
 | sx | sx 快速布局属性 | — | — |
