@@ -34,6 +34,7 @@ export type LhThemeableComponent =
   | 'transfer'
   | 'upload'
   | 'anchor'
+  | 'steps'
 
 /**
  * ConfigProvider 配置项

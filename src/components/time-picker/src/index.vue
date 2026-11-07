@@ -30,6 +30,8 @@ const props = defineProps({
   format: { type: String, default: 'HH:mm:ss' },
   readonly: { type: Boolean, default: true },
   arrowControl: { type: Boolean, default: false },
+  start: { type: Number, default: 0 },
+  end: { type: Number, default: 24 },
   stepHour: { type: Number, default: 1 },
   stepMinute: { type: Number, default: 1 },
   stepSecond: { type: Number, default: 1 },

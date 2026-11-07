@@ -1,14 +1,18 @@
 import { computed, inject, onBeforeUnmount, onMounted, nextTick, ref, watch } from 'vue'
 import type { Ref } from 'vue'
 import {
+  clampTimeValue,
   createDateTime,
   extractTime,
+  filterTimeColumnByRange,
   formatTime,
   generateTimeColumn,
+  getHourRange,
   getTimePickerColumnAria,
   getTimePickerPanelAria,
   getTimePickerTriggerAria,
   isValidTime,
+  wrapTimeValueInRange,
 } from '@lh-ui/share/core/time-picker'
 import { sxToStyle } from '@lh-ui/share/core/shared/sx'
 import {
@@ -127,16 +131,25 @@ export function useLhTimePicker(props: LhTimePickerProps, emit: LhTimePickerEmit
     resolveAriaAttrs(getTimePickerColumnAria(t('timepicker.secondLabel', '秒'))),
   )
 
+  // 小时列有效范围：start/end 与 0~23 求交集（默认 0~24 为全量程，行为不变）
+  const hourRange = computed(() => getHourRange(props.start ?? 0, props.end ?? 24))
+
   const formatDisplay = computed(() => {
     if (!props.value) return ''
     // 触发器回显只看绑定值：面板内未确认的改动（点列改动 → 点外部/Esc 关闭）不计入，
     // 否则触发器会显示一个从未提交的时间、与 v-model 矛盾
+    // 范围外小时按 hourRange 收敛后展示（与面板内选中态的收敛口径一致）
     const time = extractTime(props.value)
-    return formatTime(time.hours, time.minutes, time.seconds, props.format ?? 'HH:mm:ss')
+    const hours = clampTimeValue(time.hours, hourRange.value.start, hourRange.value.end)
+    return formatTime(hours, time.minutes, time.seconds, props.format ?? 'HH:mm:ss')
   })
 
   const hoursOption = computed(() =>
-    generateTimeColumn('hour', props.stepHour ?? 1).map((c) => ({
+    filterTimeColumnByRange(
+      generateTimeColumn('hour', props.stepHour ?? 1),
+      hourRange.value.start,
+      hourRange.value.end,
+    ).map((c) => ({
       ...c,
       isSelected: c.value === hour.value,
     })),
@@ -167,7 +180,8 @@ export function useLhTimePicker(props: LhTimePickerProps, emit: LhTimePickerEmit
   function syncColumnsFromModel(): void {
     if (props.value instanceof Date && !isNaN(props.value.getTime())) {
       const time = extractTime(props.value)
-      hour.value = time.hours
+      // 超出 start/end 范围的选中小时收敛回可选区间（默认全量程时保持原值）
+      hour.value = clampTimeValue(time.hours, hourRange.value.start, hourRange.value.end)
       minute.value = time.minutes
       second.value = time.seconds
     }
@@ -200,7 +214,8 @@ export function useLhTimePicker(props: LhTimePickerProps, emit: LhTimePickerEmit
 
   function selectNow(): void {
     const now = new Date()
-    hour.value = now.getHours()
+    // 「现在」同样收敛到 start/end 范围内（默认全量程时保持原值）
+    hour.value = clampTimeValue(now.getHours(), hourRange.value.start, hourRange.value.end)
     minute.value = now.getMinutes()
     second.value = now.getSeconds()
   }
@@ -248,7 +263,12 @@ export function useLhTimePicker(props: LhTimePickerProps, emit: LhTimePickerEmit
   function moveColumn(type: LhSelectingColumn, direction: number): void {
     if (type === 'hour') {
       const step = props.stepHour ?? 1
-      hour.value = (hour.value + direction * step + 24) % 24
+      // 滚动后收拢回 start/end 范围（默认全量程时保持原回绕行为）
+      hour.value = wrapTimeValueInRange(
+        (hour.value + direction * step + 24) % 24,
+        hourRange.value.start,
+        hourRange.value.end,
+      )
       scrollToActive(hourListRef)
     } else if (type === 'minute') {
       const step = props.stepMinute ?? 1
@@ -349,7 +369,8 @@ export function useLhTimePicker(props: LhTimePickerProps, emit: LhTimePickerEmit
     (val) => {
       if (val instanceof Date && !isNaN(val.getTime())) {
         const time = extractTime(val)
-        hour.value = time.hours
+        // 超出 start/end 范围的选中小时收敛回可选区间（默认全量程时保持原值）
+        hour.value = clampTimeValue(time.hours, hourRange.value.start, hourRange.value.end)
         minute.value = time.minutes
         second.value = time.seconds
       }

@@ -11,6 +11,8 @@ export interface LhStepsProps {
   clickable?: boolean
   /** 整体覆盖所有步骤的状态（用于自定义展示） */
   status?: LhStepStatus
+  /** 组件级主题变量（键自动加 --lh- 前缀，如 `steps-item-basis`） */
+  themeVars?: Record<string, string>
   /** sx 快速布局属性 */
   sx?: LhSxProps
 }

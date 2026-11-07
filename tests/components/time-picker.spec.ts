@@ -45,6 +45,31 @@ describe('LhTimePicker', () => {
     wrapper.destroy()
   })
 
+  it('start/end 限定小时列可选范围（对齐 plus 契约）', async () => {
+    const wrapper = mount(LhTimePicker, {
+      attachToDocument: true,
+      propsData: { start: 8, end: 12 },
+    })
+    await wrapper.find('.lh-time-picker__input').trigger('click')
+    await flush()
+    const columns = panel().querySelectorAll('.lh-time-picker-panel__column')
+    const hourTexts = [...columns[0].querySelectorAll('.lh-time-picker-panel__column-item')].map(
+      (el) => el.textContent?.trim(),
+    )
+    expect(hourTexts).toEqual(['08', '09', '10', '11', '12'])
+    wrapper.destroy()
+  })
+
+  it('范围外的选中小时收敛回可选区间（clamp）', () => {
+    const evening = new Date(2026, 9, 15, 20, 30, 45)
+    const wrapper = mount(LhTimePicker, {
+      propsData: { value: evening, start: 8, end: 12 },
+    })
+    // 20 超出 [8, 12]，回显收敛到 end=12
+    expect(wrapper.find('.lh-time-picker__value').text()).toBe('12:30:45')
+    wrapper.destroy()
+  })
+
   it('点击打开面板（挂到 body），含时分秒三列', async () => {
     const wrapper = mount(LhTimePicker, { attachToDocument: true })
     await wrapper.find('.lh-time-picker__input').trigger('click')

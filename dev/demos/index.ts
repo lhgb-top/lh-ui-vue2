@@ -101,6 +101,36 @@ export const DEMOS: Record<string, LhDemoDefinition> = {
     `,
     data: () => ({ text: '', secret: '', poem: '', limited: '' }),
   },
+
+  'input-tag': {
+    template: `
+      <div class="demo-col" style="gap: 18px;">
+        <div class="demo-row" style="gap: 12px; flex-wrap: wrap; align-items: flex-start;">
+          <div style="width: 320px;">
+            <p class="demo-note">默认（Enter 提交）</p>
+            <LhInputTag v-model="tags" />
+          </div>
+          <div style="width: 320px;">
+            <p class="demo-note">逗号触发 + 最多 3 个</p>
+            <LhInputTag v-model="tags2" trigger="comma" :max="3" />
+          </div>
+        </div>
+        <div class="demo-row" style="gap: 12px; flex-wrap: wrap; align-items: flex-start;">
+          <div style="width: 320px;">
+            <p class="demo-note">允许重复</p>
+            <LhInputTag v-model="tags3" allow-duplicate placeholder="重复标签也可提交" />
+          </div>
+          <div style="width: 320px;">
+            <p class="demo-note">禁用 / 只读</p>
+            <LhInputTag v-model="tags" disabled style="margin-bottom: 8px;" />
+            <LhInputTag v-model="tags" readonly />
+          </div>
+        </div>
+        <p class="demo-note">当前标签：{{ tags.join('、') || '（空）' }}；逗号组：{{ tags2.join('、') || '（空）' }}</p>
+      </div>
+    `,
+    data: () => ({ tags: ['水墨', '工笔'], tags2: ['题跋'], tags3: [] }),
+  },
   // —— P2 高度令牌专项：同表单混排验证（同行控件顶/底边齐平 + label 落在输入框垂直中心） ——
   'control-heights': {
     template: `
@@ -655,6 +685,31 @@ export const DEMOS: Record<string, LhDemoDefinition> = {
       },
     },
   },
+  'color-picker': {
+    template: `
+      <div class="demo-col" style="gap: 18px;">
+        <div class="demo-row" style="gap: 12px; flex-wrap: wrap;">
+          <LhColorPicker v-model="color" />
+          <LhColorPicker v-model="color" format="rgb" />
+          <LhColorPicker v-model="color" size="small" />
+          <LhColorPicker v-model="color" size="large" />
+        </div>
+        <div class="demo-row" style="gap: 12px; flex-wrap: wrap;">
+          <LhColorPicker v-model="color" :show-alpha="false" />
+          <LhColorPicker v-model="color" disabled />
+          <LhColorPicker v-model="empty" />
+        </div>
+        <LhColorPicker v-model="color" :predefine="predefine" />
+        <p class="demo-note">当前颜色：{{ color || '（空）' }}；预设色点击后自动关闭面板。</p>
+      </div>
+    `,
+    data: () => ({
+      color: '#2B4C7C',
+      empty: '',
+      predefine: ['#3A7D5A', '#A63D40', '#B8860B', '#2C2C2C', '#FAF6F0'],
+    }),
+  },
+
   calendar: {
     template: `
       <div class="demo-col" style="max-width: none;">
@@ -1383,6 +1438,29 @@ export const DEMOS: Record<string, LhDemoDefinition> = {
     methods: {
       reload() {
         alert('演示：触发重新加载')
+      },
+    },
+  },
+
+  result: {
+    template: `
+      <div class="demo-col">
+        <div class="demo-row" style="gap: 24px; align-items: flex-start; flex-wrap: wrap;">
+          <LhResult status="success" title="提交成功" subtitle="预计两小时内完成审核" />
+          <LhResult status="warning" title="注意" subtitle="当前余额不足，请先充值" />
+          <LhResult status="error" title="提交失败" subtitle="网络异常，请稍后重试">
+            <template #extra>
+              <LhButton type="primary" @click="retry">重试</LhButton>
+            </template>
+          </LhResult>
+          <LhResult status="info" title="提示" subtitle="完善资料后可申请认证" />
+        </div>
+        <p class="demo-note">四种状态（success/warning/info/error）与 extra 操作区插槽。</p>
+      </div>
+    `,
+    methods: {
+      retry() {
+        alert('演示：触发重试')
       },
     },
   },

@@ -3,6 +3,8 @@ import { getStepsClassNames, getStepClassNames, getStepStatus } from '@lh-ui/sha
 import { sxToStyle } from '@lh-ui/share/core/shared/sx'
 import { generateId } from '@lh-ui/share/utils'
 import { t } from '../../../locale'
+import { useLhComponentTheme } from '../../../composables'
+import { useLhConfigContext } from '../../config-provider/src/index'
 import { LH_STEPS_KEY } from './types'
 import type { LhStepProps, LhStepsProps } from './types'
 
@@ -42,7 +44,16 @@ export function useLhSteps(props: LhStepsProps, emit: LhStepsEmits) {
   })
 
   const rootClasses = computed(() => getStepsClassNames(props.direction ?? 'horizontal'))
-  const rootStyle = computed(() => sxToStyle(props.sx ?? {}))
+
+  /**
+   * 计算组件主题样式（组件 themeVars > componentTheme.steps > 全局 themeVars）
+   * sx 样式合并到最后（最高优先级）
+   */
+  const { componentStyle } = useLhComponentTheme('steps', props, useLhConfigContext())
+  const rootStyle = computed(() => ({
+    ...componentStyle.value,
+    ...sxToStyle(props.sx ?? {}),
+  }))
 
   return { rootClasses, rootStyle, itemTokens, lineLastIndices }
 }

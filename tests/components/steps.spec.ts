@@ -128,4 +128,12 @@ describe('LhSteps', () => {
     expect(wrapper.emitted('change')).toBeTruthy()
     wrapper.destroy()
   })
+
+  it('themeVars 落成 --lh- 前缀的内联样式（对齐 plus 契约）', () => {
+    const wrapper = mountSteps({ themeVars: { 'steps-item-basis': '180px' } })
+    expect(wrapper.find('.lh-steps').attributes('style')).toContain(
+      '--lh-steps-item-basis: 180px',
+    )
+    wrapper.destroy()
+  })
 })

@@ -21,6 +21,10 @@ export interface LhTimePickerProps {
   readonly?: boolean
   /** 箭头控制（列头上下按钮） */
   arrowControl?: boolean
+  /** 可选小时范围起点（含，默认 0；与 end 求交集收敛，默认全量程行为不变） */
+  start?: number
+  /** 可选小时范围终点（含，默认 24 即不限制） */
+  end?: number
   /** 小时步进 */
   stepHour?: number
   /** 分钟步进 */

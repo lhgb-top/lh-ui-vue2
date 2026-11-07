@@ -14,7 +14,7 @@
           :href="`#${item.id}`"
           :class="linkClasses(item.id, item.level)"
           :aria-current="activeId === item.id ? 'location' : undefined"
-          @click.prevent="scrollToAnchor(item.id)"
+          @click.prevent="handleLinkClick($event, item.id)"
         >{{ item.title }}</a>
       </li>
     </ul>
@@ -54,6 +54,6 @@ const {
   anchorClasses,
   anchorStyle,
   ariaLabel,
-  scrollToAnchor,
+  handleLinkClick,
 } = useLhAnchor(props, emit)
 </script>

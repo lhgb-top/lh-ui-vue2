@@ -13,6 +13,7 @@ import LhConfigProvider from './components/config-provider'
 import LhButton from './components/button'
 import LhIcon from './components/icon'
 import LhInput from './components/input'
+import LhInputTag from './components/input-tag'
 import LhTag from './components/tag'
 import LhSwitch from './components/switch'
 import LhCheckbox, { LhCheckboxGroup } from './components/checkbox'
@@ -28,6 +29,7 @@ import LhDivider from './components/divider'
 import LhSpace from './components/space'
 import LhCard from './components/card'
 import LhEmpty from './components/empty'
+import LhResult from './components/result'
 import LhSkeleton, { LhSkeletonItem } from './components/skeleton'
 import LhAlert from './components/alert'
 import LhProgress from './components/progress'
@@ -38,6 +40,7 @@ import LhCollapse, { LhCollapseItem } from './components/collapse'
 import LhBreadcrumb, { LhBreadcrumbItem } from './components/breadcrumb'
 import LhPagination from './components/pagination'
 import LhCalendar from './components/calendar'
+import LhColorPicker from './components/color-picker'
 import LhDatePicker from './components/date-picker'
 import LhTimePicker from './components/time-picker'
 import LhCascader from './components/cascader'
@@ -79,6 +82,7 @@ export const lhComponents: LhRegistryEntry[] = [
   LhButton,
   LhIcon,
   LhInput,
+  LhInputTag,
   LhTag,
   LhSwitch,
   LhCheckbox,
@@ -97,6 +101,7 @@ export const lhComponents: LhRegistryEntry[] = [
   LhSpace,
   LhCard,
   LhEmpty,
+  LhResult,
   LhSkeleton,
   LhSkeletonItem,
   LhAlert,
@@ -111,6 +116,7 @@ export const lhComponents: LhRegistryEntry[] = [
   LhBreadcrumbItem,
   LhPagination,
   LhCalendar,
+  LhColorPicker,
   LhDatePicker,
   LhTimePicker,
   LhCascader,
@@ -183,6 +189,7 @@ export {
   LhButton,
   LhIcon,
   LhInput,
+  LhInputTag,
   LhTag,
   LhSwitch,
   LhCheckbox,
@@ -201,6 +208,7 @@ export {
   LhSpace,
   LhCard,
   LhEmpty,
+  LhResult,
   LhSkeleton,
   LhSkeletonItem,
   LhAlert,
@@ -215,6 +223,7 @@ export {
   LhBreadcrumbItem,
   LhPagination,
   LhCalendar,
+  LhColorPicker,
   LhDatePicker,
   LhTimePicker,
   LhCascader,

@@ -14,5 +14,18 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     include: ['tests/**/*.spec.ts'],
+    coverage: {
+      provider: 'v8',
+      // 覆盖库自身实现（dev 沙箱与文档站不在测试链路内，不纳入统计）
+      include: [
+        'src/components/**',
+        'src/composables/**',
+        'src/locale/**',
+        'src/utils/**',
+        'src/imperative.ts',
+        'src/install.ts',
+      ],
+      reporter: ['text', 'text-summary'],
+    },
   },
 })

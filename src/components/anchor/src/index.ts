@@ -79,6 +79,12 @@ export function useLhAnchor(props: LhAnchorProps, emit: LhAnchorEmits) {
     })
   }
 
+  /** 点击锚点项：先对外抛出 click（携带原生事件与目标 id），再执行既有滚动逻辑 */
+  function handleLinkClick(event: MouseEvent, id: string): void {
+    emit('click', event, id)
+    scrollToAnchor(id)
+  }
+
   function attachListeners(): void {
     scrollTarget = resolveScrollTarget()
     scrollTarget.addEventListener('scroll', onScroll, { passive: true })
@@ -121,5 +127,6 @@ export function useLhAnchor(props: LhAnchorProps, emit: LhAnchorEmits) {
     anchorStyle,
     ariaLabel,
     scrollToAnchor,
+    handleLinkClick,
   }
 }

@@ -292,12 +292,6 @@ describe('LhDropdown', () => {
     wrapper.destroy()
   })
 
-  // 组件侧缺陷（暂缓断言，详见交付说明）：
-  // dropdown/src/index.ts 用 getCurrentInstance() 断言出 { vnode } 取占位
-  // propsData 判定受控模式，但 2.7 的 getCurrentInstance() 只返回 { proxy }，
-  // vm.vnode 恒为 undefined → isControlled 恒为 false，受控模式永远不生效
-  // （正确取值路径是 proxy.$vnode.componentOptions.propsData，已验证数据就在那里）。
-  // 用例按 plus 的预期语义保留，待组件修复后移除 .skip 即可转绿。
   it('honours v-model:visible in controlled mode', async () => {
     const wrapper = mountDropdown({ visible: true })
     await wrapper.vm.$nextTick()

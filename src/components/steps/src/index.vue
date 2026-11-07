@@ -29,6 +29,7 @@ const props = defineProps({
   direction: { type: String as PropType<LhStepsDirection>, default: 'horizontal' },
   clickable: { type: Boolean, default: false },
   status: { type: String as PropType<LhStepStatus>, default: undefined },
+  themeVars: { type: Object as PropType<Record<string, string>>, default: undefined },
   sx: { type: [Object, Array, String] as PropType<LhStepsProps['sx']>, default: undefined },
 })
 

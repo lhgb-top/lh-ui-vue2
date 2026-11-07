@@ -50,6 +50,25 @@ describe('LhAnchor Component', () => {
     b.remove()
   })
 
+  it('emits click with the native event and target id before scrolling', async () => {
+    const stub = vi.fn()
+    HTMLElement.prototype.scrollIntoView = stub
+    const a = document.createElement('div')
+    a.id = 'a'
+    document.body.append(a)
+
+    const wrapper = mount(LhAnchor, { propsData: { items } })
+    const link = wrapper.findAll('.lh-anchor__link').at(0)!
+    await link.trigger('click')
+    const [event, id] = wrapper.emitted('click')?.[0] as [MouseEvent, string]
+    expect(id).toBe('a')
+    expect(event.target).toBe(link.element)
+    expect(wrapper.emitted('change')?.[0]).toEqual(['a'])
+    expect(stub).toHaveBeenCalled()
+
+    a.remove()
+  })
+
   it('rebinds scroll listening when target arrives after mount (:target="$refs.x" 场景)', async () => {
     const a = document.createElement('div')
     a.id = 'a'
