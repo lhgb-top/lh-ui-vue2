@@ -34,7 +34,7 @@ features:
     link: /fr/components/config-provider
     linkText: Voir ConfigProvider
   - icon: 🧩
-    title: 58 composants, structure en cinq parties
+    title: 61 composants, structure en cinq parties
     details: Chaque composant = SFC + colle composable + types + installeur + démo. Toute la logique pure est centralisée dans le core de share ; Vue2 ne fournit que le câblage réactif.
     link: /fr/guide/install
     linkText: Installation et import

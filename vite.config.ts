@@ -1,5 +1,7 @@
 import { defineConfig } from 'vite'
 import vue2 from '@vitejs/plugin-vue2'
+import fs from 'node:fs'
+import path from 'node:path'
 
 /**
  * 按 mode 分三步构建（等价 plus 的 FORMAT 环境变量方案，Windows 友好）：
@@ -18,8 +20,24 @@ import vue2 from '@vitejs/plugin-vue2'
  */
 export default defineConfig(({ mode }) => {
   if (mode === 'umd') {
+    // UMD 全量打入 share JS：家族布局下优先解析同级 share 仓 es 产物（本地链接），
+    // node_modules 的已发布版本可能滞后（新 core 模块未随版）导致 ENOENT；
+    // 兄弟仓不存在（CI 单仓 clone）时插件不启用，回退 node_modules 解析。
+    const shareEsDir = path.resolve(__dirname, '../lh-ui-share/es')
+    const hasSiblingShare = fs.existsSync(path.join(shareEsDir, 'core'))
+    const resolveShareLocal = {
+      name: 'resolve-share-local-es',
+      resolveId(source: string) {
+        if (!hasSiblingShare || !source.startsWith('@lh-ui/share/')) return null
+        const direct = path.join(shareEsDir, source.slice('@lh-ui/share/'.length))
+        if (fs.existsSync(direct) && fs.statSync(direct).isFile()) return direct
+        const indexJs = path.join(direct, 'index.js')
+        if (fs.existsSync(indexJs)) return indexJs
+        return null
+      },
+    }
     return {
-      plugins: [vue2()],
+      plugins: [vue2(), resolveShareLocal],
       build: {
         outDir: 'dist',
         emptyOutDir: true,

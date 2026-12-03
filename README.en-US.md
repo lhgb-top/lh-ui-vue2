@@ -131,17 +131,20 @@ place:
 
 ## Components
 
-58 components in six groups (matching the docs site navigation; see the
-[online docs](https://lh-ui.lhgb.top/vue2/) for the full list):
+61 components in six groups (matching the docs site navigation; see the
+[online docs](https://www.lhgb.top/lhui/vue2/) for the full list):
 
 | Category | Components |
 | --- | --- |
 | Basic | ConfigProvider, Button, Icon, Tag, Divider, Space, Card |
 | Layout | Grid (Row/Col), Layout, Collapse, Descriptions |
-| Data entry | Input, InputNumber, Select, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch, Slider, Rate, Segmented, Form, FormItem, Upload, Transfer, TimePicker, DatePicker, Cascader, AutoComplete |
-| Data display | Badge, Avatar, Spin, Table, Tag, Skeleton, Empty, Statistic, Timeline, Image, Carousel, Collapse, Descriptions, Tree, TreeSelect |
-| Feedback | Alert, Progress, Message, Notification, Loading, Dialog, Drawer, Tooltip, Popover, Popconfirm |
-| Navigation | Breadcrumb, Pagination, Tabs, Steps, Dropdown, Menu, Anchor, Backtop, Affix |
+| Data entry | Input, InputTag, Select, Checkbox, Radio, Switch, InputNumber, Rate, Slider, Segmented, Cascader, ColorPicker, DatePicker, TimePicker, TreeSelect, Upload, Form |
+| Data display | Badge, Avatar, Statistic, Progress, Timeline, Empty, Skeleton, Spinner, Image, VirtualList, Calendar, Table, Tree, Transfer |
+| Feedback | Alert, Message, Notification, Loading, Dialog, Drawer, Tooltip, Popover, Popconfirm, Dropdown, Result |
+| Navigation | Breadcrumb, Pagination, Tabs, Steps, Menu, Anchor, Affix, BackTop |
+
+> Compared with the sister library [`lh-ui-plus`](../lh-ui-plus) (Vue 3, 65 components), this library
+> does not yet ship AutoComplete, Link, Mentions, or Text.
 
 ## Development
 
@@ -206,6 +209,6 @@ described in "Installing from a private server" above.
 
 ## Documentation
 
-- Docs site: <https://lh-ui.lhgb.top/vue2/>
+- Docs site: <https://www.lhgb.top/lhui/vue2/>
 - Family roadmap: [`docs/多端组件库规划.md`](../docs/多端组件库规划.md)
 - Vue 2 details: [`docs/vue2/vue2组件库计划.md`](../docs/vue2/vue2组件库计划.md)

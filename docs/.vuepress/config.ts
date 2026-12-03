@@ -6,7 +6,7 @@
  * 原 VitePress 配置的 locales / sidebar / head / env 结构在此逐段平移。
  */
 import crypto from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 // ESM 适配器：VuePress 经 bundle-require（esbuild）把本配置内联成 .mjs 执行，
 // 依赖模块必须用静态 import（node: 内置模块在内联后不能走 require）
@@ -61,6 +61,43 @@ const DARK_FOUC_SCRIPT = `
 })()
 `.trim()
 
+// 预设主题防闪烁：构建期把「预设名 → 样式文本」序列化为 JSON，供 head 同步脚本读取。
+// 与 PresetThemeSwitcher.vue（经 theme/composables/useDocsPresetTheme.ts）共用同一个
+// <style id="lh-preset-theme"> 元素（同一机制、同一特异性），localStorage 同键
+// lh-docs-preset。不能写 documentElement 内联 style——内联特异性 1,0,0,0 恒压样式表，
+// 会压过暗色变量表。（机制同 lh-ui-plus 文档站）
+//
+// 注意：VuePress 1 的 config 经 bundle-require（esbuild）内联执行，不走 webpack
+// alias，故此处从 npm 产物取预设数据（裸导入 '@lh-ui/share'，theme 由根入口聚合导出）；
+// 客户端运行时则经 local-share-alias-webpack 解析到同级 share 仓源码。改 share 预设后
+// 需 pnpm up @lh-ui/share 回归，保持两端一致。
+import {
+  LH_THEME_PRESETS,
+  buildPresetStyleText,
+  LH_PRESET_THEME_STYLE_ID,
+} from '@lh-ui/share'
+
+const PRESET_STYLE_JSON = JSON.stringify(
+  Object.fromEntries(LH_THEME_PRESETS.map((p) => [p.name, buildPresetStyleText(p.vars)])),
+)
+
+const PRESET_FOUC_SCRIPT = `
+(function () {
+  try {
+    var presets = ${PRESET_STYLE_JSON}
+    var saved = localStorage.getItem('lh-docs-preset')
+    var text = saved && presets[saved] ? presets[saved] : presets['cerblue']
+    var styleEl = document.getElementById('${LH_PRESET_THEME_STYLE_ID}')
+    if (!styleEl) {
+      styleEl = document.createElement('style')
+      styleEl.id = '${LH_PRESET_THEME_STYLE_ID}'
+    }
+    styleEl.textContent = text
+    document.head.appendChild(styleEl)
+  } catch (e) { /* SSR 或 localStorage 不可用时静默失败 */ }
+})()
+`.trim()
+
 // ------------------------------------------------------------------------------
 // 侧边栏数据：中英双语标签同源维护（原 vitepress 配置逐段平移）。
 // VuePress 1.x 的侧边栏条目为纯路径字符串，条目文案取自各页面 h1 标题。
@@ -90,6 +127,18 @@ const componentGroups: SidebarGroup[] = [
       { slug: 'divider', labels: { 'zh-CN': 'Divider 分割线', 'en-US': 'Divider', 'zh-TW': 'Divider 分隔線', 'ja-JP': 'Divider 区切り線', 'ko-KR': 'Divider 구분선', es: 'Divisor', ar: 'فاصل Divider', 'fr-FR': 'Séparateur', ru: 'Разделитель' } },
       { slug: 'space', labels: { 'zh-CN': 'Space 间距', 'en-US': 'Space', 'zh-TW': 'Space 間距', 'ja-JP': 'Space 間隔', 'ko-KR': 'Space 간격', es: 'Espaciado', ar: 'تباعد Space', 'fr-FR': 'Espacement', ru: 'Интервал' } },
       { slug: 'card', labels: { 'zh-CN': 'Card 卡片', 'en-US': 'Card', 'zh-TW': 'Card 卡片', 'ja-JP': 'Card カード', 'ko-KR': 'Card 카드', es: 'Tarjeta', ar: 'بطاقة Card', 'fr-FR': 'Carte', ru: 'Карточка' } },
+      { slug: 'text', labels: { 'zh-CN': 'Text 文本', 'en-US': 'Text', 'zh-TW': 'Text 文字', 'ja-JP': 'Text テキスト', 'ko-KR': 'Text 텍스트', es: 'Texto', ar: 'نص Text', 'fr-FR': 'Texte', ru: 'Текст' } },
+      { slug: 'countdown', labels: { 'zh-CN': 'Countdown 倒计时', 'en-US': 'Countdown', 'zh-TW': 'Countdown 倒數計時', 'ja-JP': 'Countdown カウントダウン', 'ko-KR': 'Countdown 카운트다운', es: 'Cuenta regresiva', ar: 'العد التنازلي Countdown', 'fr-FR': 'Compte à rebours', ru: 'Обратный отсчёт' } },
+      { slug: 'list', labels: { 'zh-CN': 'List 滚动列表', 'en-US': 'List', 'zh-TW': 'List 滾動列表', 'ja-JP': 'List リスト', 'ko-KR': 'List 리스트', es: 'Lista', ar: 'قائمة List', 'fr-FR': 'Liste', ru: 'Список' } },
+      { slug: 'search', labels: { 'zh-CN': 'Search 搜索框', 'en-US': 'Search', 'zh-TW': 'Search 搜尋框', 'ja-JP': 'Search 検索', 'ko-KR': 'Search 검색', es: 'Búsqueda', ar: 'بحث Search', 'fr-FR': 'Recherche', ru: 'Поиск' } },
+      { slug: 'pull-refresh', labels: { 'zh-CN': 'PullRefresh 下拉刷新', 'en-US': 'PullRefresh', 'zh-TW': 'PullRefresh 下拉更新', 'ja-JP': 'PullRefresh プル更新', 'ko-KR': 'PullRefresh 당겨서 새로고침', es: 'PullRefresh desliza para actualizar', ar: 'PullRefresh تحديث بالسحب', 'fr-FR': 'PullRefresh rafraîchir', ru: 'PullRefresh потяните' } },
+      { slug: 'index-bar', labels: { 'zh-CN': 'IndexBar 索引栏', 'en-US': 'IndexBar', 'zh-TW': 'IndexBar 索引欄', 'ja-JP': 'IndexBar インデックスバー', 'ko-KR': 'IndexBar 인덱스 바', es: 'Barra de índice', ar: 'IndexBar شريط الفهرس', 'fr-FR': 'IndexBar barre d’index', ru: 'IndexBar панель индексов' } },
+      { slug: 'watermark', labels: { 'zh-CN': 'Watermark 水印', 'en-US': 'Watermark', 'zh-TW': 'Watermark 浮水印', 'ja-JP': 'Watermark ウォーターマーク', 'ko-KR': 'Watermark 워터마크', es: 'Marca de agua', ar: 'Watermark علامة مائية', 'fr-FR': 'Filigrane', ru: 'Watermark водяной знак' } },
+      { slug: 'ellipsis', labels: { 'zh-CN': 'Ellipsis 文本省略', 'en-US': 'Ellipsis', 'zh-TW': 'Ellipsis 文本省略', 'ja-JP': 'Ellipsis テキスト省略', 'ko-KR': 'Ellipsis 텍스트 생략', es: 'Elipsis', ar: 'Ellipsis اقتطاع النص', 'fr-FR': 'Ellipse', ru: 'Ellipsis усечение' } },
+      { slug: 'highlight', labels: { 'zh-CN': 'Highlight 文本高亮', 'en-US': 'Highlight', 'zh-TW': 'Highlight 文本高亮', 'ja-JP': 'Highlight テキストハイライト', 'ko-KR': 'Highlight 텍스트 강조', es: 'Resaltado', ar: 'Highlight تمييز النص', 'fr-FR': 'Surlignage', ru: 'Highlight подсветка' } },
+      { slug: 'circle-progress', labels: { 'zh-CN': 'CircleProgress 进度环', 'en-US': 'CircleProgress', 'zh-TW': 'CircleProgress 進度環', 'ja-JP': 'CircleProgress プログレスリング', 'ko-KR': 'CircleProgress 진행률 링', es: 'Anillo de progreso', ar: 'CircleProgress حلقة التقدم', 'fr-FR': 'Anneau de progression', ru: 'CircleProgress кольцо прогресса' } },
+      { slug: 'qrcode', labels: { 'zh-CN': 'Qrcode 二维码', 'en-US': 'Qrcode', 'zh-TW': 'Qrcode 二維碼', 'ja-JP': 'Qrcode QRコード', 'ko-KR': 'Qrcode QR 코드', es: 'Código QR', ar: 'Qrcode رمز QR', 'fr-FR': 'Qrcode code QR', ru: 'Qrcode QR-код' } },
+      { slug: 'carousel', labels: { 'zh-CN': 'Carousel 轮播', 'en-US': 'Carousel', 'zh-TW': 'Carousel 輪播', 'ja-JP': 'Carousel カルーセル', 'ko-KR': 'Carousel 캐러셀', es: 'Carrusel', ar: 'عرض دوار Carousel', 'fr-FR': 'Carrousel', ru: 'Карусель' } },
     ],
   },
   {
@@ -99,6 +148,7 @@ const componentGroups: SidebarGroup[] = [
       { slug: 'layout', labels: { 'zh-CN': 'Layout 布局容器', 'en-US': 'Layout', 'zh-TW': 'Layout 版面容器', 'ja-JP': 'Layout レイアウトコンテナ', 'ko-KR': 'Layout 레이아웃 컨테이너', es: 'Contenedor de diseño', ar: 'حاوي التخطيط Layout', 'fr-FR': 'Conteneur de mise en page', ru: 'Контейнер макета' } },
       { slug: 'collapse', labels: { 'zh-CN': 'Collapse 折叠面板', 'en-US': 'Collapse', 'zh-TW': 'Collapse 折疊面板', 'ja-JP': 'Collapse 折りたたみパネル', 'ko-KR': 'Collapse 접기 패널', es: 'Panel plegable', ar: 'لوحة قابلة للطي Collapse', 'fr-FR': 'Panneau repliable', ru: 'Сворачиваемая панель' } },
       { slug: 'descriptions', labels: { 'zh-CN': 'Descriptions 描述列表', 'en-US': 'Descriptions', 'zh-TW': 'Descriptions 描述列表', 'ja-JP': 'Descriptions 記述リスト', 'ko-KR': 'Descriptions 설명 목록', es: 'Descripciones', ar: 'قائمة الوصف Descriptions', 'fr-FR': 'Descriptions', ru: 'Описания' } },
+      { slug: 'floating-panel', labels: { 'zh-CN': 'FloatingPanel 悬浮面板', 'en-US': 'FloatingPanel', 'zh-TW': 'FloatingPanel 懸浮面板', 'ja-JP': 'FloatingPanel フローティングパネル', 'ko-KR': 'FloatingPanel 플로팅 패널', es: 'Panel flotante', ar: 'لوحة عائمة FloatingPanel', 'fr-FR': 'Panneau flottant', ru: 'FloatingPanel плавающая панель' } },
     ],
   },
   {
@@ -107,6 +157,7 @@ const componentGroups: SidebarGroup[] = [
       { slug: 'input', labels: { 'zh-CN': 'Input 输入框', 'en-US': 'Input', 'zh-TW': 'Input 輸入框', 'ja-JP': 'Input 入力フィールド', 'ko-KR': 'Input 입력 상자', es: 'Campo de entrada', ar: 'حقل إدخال Input', 'fr-FR': 'Champ de saisie', ru: 'Поле ввода' } },
       { slug: 'input-tag', labels: { 'zh-CN': 'InputTag 标签输入', 'en-US': 'InputTag', 'zh-TW': 'InputTag 標籤輸入', 'ja-JP': 'InputTag タグ入力', 'ko-KR': 'InputTag 태그 입력', es: 'InputTag (entrada de etiquetas)', ar: 'إدخال الوسوم InputTag', 'fr-FR': 'Saisie d’étiquettes', ru: 'Ввод тегов' } },
       { slug: 'select', labels: { 'zh-CN': 'Select 选择器', 'en-US': 'Select', 'zh-TW': 'Select 選擇器', 'ja-JP': 'Select セレクト', 'ko-KR': 'Select 셀렉트', es: 'Selector', ar: 'منتقي Select', 'fr-FR': 'Sélecteur', ru: 'Выпадающий список' } },
+      { slug: 'autocomplete', labels: { 'zh-CN': 'Autocomplete 自动补全', 'en-US': 'Autocomplete', 'zh-TW': 'Autocomplete 自動補全', 'ja-JP': 'Autocomplete 自動補完', 'ko-KR': 'Autocomplete 자동 완성', es: 'Autocompletado', ar: 'الإكمال التلقائي Autocomplete', 'fr-FR': 'Saisie semi-automatique', ru: 'Автозаполнение' } },
       { slug: 'checkbox', labels: { 'zh-CN': 'Checkbox 多选框', 'en-US': 'Checkbox', 'zh-TW': 'Checkbox 核取方塊', 'ja-JP': 'Checkbox チェックボックス', 'ko-KR': 'Checkbox 체크박스', es: 'Casilla de verificación', ar: 'مربع اختيار Checkbox', 'fr-FR': 'Case à cocher', ru: 'Флажок' } },
       { slug: 'radio', labels: { 'zh-CN': 'Radio 单选框', 'en-US': 'Radio', 'zh-TW': 'Radio 單選鈕', 'ja-JP': 'Radio ラジオボタン', 'ko-KR': 'Radio 라디오 버튼', es: 'Botón de radio', ar: 'زر اختيار Radio', 'fr-FR': 'Bouton radio', ru: 'Радиокнопка' } },
       { slug: 'switch', labels: { 'zh-CN': 'Switch 开关', 'en-US': 'Switch', 'zh-TW': 'Switch 開關', 'ja-JP': 'Switch スイッチ', 'ko-KR': 'Switch 스위치', es: 'Interruptor', ar: 'مفتاح Switch', 'fr-FR': 'Interrupteur', ru: 'Переключатель' } },
@@ -121,6 +172,7 @@ const componentGroups: SidebarGroup[] = [
       { slug: 'tree-select', labels: { 'zh-CN': 'TreeSelect 树选择器', 'en-US': 'TreeSelect', 'zh-TW': 'TreeSelect 樹選擇', 'ja-JP': 'TreeSelect ツリーセレクト', 'ko-KR': 'TreeSelect 트리 선택기', es: 'Selector en árbol', ar: 'اختيار شجري TreeSelect', 'fr-FR': 'Sélecteur arborescent', ru: 'Дерево-выбор' } },
       { slug: 'upload', labels: { 'zh-CN': 'Upload 上传', 'en-US': 'Upload', 'zh-TW': 'Upload 上傳', 'ja-JP': 'Upload アップロード', 'ko-KR': 'Upload 업로드', es: 'Carga de archivos', ar: 'رفع الملفات Upload', 'fr-FR': 'Téléversement', ru: 'Загрузка файлов' } },
       { slug: 'form', labels: { 'zh-CN': 'Form 表单', 'en-US': 'Form', 'zh-TW': 'Form 表單', 'ja-JP': 'Form フォーム', 'ko-KR': 'Form 폼', es: 'Formulario', ar: 'نموذج Form', 'fr-FR': 'Formulaire', ru: 'Форма' } },
+      { slug: 'signature', labels: { 'zh-CN': 'Signature 签名', 'en-US': 'Signature', 'zh-TW': 'Signature 簽名', 'ja-JP': 'Signature サイン', 'ko-KR': 'Signature 서명', es: 'Firma', ar: 'توقيع Signature', 'fr-FR': 'Signature', ru: 'Signature подпись' } },
     ],
   },
   {
@@ -129,12 +181,14 @@ const componentGroups: SidebarGroup[] = [
       { slug: 'badge', labels: { 'zh-CN': 'Badge 徽标', 'en-US': 'Badge', 'zh-TW': 'Badge 徽標', 'ja-JP': 'Badge バッジ', 'ko-KR': 'Badge 배지', es: 'Insignia', ar: 'شارة Badge', 'fr-FR': 'Badge', ru: 'Бейдж' } },
       { slug: 'avatar', labels: { 'zh-CN': 'Avatar 头像', 'en-US': 'Avatar', 'zh-TW': 'Avatar 頭像', 'ja-JP': 'Avatar アバター', 'ko-KR': 'Avatar 아바타', es: 'Avatar', ar: 'Avatar (صورة رمزية)', 'fr-FR': 'Avatar', ru: 'Аватар' } },
       { slug: 'statistic', labels: { 'zh-CN': 'Statistic 统计数值', 'en-US': 'Statistic', 'zh-TW': 'Statistic 統計數值', 'ja-JP': 'Statistic 統計数値', 'ko-KR': 'Statistic 통계 수치', es: 'Estadística', ar: 'إحصائية Statistic', 'fr-FR': 'Statistique', ru: 'Статистика' } },
+      { slug: 'chart', labels: { 'zh-CN': 'Chart 统计图', 'en-US': 'Chart', 'zh-TW': 'Chart 統計圖', 'ja-JP': 'Chart チャート', 'ko-KR': 'Chart 차트', es: 'Gráfico', ar: 'مخطط Chart', 'fr-FR': 'Graphique', ru: 'Диаграмма' } },
       { slug: 'progress', labels: { 'zh-CN': 'Progress 进度条', 'en-US': 'Progress', 'zh-TW': 'Progress 進度條', 'ja-JP': 'Progress プログレスバー', 'ko-KR': 'Progress 진행률 표시줄', es: 'Barra de progreso', ar: 'شريط التقدم Progress', 'fr-FR': 'Barre de progression', ru: 'Индикатор выполнения' } },
       { slug: 'timeline', labels: { 'zh-CN': 'Timeline 时间线', 'en-US': 'Timeline', 'zh-TW': 'Timeline 時間軸', 'ja-JP': 'Timeline タイムライン', 'ko-KR': 'Timeline 타임라인', es: 'Línea de tiempo', ar: 'الخط الزمني Timeline', 'fr-FR': 'Chronologie', ru: 'Лента времени' } },
       { slug: 'empty', labels: { 'zh-CN': 'Empty 空状态', 'en-US': 'Empty', 'zh-TW': 'Empty 空狀態', 'ja-JP': 'Empty 空の状態', 'ko-KR': 'Empty 빈 상태', es: 'Vacío', ar: 'فارغ Empty', 'fr-FR': 'Vide', ru: 'Пусто' } },
       { slug: 'skeleton', labels: { 'zh-CN': 'Skeleton 骨架屏', 'en-US': 'Skeleton', 'zh-TW': 'Skeleton 骨架屏', 'ja-JP': 'Skeleton スケルトン', 'ko-KR': 'Skeleton 스켈레톤', es: 'Esqueleto', ar: 'هيكل Skeleton', 'fr-FR': 'Squelette', ru: 'Скелетон' } },
       { slug: 'spinner', labels: { 'zh-CN': 'Spinner 加载指示器', 'en-US': 'Spinner', 'zh-TW': 'Spinner 旋轉圖形', 'ja-JP': 'Spinner スピナー', 'ko-KR': 'Spinner 회전 그래픽', es: 'Spinner (indicador giratorio)', ar: 'Spinner (مؤشر دوّار)', 'fr-FR': 'Spinner (indicateur de chargement)', ru: 'Spinner (вращающийся индикатор)' } },
       { slug: 'image', labels: { 'zh-CN': 'Image 图片', 'en-US': 'Image', 'zh-TW': 'Image 圖片', 'ja-JP': 'Image 画像', 'ko-KR': 'Image 이미지', es: 'Imagen', ar: 'صورة Image', 'fr-FR': 'Image', ru: 'Изображение' } },
+      { slug: 'image-preview', labels: { 'zh-CN': 'ImagePreview 图片预览', 'en-US': 'ImagePreview', 'zh-TW': 'ImagePreview 圖片預覽', 'ja-JP': 'ImagePreview 画像プレビュー', 'ko-KR': 'ImagePreview 이미지 미리보기', es: 'Vista previa de imagen', ar: 'معاينة الصورة ImagePreview', 'fr-FR': 'Aperçu d’image', ru: 'ImagePreview просмотр изображений' } },
       { slug: 'virtual-list', labels: { 'zh-CN': 'VirtualList 虚拟列表', 'en-US': 'VirtualList', 'zh-TW': 'VirtualList 虛擬列表', 'ja-JP': 'VirtualList 仮想リスト', 'ko-KR': 'VirtualList 가상 목록', es: 'Lista virtual', ar: 'قائمة افتراضية VirtualList', 'fr-FR': 'Liste virtuelle', ru: 'Виртуальный список' } },
       { slug: 'calendar', labels: { 'zh-CN': 'Calendar 日历', 'en-US': 'Calendar', 'zh-TW': 'Calendar 日曆面板', 'ja-JP': 'Calendar カレンダー', 'ko-KR': 'Calendar 캘린더', es: 'Calendario', ar: 'تقويم Calendar', 'fr-FR': 'Calendrier', ru: 'Календарь' } },
       { slug: 'table', labels: { 'zh-CN': 'Table 表格', 'en-US': 'Table', 'zh-TW': 'Table 表格', 'ja-JP': 'Table テーブル', 'ko-KR': 'Table 테이블', es: 'Tabla', ar: 'جدول Table', 'fr-FR': 'Tableau', ru: 'Таблица' } },
@@ -162,6 +216,7 @@ const componentGroups: SidebarGroup[] = [
     labels: { 'zh-CN': '导航', 'en-US': 'Navigation', 'zh-TW': '導航', 'ja-JP': 'ナビゲーション', 'ko-KR': '內비게이션', es: 'Navegación', ar: 'التنقل', 'fr-FR': 'Navigation', ru: 'Навигация' },
     items: [
       { slug: 'breadcrumb', labels: { 'zh-CN': 'Breadcrumb 面包屑', 'en-US': 'Breadcrumb', 'zh-TW': 'Breadcrumb 麵包屑', 'ja-JP': 'Breadcrumb パンくずリスト', 'ko-KR': 'Breadcrumb 빵조각 내비게이션', es: 'Ruta de navegación (breadcrumb)', ar: 'مسار التنقل Breadcrumb', "fr-FR": "Fil d'Ariane", ru: 'Хлебные крошки' } },
+      { slug: 'link', labels: { 'zh-CN': 'Link 链接', 'en-US': 'Link', 'zh-TW': 'Link 連結', 'ja-JP': 'Link リンク', 'ko-KR': 'Link 링크', es: 'Enlace', ar: 'رابط Link', 'fr-FR': 'Lien', ru: 'Ссылка' } },
       { slug: 'pagination', labels: { 'zh-CN': 'Pagination 分页', 'en-US': 'Pagination', 'zh-TW': 'Pagination 分頁', 'ja-JP': 'Pagination ページネーション', 'ko-KR': 'Pagination 페이지 매김', es: 'Paginación', ar: 'ترقيم الصفحات Pagination', 'fr-FR': 'Pagination', ru: 'Постраничная навигация' } },
       { slug: 'tabs', labels: { 'zh-CN': 'Tabs 页签', 'en-US': 'Tabs', 'zh-TW': 'Tabs 分頁', 'ja-JP': 'Tabs タブ', 'ko-KR': 'Tabs 탭', es: 'Pestañas', ar: 'علامات التبويب Tabs', 'fr-FR': 'Onglets', ru: 'Вкладки' } },
       { slug: 'steps', labels: { 'zh-CN': 'Steps 步骤条', 'en-US': 'Steps', 'zh-TW': 'Steps 步驟條', 'ja-JP': 'Steps ステップ', 'ko-KR': 'Steps 단계 표시', es: 'Pasos', ar: 'خطوات Steps', 'fr-FR': 'Étapes', ru: 'Шаги' } },
@@ -187,11 +242,18 @@ const guideGroups: SidebarGroup[] = [
 
 /** 按 locale 生成侧边栏（prefix 为 '/guide' 或 '/en/guide'，与文件目录结构一致） */
 function buildSidebar(prefix: string, groups: SidebarGroup[], lang: Lang) {
-  return groups.map((group) => ({
-    title: group.labels[lang],
-    collapsable: false,
-    children: group.items.map((item) => `${prefix}/${item.slug}`),
-  }))
+  // 条目级内容门禁：译本目录缺该组件页时隐藏侧栏条目（页面本就 404），
+  // 避免 VuePress 1 SidebarLinks 对不存在的 path 渲染崩溃。
+  // 语义同 buildSiteLocales 的目录级门禁，只是粒度细化到单页（2026-11-30）。
+  return groups
+    .map((group) => ({
+      title: group.labels[lang],
+      collapsable: false,
+      children: group.items
+        .filter((item) => existsSync(resolve(__dirname, '..', `.${prefix}/${item.slug}.md`)))
+        .map((item) => `${prefix}/${item.slug}`),
+    }))
+    .filter((group) => group.children.length > 0)
 }
 
 // 九语言 site locales：key 为 URL 前缀（'/' 为中文真源，内容在 docs/ 根，其余在 docs/<key>/）。
@@ -262,9 +324,76 @@ function buildSiteLocales() {
       // 原实现漏了 '..'，永远解析到 docs/.vuepress/<locale>（不存在），
       // 导致除 '/' 外全部 locale 被「门控」误过滤，siteData.locales 只剩根 locale
       return existsSync(resolve(__dirname, '..', dir))
-    })
+    }),
   )
 }
+
+// ------------------------------------------------------------------------------
+// locale 页面清单（构建期扫描，VuePress 1.x 变体）
+//
+// 与 VitePress 站同一机制：语言下拉按「当前页路径 + 目标 locale 前缀」拼链接，
+// 译本缺页时切语言会 404。此处把每语言实际存在的页面收集成 JSON，供客户端
+// 路由守卫（theme/enhanceApp.js）回退到目标语言首页；侧栏条目门禁由
+// buildSidebar 的 existsSync 直接做（不分两处）。
+//
+// 生成物 docs/.vuepress/locale-pages.json（.gitignore），由 enhanceApp.js
+// 静态 import（webpack 4 原生支持 JSON）；注意不能放 theme/ 目录——VuePress 1
+// 的主题扫描会把 theme 下的非 .vue 文件卷入编译导致子进程崩溃。
+// config 先于客户端 bundle 执行，dev / build 均保证文件就绪。新增译本 md 后
+// 重启 dev 或重跑 build 即自动更新。
+// ------------------------------------------------------------------------------
+const NON_CONTENT_DIRS = new Set([
+  '.vuepress',
+  'public',
+  '.beian',
+  'node_modules',
+  'scripts',
+  ...Object.keys(SITE_LOCALES)
+    .filter((p) => p !== '/')
+    .map((p) => p.replace(/^\/+|\/+$/g, '')),
+])
+
+function collectPages(dir: string): string[] {
+  const out: string[] = []
+  const walk = (d: string, rel: string) => {
+    for (const name of readdirSync(d)) {
+      if (name.startsWith('.')) continue
+      const full = resolve(d, name)
+      if (statSync(full).isDirectory()) {
+        if (NON_CONTENT_DIRS.has(name)) continue
+        walk(full, rel ? `${rel}/${name}` : name)
+      } else if (name.endsWith('.md')) {
+        const slug = name.slice(0, -3)
+        const path = rel ? `${rel}/${slug}` : slug
+        // index.md / README.md 是目录首页，映射为空串（locale 根路径）
+        out.push(path === 'index' || path === 'README' ? '' : path)
+      }
+    }
+  }
+  walk(dir, '')
+  return out
+}
+
+function generateLocalePages(): Record<string, string[]> {
+  const map: Record<string, string[]> = { root: collectPages(resolve(__dirname, '..')) }
+  for (const prefix of Object.keys(SITE_LOCALES)) {
+    if (prefix === '/') continue
+    const key = prefix.replace(/^\/+|\/+$/g, '')
+    const dir = resolve(__dirname, '..', key)
+    if (existsSync(dir)) map[key] = collectPages(dir)
+  }
+  try {
+    writeFileSync(
+      resolve(__dirname, 'locale-pages.json'),
+      JSON.stringify(map, null, 2) + '\n',
+    )
+  } catch {
+    /* 只读环境（CI）静默失败 */
+  }
+  return map
+}
+
+generateLocalePages()
 
 export default {
   // 部署到子路径（如 /lhui/vue2/）时通过 docs/.env.production 的 DOCS_BASE 配置
@@ -314,6 +443,7 @@ export default {
       }),
     ],
     ['script', {}, DARK_FOUC_SCRIPT],
+    ['script', {}, PRESET_FOUC_SCRIPT],
   ],
   plugins: [
     // 站点地图对齐 vitepress 时代的 sitemap.hostname 配置

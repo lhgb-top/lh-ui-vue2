@@ -4,10 +4,15 @@ on:
   push:
     branches: [master]
   pull_request:
+    branches: [master]
 
 jobs:
   verify:
     runs-on: ubuntu-latest
+
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -15,11 +20,13 @@ jobs:
           version: 10.34.5
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # jsdom 30（vitest 环境）要求 Node 22+；与家族其余仓口径一致
+          node-version: 22
           cache: pnpm
-      - run: pnpm install
+      - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
       - run: pnpm verify:dts
+      - run: pnpm docs:build

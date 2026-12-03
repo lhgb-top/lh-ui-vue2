@@ -34,7 +34,7 @@ features:
     link: /components/config-provider
     linkText: 查看 ConfigProvider
   - icon: 🧩
-    title: 58 个组件，五件套结构
+    title: 61 个组件，五件套结构
     details: 每个组件 = SFC + composable 胶水 + 类型 + 安装器 + 演示，纯逻辑全部沉淀在 share 的 core，Vue2 只写响应式接线。
     link: /guide/install
     linkText: 安装与引入

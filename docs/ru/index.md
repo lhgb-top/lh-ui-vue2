@@ -34,7 +34,7 @@ features:
     link: /ru/components/config-provider
     linkText: Посмотреть ConfigProvider
   - icon: 🧩
-    title: 58 компонентов, структура из пяти частей
+    title: 61 компонент, структура из пяти частей
     details: Каждый компонент = SFC + composable-клей + типы + инсталлятор + демо; вся чистая логика сосредоточена в core из share, Vue2 описывает только реактивную обвязку.
     link: /ru/guide/install
     linkText: Установка и подключение

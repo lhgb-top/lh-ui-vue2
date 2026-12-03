@@ -34,7 +34,7 @@ features:
     link: /ar/components/config-provider
     linkText: عرض ConfigProvider
   - icon: 🧩
-    title: 58 مكوّنًا ببنية من خمس قطع
+    title: 61 مكوّنًا ببنية من خمس قطع
     details: كل مكوّن = SFC + لاصق composable + الأنواع + المُثبِّت + عرض تجريبي، ويُرسَّخ المنطق النقي كله في core الخاص بـ share، بينما لا يكتب Vue2 سوى الوصل التفاعلي.
     link: /ar/guide/install
     linkText: التثبيت والاستيراد

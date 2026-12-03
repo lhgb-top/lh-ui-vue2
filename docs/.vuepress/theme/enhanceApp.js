@@ -10,6 +10,9 @@ import DemoBlock from '../components/DemoBlock.vue'
 import ApiStyleToggle from '../components/ApiStyleToggle.vue'
 import ThemeStudio from '../components/ThemeStudio.vue'
 import LhHome from './LhHome.vue'
+// locale 页面清单（由 docs/.vuepress/config.ts 构建期扫描生成，见其注释）：
+// 语言切换目标页在该语言不存在时，守卫把目标改写为该语言首页，避免 404
+import localePages from '../locale-pages.json'
 import '@lh-ui/share/styles/index.scss'
 
 /**
@@ -69,6 +72,22 @@ function localeSegmentOf(path) {
   return VUEPRESS_LOCALE_PREFIXES.includes(first) ? first : ''
 }
 
+/** 把（含 .html / 尾斜杠的）路径拆成 { localeKey, rel }；locale 首页 rel='' */
+function splitLocalePath(path) {
+  let p = path.replace(/^\/+/, '').replace(/\/+$/, '').replace(/\.html$/, '')
+  const segs = p.split('/')
+  if (segs.length && segs[0] && VUEPRESS_LOCALE_PREFIXES.includes(segs[0])) {
+    return { key: segs[0], rel: segs.slice(1).join('/') }
+  }
+  return { key: 'root', rel: p }
+}
+
+/** 目标页在该语言的清单中是否存在（清单缺失视为不存在 → 触发回退） */
+function localePageExists(path) {
+  const { key, rel } = splitLocalePath(path)
+  return (localePages[key] || []).includes(rel)
+}
+
 function setupLocaleReplaceNavigation(router) {
   let replacing = null
   router.beforeEach((to, from, next) => {
@@ -83,6 +102,16 @@ function setupLocaleReplaceNavigation(router) {
       return
     }
     if (localeSegmentOf(to.path) !== localeSegmentOf(from.path)) {
+      // 译本缺页：目标改写为该语言首页（root → '/'，其余 → '/<key>/'），
+      // 不让语言切换落到 404（线上再被 nginx try_files 兜底成中文首页）
+      if (!localePageExists(to.path)) {
+        const { key } = splitLocalePath(to.path)
+        const home = key === 'root' ? '/' : `/${key}/`
+        replacing = home
+        next(false)
+        router.replace(home)
+        return
+      }
       replacing = to.path
       next(false)
       router.replace(to.fullPath)

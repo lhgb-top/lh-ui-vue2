@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@lh-ui/share':
-        specifier: ^0.4.0
-        version: 0.4.0
+        specifier: ^0.5.0
+        version: 0.5.0
     devDependencies:
       '@changesets/cli':
         specifier: ^3.0.3
@@ -443,8 +443,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@lh-ui/share@0.4.0':
-    resolution: {integrity: sha512-S/NYDpZd9RhL2C7ecH3dJ3t+/Z5zkzQCqbepOfxlSD0b/EdgbVu/0Vm80KQBoGBMkC1a/r/D5zCuLAfNXijCmg==}
+  '@lh-ui/share@0.5.0':
+    resolution: {integrity: sha512-wwH0dVykhhk/+XapBSmFG0EieIas4Ytdx9MZwD23nhsoPZeDLqRyce18oaWc4I8gWZLROOhJ8CFeQTBeBEHaUA==}
     engines: {node: '>=20'}
 
   '@manypkg/find-root@3.1.0':
@@ -2183,7 +2183,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@lh-ui/share@0.4.0': {}
+  '@lh-ui/share@0.5.0': {}
 
   '@manypkg/find-root@3.1.0':
     dependencies:

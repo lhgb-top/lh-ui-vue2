@@ -53,3 +53,16 @@ body {
   background: var(--lh-primary-color, #7c5c3e);
   font-size: 13px;
 }
+/* list demo 的滚动容器与条目（沙箱示例样式，库本身不提供） */
+.list-demo-scroll {
+  width: 380px;
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid var(--lh-border-color, #d9d0c2);
+  border-radius: 8px;
+  padding: 0 16px;
+}
+.list-demo-item {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--lh-border-color, #d9d0c2);
+}

@@ -34,7 +34,7 @@ features:
     link: /en/components/config-provider
     linkText: See ConfigProvider
   - icon: 🧩
-    title: 58 components, five-part structure
+    title: 61 components, five-part structure
     details: Each component is an SFC plus a composable, types, an installer, and a demo. Pure logic lives in the share core; the Vue2 layer only wires reactivity.
     link: /en/guide/install
     linkText: Installation

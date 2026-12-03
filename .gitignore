@@ -10,6 +10,8 @@ dev-dist/
 coverage/
 docs/.vuepress/dist/
 docs/.vuepress/cache/
+# locale 页面清单（由 docs/.vuepress/config.ts 生成）
+docs/.vuepress/locale-pages.json
 # typecheck 本地联动派生配置（scripts/gen-dev-tsconfig.mjs 生成，勿提交）
 tsconfig.dev.json
 *.tsbuildinfo

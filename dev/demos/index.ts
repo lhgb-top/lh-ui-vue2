@@ -1465,6 +1465,55 @@ export const DEMOS: Record<string, LhDemoDefinition> = {
     },
   },
 
+  chart: {
+    template: `
+      <div class="demo-col">
+        <div class="demo-row" style="gap: 24px; align-items: flex-start; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 320px;">
+            <p class="demo-note">柱状图（点击图例隐藏系列）</p>
+            <LhChart :labels="labels" :series="series" />
+          </div>
+          <div style="flex: 1; min-width: 320px;">
+            <p class="demo-note">堆叠柱状图（stack）</p>
+            <LhChart :labels="labels" :series="series" stack />
+          </div>
+        </div>
+        <div class="demo-row" style="gap: 24px; align-items: flex-start; margin-top: 16px;">
+          <div style="flex: 1; min-width: 320px;">
+            <p class="demo-note">平滑折线图</p>
+            <LhChart type="line" :labels="labels" :series="series" smooth />
+          </div>
+          <div style="flex: 1; min-width: 320px;">
+            <p class="demo-note">堆叠面积图（area + smooth）</p>
+            <LhChart type="area" :labels="labels" :series="series" stack smooth />
+          </div>
+        </div>
+        <div class="demo-row" style="gap: 24px; align-items: flex-start; margin-top: 16px;">
+          <div style="flex: 1; min-width: 320px;">
+            <p class="demo-note">环形图（donut）</p>
+            <LhChart type="donut" :labels="pieLabels" :series="pieSeries" />
+          </div>
+          <div style="flex: 1; min-width: 320px;">
+            <p class="demo-note">空数据</p>
+            <LhChart :labels="emptyLabels" :series="emptySeries" />
+          </div>
+        </div>
+        <p class="demo-note">纯 SVG 渲染、零三方依赖：viewBox 矢量缩放，悬浮提示，--lh-chart-* 令牌联动明暗主题。</p>
+      </div>
+    `,
+    data: () => ({
+      labels: ['一月', '二月', '三月', '四月', '五月', '六月'],
+      series: [
+        { name: '营收', data: [12, 28, 35, 22, 48, 40] },
+        { name: '成本', data: [8, 15, 20, 14, 25, 22] },
+      ],
+      pieLabels: ['线上', '门店', '经销', '其他'],
+      pieSeries: [{ name: '渠道占比', data: [30, 25, 20, 25] }],
+      emptyLabels: [],
+      emptySeries: [],
+    }),
+  },
+
   skeleton: {
     template: `
       <div class="demo-col">
@@ -2269,6 +2318,845 @@ export const DEMOS: Record<string, LhDemoDefinition> = {
     }),
     mounted() {
       this.scrollerEl = this.$refs.scroller as HTMLElement
+    },
+  },
+
+  autocomplete: {
+    template: `
+      <div class="demo-col" style="gap: 18px;">
+        <div class="demo-row" style="gap: 12px; flex-wrap: wrap;">
+          <LhAutocomplete
+            v-model="value"
+            :options="options"
+            placeholder="输入关键词（默认含匹配即展示）"
+            @select="onSelect"
+          />
+          <LhAutocomplete v-model="value" :options="options" disabled />
+        </div>
+        <div class="demo-row" style="gap: 12px; flex-wrap: wrap;">
+          <LhAutocomplete v-model="emptyValue" :options="[]">
+            <template #empty>
+              <span class="demo-note">插槽 empty：暂无匹配题材</span>
+            </template>
+          </LhAutocomplete>
+          <LhAutocomplete v-model="readonlyValue" :options="options" :open-on-focus="false" placeholder="聚焦不展开，输入后才过滤" />
+        </div>
+        <p class="demo-note">当前值：{{ value || '（未输入）' }}{{ selected }}</p>
+      </div>
+    `,
+    data: () => ({
+      value: '',
+      selected: '',
+      emptyValue: '',
+      readonlyValue: '',
+      options: [
+        { label: '水墨' },
+        { label: '宣纸' },
+        { label: '印章' },
+        { label: '留白' },
+        { label: '工笔（禁用）', disabled: true },
+      ],
+    }),
+    methods: {
+      onSelect(value: string | number) {
+        this.selected = `，已选：${value}`
+      },
+    },
+  },
+
+  link: {
+    template: `
+      <div class="demo-col" style="gap: 18px;">
+        <div class="demo-row" style="gap: 16px; flex-wrap: wrap;">
+          <LhLink href="https://www.lhgb.top" target="_blank">默认链接</LhLink>
+          <LhLink type="primary" href="https://www.lhgb.top" target="_blank">主要链接</LhLink>
+          <LhLink type="success">成功</LhLink>
+          <LhLink type="warning">警告</LhLink>
+          <LhLink type="danger" underline="always">常驻下划线</LhLink>
+          <LhLink type="info" underline="none">无下划线</LhLink>
+        </div>
+        <div class="demo-row" style="gap: 16px; flex-wrap: wrap;">
+          <LhLink disabled>禁用链接（不响应点击）</LhLink>
+          <LhLink href="https://www.lhgb.top" @click.prevent="onClicked">
+            <template #prefix>→</template>
+            前后缀图标位
+            <template #suffix>←</template>
+          </LhLink>
+        </div>
+        <p class="demo-note">{{ clicked ? '已拦截默认跳转，click 事件已触发' : '点击「前后缀图标位」触发 click（已阻止默认跳转）' }}</p>
+      </div>
+    `,
+    data: () => ({
+      clicked: false,
+    }),
+    methods: {
+      onClicked() {
+        this.clicked = true
+      },
+    },
+  },
+
+  text: {
+    template: `
+      <div class="demo-col" style="gap: 18px; max-width: 640px;">
+        <div class="demo-row" style="gap: 16px; flex-wrap: wrap; align-items: baseline;">
+          <LhText level="h1">标题一</LhText>
+          <LhText level="h3">标题三</LhText>
+          <LhText level="caption">辅助说明小字</LhText>
+        </div>
+        <div class="demo-row" style="gap: 16px; flex-wrap: wrap; align-items: baseline;">
+          <LhText type="secondary">次要文本</LhText>
+          <LhText type="success">成功</LhText>
+          <LhText type="warning">警告</LhText>
+          <LhText type="danger">危险</LhText>
+        </div>
+        <div class="demo-row" style="gap: 16px; flex-wrap: wrap; align-items: baseline;">
+          <LhText strong>加粗</LhText>
+          <LhText italic>斜体</LhText>
+          <LhText underline>下划线</LhText>
+          <LhText mark>标记高亮</LhText>
+          <LhText code>code</LhText>
+          <LhText disabled>禁用</LhText>
+        </div>
+        <div class="demo-row" style="flex-direction: column; gap: 8px; align-items: stretch;">
+          <LhText :ellipsis="2">
+            多行省略：水墨画讲究「墨分五色」，一张宣纸之上，焦浓重淡清层层晕染，
+            山有骨、水有韵，留白处亦是画——此段文字超过两行时自动截断并以省略号收尾。
+          </LhText>
+          <LhText copyable>点击右侧按钮复制这段文案</LhText>
+        </div>
+      </div>
+    `,
+    data: () => ({}),
+  },
+
+  countdown: {
+    template: `
+      <div class="demo-col" style="gap: 18px;">
+        <div class="demo-row" style="gap: 24px; flex-wrap: wrap; align-items: baseline;">
+          <LhCountdown :time="2 * 3600 * 1000" />
+          <LhCountdown :time="90 * 1000" format="mm:ss" />
+          <LhCountdown :time="26 * 3600 * 1000 + 1500" format="DD天HH:mm:ss.S" millisecond />
+        </div>
+        <div class="demo-row" style="gap: 24px; flex-wrap: wrap; align-items: baseline;">
+          <LhCountdown v-model="controlled" />
+          <LhButton size="small" @click="controlled = Math.max(0, controlled - 1000)">-1s</LhButton>
+          <span class="demo-note">受控直显：{{ controlled }}ms（组件不自驱动）</span>
+        </div>
+      </div>
+    `,
+    data: () => ({
+      controlled: 65_000,
+    }),
+  },
+
+  carousel: {
+    template: `
+      <div class="demo-col" style="gap: 18px;">
+        <div class="demo-row" style="max-width: 420px;">
+          <LhCarousel :autoplay="3000" :height="160">
+            <div class="carousel-page">水墨</div>
+            <div class="carousel-page">丹青</div>
+            <div class="carousel-page">工笔</div>
+          </LhCarousel>
+        </div>
+        <div class="demo-row" style="max-width: 420px;">
+          <LhCarousel v-model="page" :loop="false" :autoplay="0" show-arrow :height="140">
+            <div class="carousel-page">页一</div>
+            <div class="carousel-page">页二</div>
+          </LhCarousel>
+        </div>
+        <p class="demo-note">非循环受控当前页：{{ page }}（方向键 ←/→ 也可翻页）</p>
+      </div>
+    `,
+    data: () => ({
+      page: 0,
+    }),
+  },
+
+  list: {
+    template: `
+      <div class="demo-col" style="gap: 18px;">
+        <div class="list-demo-scroll">
+          <LhList :loading="loading" :finished="finished" :error="error" empty-text="暂无订单" @load="onLoad" @update:error="error = $event">
+            <div v-for="item in items" :key="item" class="list-demo-item">订单 {{ item }}</div>
+          </LhList>
+        </div>
+        <p class="demo-note">已加载 {{ items.length }} 条（每页 8 条，共 20 条，第一次触底模拟失败可重试）</p>
+      </div>
+    `,
+    data: () => ({
+      items: [] as number[],
+      loading: false,
+      finished: false,
+      error: false,
+      attempts: 0,
+    }),
+    methods: {
+      onLoad(this: any) {
+        this.attempts += 1
+        if (this.attempts === 1) {
+          this.error = true
+          return
+        }
+        this.loading = true
+        setTimeout(() => {
+          for (let i = 0; i < 8; i += 1) this.items.push(this.items.length + 1)
+          this.loading = false
+          if (this.items.length >= 20) this.finished = true
+        }, 600)
+      },
+    },
+  },
+  search: {
+    template: `
+      <div class="demo-col" style="gap: 18px;">
+        <LhSearch v-model="value" placeholder="请输入关键词" @search="onSearch" @clear="onClear"></LhSearch>
+        <LhSearch v-model="value2" shape="square" cancel-text="取消" @cancel="onCancel"></LhSearch>
+        <p class="demo-note">当前值：{{ value || value2 ? value + ' / ' + value2 : '（空）' }}｜已提交 {{ times }} 次：{{ last || '尚未提交' }}</p>
+      </div>
+    `,
+    data: () => ({
+      value: '',
+      value2: '口红',
+      times: 0,
+      last: '',
+    }),
+    methods: {
+      onSearch(this: any, v: string) {
+        this.times += 1
+        this.last = '提交了「' + v + '」'
+      },
+      onClear(this: any) {
+        this.last = '已清除'
+      },
+      onCancel(this: any) {
+        this.last = '点击了取消'
+      },
+    },
+  },
+  'pull-refresh': {
+    template: `
+      <div class="demo-col" style="gap: 18px;">
+        <div class="pull-demo-scroll">
+          <LhPullRefresh v-model="refreshing" :head-height="50" @refresh="onRefresh">
+            <div v-for="item in items" :key="item" class="pull-demo-item">条目 {{ item }}</div>
+          </LhPullRefresh>
+        </div>
+        <p class="demo-note">{{ items.length }} 条 · 已刷新 {{ times }} 次</p>
+      </div>
+    `,
+    data: () => ({
+      refreshing: false,
+      items: [1, 2, 3] as number[],
+      times: 0,
+    }),
+    methods: {
+      onRefresh(this: any) {
+        setTimeout(() => {
+          this.times += 1
+          this.items = [1, 2, 3].map((i) => i + this.times * 3)
+          this.refreshing = false
+        }, 800)
+      },
+    },
+  },
+
+  'index-bar': {
+    template: `
+      <div class="demo-col" style="gap: 18px;">
+        <div class="index-demo-scroll">
+          <LhIndexBar :index-list="['A', 'B', 'C']" @select="onSelect">
+            <LhIndexBarGroup v-for="key in ['A', 'B', 'C']" :key="key" :index="key">
+              <LhIndexBarItem v-for="name in groups[key]" :key="name">{{ name }}</LhIndexBarItem>
+            </LhIndexBarGroup>
+          </LhIndexBar>
+        </div>
+        <p class="demo-note">当前索引：{{ current }}</p>
+      </div>
+    `,
+    data: () => ({
+      current: '',
+      groups: {
+        A: ['阿白', '阿黄'],
+        B: ['柏舟', '薄荷'],
+        C: ['春日', '椿'],
+      } as Record<string, string[]>,
+    }),
+    methods: {
+      onSelect(this: any, index: string) {
+        this.current = index
+      },
+    },
+  },
+
+  watermark: {
+    template: `
+      <div class="demo-col" style="gap: 18px;">
+        <LhWatermark content="lh-ui 家族" :font-size="16" :gap-x="120">
+          <div class="watermark-demo-content">
+            <p>受保护的内容：水印叠加在本区域之上，不阻断交互。</p>
+          </div>
+        </LhWatermark>
+        <LhWatermark :disabled="true" content="关闭态">
+          <div class="watermark-demo-content"><p>disabled：不渲染水印层。</p></div>
+        </LhWatermark>
+      </div>
+    `,
+  },
+
+  ellipsis: {
+    template: `
+      <div class="demo-col" style="gap: 18px; max-width: 360px;">
+        <LhEllipsis :content="longText" />
+        <LhEllipsis :content="longText" :rows="2" />
+        <LhEllipsis :content="longText" position="middle" />
+        <LhEllipsis :content="longText" :rows="2" expandable />
+      </div>
+    `,
+    data: () => ({
+      longText:
+        'lh-ui 是一个跨端组件库家族，双血缘架构，八仓齐发，文档站十站齐备，中表里外共十仓。',
+    }),
+  },
+
+  highlight: {
+    template: `
+      <div class="demo-col" style="gap: 18px; max-width: 480px;">
+        <LhHighlight :content="content" keywords="lh-ui" />
+        <LhHighlight :content="content" :keywords="['双血缘', '八仓齐发']" />
+        <LhHighlight :content="content" keywords="LH-UI" case-sensitive />
+        <LhHighlight
+          :content="content"
+          keywords="家族"
+          highlight-class="custom-mark"
+          highlight-style="border-bottom: 2px solid var(--lh-warning-color);"
+        />
+        <LhHighlight :content="content" :max-length="20" keywords="双血缘" />
+      </div>
+    `,
+    data: () => ({
+      content: 'lh-ui 是一个跨端组件库家族，双血缘架构，八仓齐发，文档站十站齐备',
+    }),
+  },
+
+  'circle-progress': {
+    template: `
+      <div class="demo-col" style="gap: 18px; flex-wrap: wrap; flex-direction: row; align-items: flex-start;">
+        <div class="demo-col" style="align-items: center; gap: 8px;">
+          <LhCircleProgress :model-value="percent" />
+          <span class="demo-note">默认（受控 percent={{ percent }}）</span>
+        </div>
+        <div class="demo-col" style="align-items: center; gap: 8px;">
+          <LhCircleProgress :model-value="percent" :size="80" :stroke-width="4" />
+          <span class="demo-note">size=80 strokeWidth=4</span>
+        </div>
+        <div class="demo-col" style="align-items: center; gap: 8px;">
+          <LhCircleProgress :model-value="percent" color="#A63D40" track-color="#EDE8E0" />
+          <span class="demo-note">单色 + trackColor</span>
+        </div>
+        <div class="demo-col" style="align-items: center; gap: 8px;">
+          <LhCircleProgress :model-value="percent" :color="['#2B4C7C', '#3A7D5A']" />
+          <span class="demo-note">双色渐变</span>
+        </div>
+        <div class="demo-col" style="align-items: center; gap: 8px;">
+          <LhCircleProgress :model-value="percent" :clockwise="false" :start-angle="90" />
+          <span class="demo-note">逆时针 + 起笔 3 点钟</span>
+        </div>
+        <div class="demo-col" style="align-items: center; gap: 8px;">
+          <LhCircleProgress :model-value="percent" :show-text="false" linecap="butt" />
+          <span class="demo-note">无文案 + linecap=butt</span>
+        </div>
+        <div class="demo-col" style="align-items: center; gap: 8px;">
+          <LhCircleProgress :model-value="percent" :format="format" label="数字化进度" />
+          <span class="demo-note">format 自定义文案</span>
+        </div>
+        <div class="demo-col" style="align-items: center; gap: 8px;">
+          <LhCircleProgress :model-value="percent" label="采集进度">
+            <span style="font-size: 12px;">{{ percent }}/100</span>
+          </LhCircleProgress>
+          <span class="demo-note">默认插槽覆盖文案</span>
+        </div>
+        <div class="demo-row" style="gap: 12px; align-items: center;">
+          <LhButton size="small" @click="dec">-10</LhButton>
+          <LhButton size="small" @click="inc">+10</LhButton>
+        </div>
+      </div>
+    `,
+    data: () => ({
+      percent: 65,
+    }),
+    methods: {
+      format(v: number) {
+        return `${v} 成`
+      },
+      inc() {
+        this.percent = Math.min(this.percent + 10, 130)
+      },
+      dec() {
+        this.percent = Math.max(this.percent - 10, -20)
+      },
+    },
+  },
+
+  'image-preview': {
+    template: `
+      <div class="demo-col" style="gap: 18px; max-width: 480px;">
+        <div class="demo-row" style="gap: 8px;">
+          <LhButton size="small" @click="open(0)">打开第 1 张</LhButton>
+          <LhButton size="small" @click="open(2)">打开第 3 张</LhButton>
+          <LhButton size="small" @click="open(99)">越界下标归一</LhButton>
+        </div>
+        <div class="demo-row" style="gap: 8px;">
+          <LhButton size="small" @click="loop = !loop">loop 切换（当前 {{ loop }}）</LhButton>
+          <LhButton size="small" @click="showIndex = !showIndex">下标指示（{{ showIndex }}）</LhButton>
+          <LhButton size="small" @click="closeOverlay = !closeOverlay">点遮罩关闭（{{ closeOverlay }}）</LhButton>
+        </div>
+        <LhImagePreview
+          :images="images"
+          :model-value.sync="current"
+          :loop="loop"
+          :show-index="showIndex"
+          :close-on-press-overlay="closeOverlay"
+          label="水墨画册"
+        />
+        <span class="demo-note">current = {{ current }}（-1 = 关闭）；←/→ 翻页、Esc 关闭、滚轮缩放</span>
+      </div>
+    `,
+    data: () => ({
+      current: -1,
+      loop: true,
+      showIndex: true,
+      closeOverlay: true,
+      images: [
+        'data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27640%27%20height=%27420%27%3E%3Crect%20width=%27640%27%20height=%27420%27%20fill=%27%23e8e2d5%27/%3E%3Ctext%20x=%2750%%27%20y=%2750%%27%20font-size=%2740%27%20fill=%27%232b4c7c%27%20text-anchor=%27middle%27%20font-family=%27serif%27%3E%E6%BA%AA%E5%B1%B1%3C/text%3E%3C/svg%3E',
+        'data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27640%27%20height=%27420%27%3E%3Crect%20width=%27640%27%20height=%27420%27%20fill=%27%23d8d0bd%27/%3E%3Ctext%20x=%2750%%27%20y=%2750%%27%20font-size=%2740%27%20fill=%27%23a63d40%27%20text-anchor=%27middle%27%20font-family=%27serif%27%3E%E6%99%B4%E5%B2%9A%3C/text%3E%3C/svg%3E',
+        'data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27640%27%20height=%27420%27%3E%3Crect%20width=%27640%27%20height=%27420%27%20fill=%27%23cfc6b0%27/%3E%3Ctext%20x=%2750%%27%20y=%2750%%27%20font-size=%2740%27%20fill=%27%233a7d5a%27%20text-anchor=%27middle%27%20font-family=%27serif%27%3E%E6%9D%BE%E9%A3%8E%3C/text%3E%3C/svg%3E',
+      ],
+    }),
+    methods: {
+      open(index: number) {
+        this.current = index
+      },
+    },
+  },
+
+  qrcode: {
+    template: `
+      <div class="demo-col" style="gap: 18px; max-width: 480px;">
+        <div class="demo-row" style="gap: 12px; flex-wrap: wrap; align-items: center;">
+          <LhInput v-model="text" placeholder="编码文本" style="width: 220px;" />
+          <LhButton size="small" @click="cycleLevel">纠错级：{{ level }}</LhButton>
+        </div>
+        <div class="demo-row" style="gap: 24px; flex-wrap: wrap; align-items: flex-start;">
+          <div class="demo-col" style="align-items: center; gap: 8px;">
+            <LhQrcode :value="text" :level="level" label="默认二维码" />
+            <span class="demo-note">默认（M 级 / size=120）</span>
+          </div>
+          <div class="demo-col" style="align-items: center; gap: 8px;">
+            <LhQrcode :value="text" :level="level" :size="160" :margin="2" color="#A63D40" />
+            <span class="demo-note">size=160 margin=2 朱砂模块</span>
+          </div>
+          <div class="demo-col" style="align-items: center; gap: 8px;">
+            <LhQrcode :value="text" :level="level" :version="5" bg-color="#F6F1EA" />
+            <span class="demo-note">version=5 固定 + 背景 rect</span>
+          </div>
+        </div>
+        <div class="demo-row" style="gap: 24px; flex-wrap: wrap; align-items: flex-start;">
+          <div class="demo-col" style="align-items: center; gap: 8px;">
+            <LhQrcode value="" />
+            <span class="demo-note">空 value 空态</span>
+          </div>
+          <div class="demo-col" style="align-items: center; gap: 8px;">
+            <LhQrcode :value="tooLong" />
+            <span class="demo-note">超容量文本降级空态（console.warn）</span>
+          </div>
+        </div>
+      </div>
+    `,
+    data: () => ({
+      text: 'lh-ui 家族 · 水墨丹青',
+      level: 'M' as 'L' | 'M' | 'Q' | 'H',
+      tooLong: 'lh-ui'.repeat(600),
+    }),
+    methods: {
+      cycleLevel() {
+        const order: Array<'L' | 'M' | 'Q' | 'H'> = ['L', 'M', 'Q', 'H']
+        this.level = order[(order.indexOf(this.level) + 1) % order.length]
+      },
+    },
+  },
+
+  signature: {
+    template: `
+      <div class="demo-col" style="gap: 18px; max-width: 480px;">
+        <LhSignature
+          ref="sig"
+          :line-width="lineWidth"
+          :pen-color="penColor || undefined"
+          :background-color="bgColor || undefined"
+          :guideline="guideline"
+          :disabled="disabled"
+          :eraser="eraser"
+          :height="height"
+          label="收款签名"
+          @start="onStart"
+          @signing="onSigning"
+          @end="onEnd"
+        />
+        <span class="demo-note">事件计数：start {{ startCount }} / signing {{ signingCount }} / end {{ endCount }}；空态：{{ empty }}</span>
+        <div class="demo-row" style="gap: 8px; flex-wrap: wrap;">
+          <LhButton size="small" @click="undo">撤销</LhButton>
+          <LhButton size="small" @click="clear">清空</LhButton>
+          <LhButton size="small" @click="exportData">导出 dataURL</LhButton>
+          <LhButton size="small" @click="guideline = !guideline">辅助线（{{ guideline }}）</LhButton>
+          <LhButton size="small" @click="eraser = !eraser">橡皮擦（{{ eraser }}）</LhButton>
+          <LhButton size="small" @click="disabled = !disabled">禁用（{{ disabled }}）</LhButton>
+        </div>
+        <div class="demo-row" style="gap: 8px; flex-wrap: wrap; align-items: center;">
+          <LhInput v-model="penColor" style="width: 130px;" placeholder="笔色（如 #A63D40）" />
+          <LhInput v-model="bgColor" style="width: 130px;" placeholder="背景色（如 #F6F1EA）" />
+          <LhInputNumber v-model="lineWidth" :min="1" :max="12" />
+          <span class="demo-note">线宽 {{ lineWidth }}</span>
+          <LhInputNumber v-model="height" :min="80" :max="400" />
+          <span class="demo-note">高度 {{ height }}</span>
+        </div>
+        <span v-if="dataUrl" class="demo-note">dataURL 长度 {{ dataUrl.length }}（image/png）</span>
+      </div>
+    `,
+    data: () => ({
+      lineWidth: 3,
+      penColor: '',
+      bgColor: '',
+      guideline: false,
+      eraser: false,
+      disabled: false,
+      height: 200,
+      startCount: 0,
+      signingCount: 0,
+      endCount: 0,
+      empty: true,
+      dataUrl: '',
+    }),
+    methods: {
+      // $refs 联合类型不含组件暴露方法，统一收紧后调用
+      sigRef(): {
+        undo(): void
+        clear(): void
+        isEmpty(): boolean
+        toDataURL(type?: string): string
+      } {
+        return this.$refs.sig as unknown as {
+          undo(): void
+          clear(): void
+          isEmpty(): boolean
+          toDataURL(type?: string): string
+        }
+      },
+      onStart() {
+        this.startCount++
+      },
+      onSigning() {
+        this.signingCount++
+      },
+      onEnd() {
+        this.endCount++
+        this.empty = this.sigRef().isEmpty()
+      },
+      undo() {
+        this.sigRef().undo()
+        this.empty = this.sigRef().isEmpty()
+      },
+      clear() {
+        this.sigRef().clear()
+        this.empty = this.sigRef().isEmpty()
+      },
+      exportData() {
+        this.dataUrl = this.sigRef().toDataURL('image/png')
+      },
+    },
+  },
+
+  'floating-panel': {
+    template: `
+      <div class="demo-col" style="gap: 18px; max-width: 480px;">
+        <div class="demo-row" style="gap: 8px; flex-wrap: wrap;">
+          <LhButton size="small" @click="anchorIndex = 0">收到最低档</LhButton>
+          <LhButton size="small" @click="anchorIndex = 1">中档</LhButton>
+          <LhButton size="small" @click="anchorIndex = 2">展开最高档</LhButton>
+          <LhButton size="small" @click="contentDraggable = !contentDraggable">内容可拖（{{ contentDraggable }}）</LhButton>
+        </div>
+        <div class="demo-row" style="gap: 8px; flex-wrap: wrap;">
+          <LhButton size="small" @click="safeArea = !safeArea">安全区留白（{{ safeArea }}）</LhButton>
+          <LhButton size="small" @click="disabled = !disabled">禁用（{{ disabled }}）</LhButton>
+        </div>
+        <span class="demo-note">档位：{{ anchorIndex }} / 实时高度：{{ height }}px（anchors：60px / 40% / 80% 视口高）</span>
+        <LhFloatingPanel
+          :anchors="anchors"
+          :model-value.sync="anchorIndex"
+          :content-draggable="contentDraggable"
+          :safe-area-inset-bottom="safeArea"
+          :disabled="disabled"
+          label="筛选面板"
+          @change="onChange"
+          @height-change="onHeightChange"
+        >
+          <div style="padding: 12px; display: flex; flex-direction: column; gap: 12px;">
+            <p class="demo-note" style="margin: 0;">拖动头部把手或内容区改变面板高度，松手吸附最近锚点。</p>
+            <p class="demo-note" style="margin: 0;">头部具名插槽可自定义把手；contentDraggable=false 时仅头部可拖。</p>
+          </div>
+        </LhFloatingPanel>
+      </div>
+    `,
+    data: () => ({
+      anchors: [60, '40%', '80%'],
+      anchorIndex: 1,
+      contentDraggable: true,
+      safeArea: true,
+      disabled: false,
+      height: 0,
+    }),
+    mounted() {
+      this.height = Math.round((window.innerHeight * 2) / 5)
+    },
+    methods: {
+      onChange(index: number) {
+        this.anchorIndex = index
+      },
+      onHeightChange(height: number) {
+        this.height = Math.round(height)
+      },
+    },
+  },
+
+  navbar: {
+    template: `
+      <div class="demo-col" style="gap: 18px; max-width: 640px;">
+        <span class="demo-note">基础形态：左侧返回文字 + 中间标题 + 右侧操作</span>
+        <LhNavbar title="lh-ui 家族" left-text="返回" right-text="编辑" />
+        <span class="demo-note">纯图标按钮（left-icon / right-icon），点击抛 left-click / right-click</span>
+        <LhNavbar title="纯图标导航" left-icon="arrow-left" right-icon="bell" @left-click="onBack" @right-click="onAction" />
+        <span class="demo-note">bordered=false 无底部分隔线；label 覆盖无障碍名称</span>
+        <LhNavbar title="无边框形态" :bordered="false" label="无边框导航栏" />
+        <span class="demo-note">自定义槽：left / title / right 三个具名槽</span>
+        <LhNavbar>
+          <template #left>
+            <LhButton size="small" @click="onBack">槽位返回</LhButton>
+          </template>
+          <template #title>
+            <span style="color: var(--lh-primary-color, #2B4C7C);">槽位标题</span>
+          </template>
+          <template #right>
+            <LhIcon name="setting" />
+          </template>
+        </LhNavbar>
+        <span class="demo-note">fixed 固定顶部 + placeholder 占位防塌陷（fixed 默认占位）</span>
+        <LhNavbar title="fixed 固定顶部" left-text="返回" fixed />
+        <span class="demo-note">最近事件：{{ lastEvent || '（暂无）' }}</span>
+      </div>
+    `,
+    data: () => ({
+      lastEvent: '',
+    }),
+    methods: {
+      onBack() {
+        this.lastEvent = 'left-click（返回）'
+      },
+      onAction() {
+        this.lastEvent = 'right-click（操作）'
+      },
+    },
+  },
+
+  tabbar: {
+    template: `
+      <div class="demo-col" style="gap: 18px; max-width: 640px;">
+        <div class="demo-row" style="gap: 8px; flex-wrap: wrap;">
+          <LhButton size="small" @click="active = 0">首页</LhButton>
+          <LhButton size="small" @click="active = 1">分类</LhButton>
+          <LhButton size="small" @click="active = 2">我的</LhButton>
+          <LhButton size="small" @click="fixed = !fixed">fixed（{{ fixed }}）</LhButton>
+        </div>
+        <span class="demo-note">当前激活：{{ active }} · 最近事件：{{ lastEvent || '（暂无）' }}</span>
+        <span class="demo-note">非固定形态（fixed=false 留在文档流，便于沙箱内查看）</span>
+        <LhTabbar
+          :model-value.sync="active"
+          :fixed="fixed"
+          :items="items"
+          label="主导航"
+          @select="onSelect"
+        />
+        <span class="demo-note">EAN13 式角标：badge 数字（>99 显示 99+）、true 或 dot 圆点、禁用项</span>
+        <LhTabbar :model-value.sync="active" :fixed="false" :items="badgedItems" />
+      </div>
+    `,
+    data: () => ({
+      active: 0,
+      fixed: false,
+      lastEvent: '',
+      items: [
+        { text: '首页', icon: 'home', activeIcon: 'home' },
+        { text: '分类', icon: 'search' },
+        { text: '购物车', icon: 'star' },
+        { text: '我的', icon: 'user' },
+      ],
+      badgedItems: [
+        { text: '消息', icon: 'bell', badge: 12 },
+        { text: '待办', icon: 'edit', badge: 120 },
+        { text: '提醒', icon: 'clock', dot: true },
+        { text: '设置', icon: 'setting', badge: true },
+        { text: '禁用', icon: 'close', disabled: true },
+      ],
+    }),
+    methods: {
+      onSelect(index: number) {
+        this.lastEvent = `select ${index}`
+      },
+    },
+  },
+
+  'action-sheet': {
+    template: `
+      <div class="demo-col" style="gap: 18px; max-width: 640px;">
+        <div class="demo-row" style="gap: 8px; flex-wrap: wrap;">
+          <LhButton type="primary" @click="visible = true">打开动作面板</LhButton>
+          <LhButton @click="visible2 = true">分组 + 禁用 + 危险项</LhButton>
+          <LhButton @click="visible3 = true">无取消按钮（cancel-text=""）</LhButton>
+        </div>
+        <span class="demo-note">最近事件：{{ lastEvent || '（暂无）' }}</span>
+        <LhActionSheet
+          :model-value.sync="visible"
+          title="选择操作"
+          :items="items"
+          @select="onSelect"
+          @cancel="onCancel"
+        />
+        <LhActionSheet
+          :model-value.sync="visible2"
+          title="分组动作"
+          :items="groupedItems"
+          cancel-text="取消"
+          @select="onSelect"
+        />
+        <LhActionSheet
+          :model-value.sync="visible3"
+          :close-on-click-mask="false"
+          :items="items"
+          cancel-text=""
+          @select="onSelect"
+        />
+        <span class="demo-note">closeOnClickMask=false 时点遮罩不关闭（第三个示例）；Esc 恒可关闭</span>
+      </div>
+    `,
+    data: () => ({
+      visible: false,
+      visible2: false,
+      visible3: false,
+      lastEvent: '',
+      items: [
+        { name: '复制', subname: '复制到剪贴板' },
+        { name: '转发' },
+        { name: '收藏' },
+      ],
+      groupedItems: [
+        { name: '新建文档', group: 'a' },
+        { name: '新建表格', group: 'a' },
+        { name: '导出为图片', group: 'b' },
+        { name: '删除', color: 'danger', group: 'b' },
+        { name: '不可点项', disabled: true, group: 'b' },
+      ],
+    }),
+    methods: {
+      onSelect(index: number) {
+        this.lastEvent = `select ${index}`
+      },
+      onCancel() {
+        this.lastEvent = 'cancel'
+      },
+    },
+  },
+
+  'notice-bar': {
+    template: `
+      <div class="demo-col" style="gap: 18px; max-width: 640px;">
+        <div class="demo-row" style="gap: 8px; flex-wrap: wrap;">
+          <LhButton size="small" @click="mode = mode === 'roll' ? 'none' : 'roll'">模式：{{ mode }}</LhButton>
+          <LhButton size="small" @click="$refs.bar.replay()">重播（抛 replay）</LhButton>
+        </div>
+        <span class="demo-note">默认跑马灯（溢出才滚动，未溢出静态居左）；多行文案按周期逐条轮播</span>
+        <LhNoticeBar
+          ref="bar"
+          :text="multiText"
+          :mode="mode"
+          left-icon="bell"
+          closeable
+          @close="onClose"
+          @replay="onReplay"
+        />
+        <span class="demo-note">短文案（未溢出容器不滚动）；自定义速率与首播延迟</span>
+        <LhNoticeBar text="短文案：墨韵流芳。" :speed="30" :delay="500" />
+        <span class="demo-note">mode=none 静态展示 + 左侧通告图标</span>
+        <LhNoticeBar text="静态公告：本站已发布 1.0.0 版本。" mode="none" left-icon="info" />
+        <span class="demo-note">最近事件：{{ lastEvent || '（暂无）' }}</span>
+      </div>
+    `,
+    data: () => ({
+      mode: 'roll' as 'roll' | 'none',
+      lastEvent: '',
+      multiText: 'lh-ui 家族公告：水墨设计语言已发布，欢迎使用。\n第二条公告：Vue 2.7 端已上线公告栏组件。',
+    }),
+    methods: {
+      onClose() {
+        this.lastEvent = 'close'
+      },
+      onReplay() {
+        this.lastEvent = 'replay'
+      },
+    },
+  },
+
+  barcode: {
+    template: `
+      <div class="demo-col" style="gap: 18px; max-width: 640px;">
+        <div class="demo-row" style="gap: 12px; flex-wrap: wrap; align-items: center;">
+          <LhInput v-model="value" placeholder="编码内容" style="width: 220px;" />
+          <LhButton size="small" @click="cycleType">制式：{{ type }}</LhButton>
+        </div>
+        <div class="demo-row" style="gap: 24px; flex-wrap: wrap; align-items: flex-start;">
+          <div class="demo-col" style="align-items: center; gap: 8px;">
+            <LhBarcode :value="value" :type="type" label="默认条形码" />
+            <span class="demo-note">默认（CODE128 / height=64）</span>
+          </div>
+          <div class="demo-col" style="align-items: center; gap: 8px;">
+            <LhBarcode :value="ean13Value" type="EAN13" :height="80" show-text />
+            <span class="demo-note">EAN13 + showText 可读数字</span>
+          </div>
+          <div class="demo-col" style="align-items: center; gap: 8px;">
+            <LhBarcode :value="value" :type="type" :margin="4" color="#A63D40" bg-color="#F6F1EA" show-text />
+            <span class="demo-note">静区 4 模块 + 朱砂条色 + 背景层</span>
+          </div>
+        </div>
+        <div class="demo-row" style="gap: 24px; flex-wrap: wrap; align-items: flex-start;">
+          <div class="demo-col" style="align-items: center; gap: 8px;">
+            <LhBarcode value="" />
+            <span class="demo-note">空 value 空态</span>
+          </div>
+          <div class="demo-col" style="align-items: center; gap: 8px;">
+            <LhBarcode value="中文不支持 CODE128" />
+            <span class="demo-note">非法输入降级空态（console.warn）</span>
+          </div>
+        </div>
+      </div>
+    `,
+    data: () => ({
+      value: 'LH-UI-2026-0001',
+      type: 'CODE128' as 'CODE128' | 'EAN13',
+      ean13Value: '6901234567892',
+    }),
+    methods: {
+      cycleType() {
+        this.type = this.type === 'CODE128' ? 'EAN13' : 'CODE128'
+      },
     },
   },
 }

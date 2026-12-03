@@ -126,16 +126,18 @@ Vue.use(LhInput)
 
 ## 组件
 
-58 个组件，六大组（与文档站导航一致，完整清单见[在线文档](https://lh-ui.lhgb.top/vue2/)）：
+61 个组件，六大组（与文档站导航一致，完整清单见[在线文档](https://www.lhgb.top/lhui/vue2/)）：
 
 | 分类 | 组件 |
 | --- | --- |
 | 基础 | ConfigProvider、Button、Icon、Tag、Divider、Space、Card |
 | 布局 | Grid（Row/Col）、Layout、Collapse、Descriptions |
-| 数据录入 | Input、InputNumber、Select、Checkbox、CheckboxGroup、Radio、RadioGroup、Switch、Slider、Rate、Segmented、Form、FormItem、Upload、Transfer、TimePicker、DatePicker、Cascader、AutoComplete |
-| 数据展示 | Badge、Avatar、Spin、Table、Tag、Skeleton、Empty、Statistic、Timeline、Image、Carousel、Collapse、Descriptions、Tree、TreeSelect |
-| 反馈 | Alert、Progress、Message、Notification、Loading、Dialog、Drawer、Tooltip、Popover、Popconfirm、Image |
-| 导航 | Breadcrumb、Pagination、Tabs、Steps、Dropdown、Menu、Anchor、Backtop、Affix |
+| 数据录入 | Input、InputTag、Select、Checkbox、Radio、Switch、InputNumber、Rate、Slider、Segmented、Cascader、ColorPicker、DatePicker、TimePicker、TreeSelect、Upload、Form |
+| 数据展示 | Badge、Avatar、Statistic、Progress、Timeline、Empty、Skeleton、Spinner、Image、VirtualList、Calendar、Table、Tree、Transfer |
+| 反馈 | Alert、Message、Notification、Loading、Dialog、Drawer、Tooltip、Popover、Popconfirm、Dropdown、Result |
+| 导航 | Breadcrumb、Pagination、Tabs、Steps、Menu、Anchor、Affix、BackTop |
+
+> 与姐妹库 [`lh-ui-plus`](../lh-ui-plus)（Vue 3，65 组件）相比，本库暂缺 AutoComplete、Link、Mentions、Text 四件。
 
 ## 开发
 
@@ -164,11 +166,11 @@ npm login
 # 1. 先发 share（硬约束）
 cd ../lh-ui-share
 pnpm build && pnpm verify:dts && pnpm verify:styles
-npm publish --access public            # 发布 @lh-ui/share@0.1.0
+npm publish --access public            # 发布 @lh-ui/share@0.5.x
 
 # 2. 再发 vue2
 cd ../lh-ui-vue2
-pnpm install                           # 重新解析 @lh-ui/share ^0.1.0，生成新 pnpm-lock.yaml
+pnpm install                           # 重新解析 @lh-ui/share ^0.5.0，生成新 pnpm-lock.yaml
 pnpm changeset version                 # 消费 changeset → 打版本号 + 生成 CHANGELOG.md
 pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm verify:dts   # 完整回归
 npm pack --dry-run                     # 检查 files 白名单
@@ -176,10 +178,10 @@ npm publish --access public            # 触发 prepublishOnly（build + verify:
 ```
 
 > **版本协调陷阱**：share 仓库可能还有未消费的 changeset。**发版前不要在 share 仓库跑
-> `pnpm changeset version`**——那会把 share bump 到 0.2.0，而本库依赖锁死在 `^0.1.0`
-> （semver `^0.1.0` = `>=0.1.0 <0.2.0`，major 为 0 时 caret 锁死 minor），会匹配不到。
-> 正确做法：share 直接发当前已 versioned 的 0.1.0；待那批 changeset 消费出 0.2.0 时，
-> 本库同步把依赖改为 `^0.2.0` + 回归 + 再发版。
+> `pnpm changeset version`**——那会把 share bump 到 0.6.0，而本库依赖锁死在 `^0.5.0`
+> （semver `^0.5.0` = `>=0.5.0 <0.6.0`，major 为 0 时 caret 锁死 minor），会匹配不到。
+> 正确做法：share 直接发当前已 versioned 的 0.5.x；待那批 changeset 消费出 0.6.0 时，
+> 本库同步把依赖改为 `^0.6.0` + 回归 + 再发版。
 
 发布私有服务器（如 Verdaccio）时加 `--registry` 指向私有源，或先把 `npm pack` 产出的
 `lh-ui-vue2-x.y.z.tgz` 上传到服务器静态目录后按上文「私有服务器安装」使用。
@@ -194,6 +196,6 @@ npm publish --access public            # 触发 prepublishOnly（build + verify:
 
 ## 文档
 
-- 在线文档：<https://lh-ui.lhgb.top/vue2/>
+- 在线文档：<https://www.lhgb.top/lhui/vue2/>
 - 家族总纲：[`docs/多端组件库规划.md`](../docs/多端组件库规划.md)
 - Vue2 细节：[`docs/vue2/vue2组件库计划.md`](../docs/vue2/vue2组件库计划.md)

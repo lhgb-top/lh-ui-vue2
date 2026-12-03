@@ -28,6 +28,7 @@ import LhSpinner from './components/spinner'
 import LhDivider from './components/divider'
 import LhSpace from './components/space'
 import LhCard from './components/card'
+import LhChart from './components/chart'
 import LhEmpty from './components/empty'
 import LhResult from './components/result'
 import LhSkeleton, { LhSkeletonItem } from './components/skeleton'
@@ -75,6 +76,28 @@ import LhAnchor from './components/anchor'
 import LhImage, { LhImageViewer } from './components/image'
 import LhMenu, { LhMenuItem, LhMenuItemGroup, LhSubMenu } from './components/menu'
 import LhVirtualList from './components/virtual-list'
+import LhAutocomplete from './components/autocomplete'
+import LhLink from './components/link'
+import LhText from './components/text'
+import LhCountdown from './components/countdown'
+import LhCarousel from './components/carousel'
+import LhList from './components/list'
+import LhSearch from './components/search'
+import LhPullRefresh from './components/pull-refresh'
+import LhIndexBar, { LhIndexBarGroup, LhIndexBarItem } from './components/index-bar'
+import LhWatermark from './components/watermark'
+import LhEllipsis from './components/ellipsis'
+import LhHighlight from './components/highlight'
+import LhCircleProgress from './components/circle-progress'
+import LhImagePreview from './components/image-preview'
+import LhQrcode from './components/qrcode'
+import LhSignature from './components/signature'
+import LhFloatingPanel from './components/floating-panel'
+import LhNavbar from './components/navbar'
+import LhTabbar from './components/tabbar'
+import LhActionSheet from './components/action-sheet'
+import LhNoticeBar from './components/notice-bar'
+import LhBarcode from './components/barcode'
 
 /** 组件注册表（registry 测试断言此清单；新增组件必须登记；服务条目 install 注册 host/指令） */
 export const lhComponents: LhRegistryEntry[] = [
@@ -100,6 +123,7 @@ export const lhComponents: LhRegistryEntry[] = [
   LhDivider,
   LhSpace,
   LhCard,
+  LhChart,
   LhEmpty,
   LhResult,
   LhSkeleton,
@@ -157,6 +181,30 @@ export const lhComponents: LhRegistryEntry[] = [
   LhSubMenu,
   LhMenuItemGroup,
   LhVirtualList,
+  LhAutocomplete,
+  LhLink,
+  LhText,
+  LhCountdown,
+  LhCarousel,
+  LhList,
+  LhSearch,
+  LhPullRefresh,
+  LhIndexBar,
+  LhIndexBarGroup,
+  LhIndexBarItem,
+  LhWatermark,
+  LhEllipsis,
+  LhHighlight,
+  LhCircleProgress,
+  LhImagePreview,
+  LhQrcode,
+  LhSignature,
+  LhFloatingPanel,
+  LhNavbar,
+  LhTabbar,
+  LhActionSheet,
+  LhNoticeBar,
+  LhBarcode,
 ]
 
 /** Vue2 插件：全量注册（服务条目由自身 install 注册 host 组件 / v-loading 指令） */
@@ -185,6 +233,27 @@ export type {
   LhConfigContextRef,
 } from './components/config-provider'
 
+export type { LhWatermarkProps } from './components/watermark'
+export type { LhEllipsisProps } from './components/ellipsis'
+export type { LhHighlightProps } from './components/highlight'
+export type { LhCircleProgressProps } from './components/circle-progress'
+export type { LhImagePreviewProps, LhImagePreviewEmits } from './components/image-preview'
+export type { LhQrcodeProps } from './components/qrcode'
+export type { LhSignatureProps, LhSignatureEmits } from './components/signature'
+export type {
+  LhFloatingPanelProps,
+  LhFloatingPanelEmits,
+} from './components/floating-panel'
+export type { LhNavbarProps, LhNavbarEmits } from './components/navbar'
+export type { LhTabbarProps, LhTabbarItem, LhTabbarEmits } from './components/tabbar'
+export type {
+  LhActionSheetProps,
+  LhActionSheetItem,
+  LhActionSheetEmits,
+} from './components/action-sheet'
+export type { LhNoticeBarProps, LhNoticeBarEmits, LhNoticeBarMode } from './components/notice-bar'
+export type { LhBarcodeProps, LhBarcodeType } from './components/barcode'
+
 export {
   LhButton,
   LhIcon,
@@ -207,6 +276,7 @@ export {
   LhDivider,
   LhSpace,
   LhCard,
+  LhChart,
   LhEmpty,
   LhResult,
   LhSkeleton,
@@ -266,6 +336,30 @@ export {
   LhSubMenu,
   LhMenuItemGroup,
   LhVirtualList,
+  LhAutocomplete,
+  LhLink,
+  LhText,
+  LhCountdown,
+  LhCarousel,
+  LhList,
+  LhSearch,
+  LhPullRefresh,
+  LhIndexBar,
+  LhIndexBarGroup,
+  LhIndexBarItem,
+  LhWatermark,
+  LhEllipsis,
+  LhHighlight,
+  LhCircleProgress,
+  LhImagePreview,
+  LhQrcode,
+  LhSignature,
+  LhFloatingPanel,
+  LhNavbar,
+  LhTabbar,
+  LhActionSheet,
+  LhNoticeBar,
+  LhBarcode,
 }
 
 // locale 响应式适配层与 composables 是公共 API（plus 平价）

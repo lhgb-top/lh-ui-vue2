@@ -475,6 +475,21 @@
   font-size: 13px;
 }
 
+/* list demo 的滚动容器与条目 */
+.demo-block__demo .list-demo-scroll {
+  width: 380px;
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid var(--lh-border-color, #d9d0c2);
+  border-radius: 8px;
+  padding: 0 16px;
+}
+
+.demo-block__demo .list-demo-item {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--lh-border-color, #d9d0c2);
+}
+
 .demo-block__missing {
   padding: 12px 0;
   color: var(--lh-danger-color, #b23a3a);
@@ -734,6 +749,10 @@
   max-width: 100%;
 }
 
+.demo-block__demo .list-demo-scroll {
+  max-width: 100%;
+}
+
 @media (max-width: 768px) {
   .lh-home__hero {
     padding: 3.5rem 1rem 2rem;
@@ -766,3 +785,45 @@
     padding: 12px;
   }
 }
+
+/* —— 预设主题跟随：把默认主题的 $accentColor 落点改引 --lh-primary-color ——
+   默认主题（@vuepress/theme-default）的品牌色在 stylus 编译期写死（见
+   .vuepress/styles/palette.styl），无法运行时切换；这里在用户样式（最后应用）
+   里把其 accent 落点逐一改引 --lh-primary-color，--lh-* 由
+   <style id="lh-preset-theme">（config.ts 防闪烁脚本 + PresetThemeSwitcher
+   运行时切换共用）覆盖，切换预设时外壳整体换色。 */
+a
+  color var(--lh-primary-color)
+
+.theme-default-content a code
+  color var(--lh-primary-color)
+
+.nav-links a:hover
+.nav-links a.router-link-active
+  color var(--lh-primary-color)
+
+.nav-item > a:not(.external):hover
+.nav-item > a:not(.external).router-link-active
+  border-bottom-color var(--lh-primary-color)
+
+.sidebar-link:hover
+.sidebar-link.active
+  color var(--lh-primary-color)
+
+.sidebar-link.active
+  border-left-color var(--lh-primary-color)
+
+.sidebar-group .sidebar-heading.clickable.active
+  color var(--lh-primary-color)
+  border-left-color var(--lh-primary-color)
+
+.sidebar-group .sidebar-heading.clickable:hover
+  color var(--lh-primary-color)
+
+.hero .action-button
+  color var(--lh-color-on-primary, #fff)
+  background-color var(--lh-primary-color)
+  border-bottom-color var(--lh-primary-color-active)
+
+.hero .action-button:hover
+  background-color var(--lh-primary-color-hover)

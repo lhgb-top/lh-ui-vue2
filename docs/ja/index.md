@@ -34,7 +34,7 @@ features:
     link: /ja/components/config-provider
     linkText: ConfigProvider を見る
   - icon: 🧩
-    title: 58 個のコンポーネント、五要素構成
+    title: 61 個のコンポーネント、五要素構成
     details: 各コンポーネント = SFC + composable のつなぎ込み + 型 + インストーラー + デモ。純粋なロジックはすべて share の core に集約され、Vue2 はリアクティブな接続のみを記述します。
     link: /ja/guide/install
     linkText: インストールと読み込み

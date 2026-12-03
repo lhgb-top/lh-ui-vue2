@@ -34,7 +34,7 @@ features:
     link: /es/components/config-provider
     linkText: Ver ConfigProvider
   - icon: 🧩
-    title: 58 componentes con estructura de cinco piezas
+    title: 61 componentes con estructura de cinco piezas
     details: Cada componente = SFC + pegamento composable + tipos + instalador + demo. Toda la lógica pura reside en el core de share y Vue2 solo cablea la reactividad.
     link: /es/guide/install
     linkText: Instalación e importación
