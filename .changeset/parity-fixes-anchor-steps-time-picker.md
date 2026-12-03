@@ -1,3 +1,4 @@
+---
 '@lh-ui/vue2': patch
 ---
 
